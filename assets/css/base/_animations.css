@@ -31,6 +31,11 @@
 /* Image produit : zoom déjà géré dans _cards.css ; on lisse le rendu */
 .card__media img, .cat-card img, .gram img { will-change: transform; backface-visibility: hidden; }
 
+/* Apparition du site à l'ouverture (fondu doux ; pas de transform pour ne pas
+   casser le header en position:fixed de l'accueil) */
+@keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+body { animation: pageIn .55s var(--ease) both; }
+
 /* Accessibilité : on coupe tout si l'utilisateur préfère moins d'animations */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

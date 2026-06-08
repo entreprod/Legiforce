@@ -131,19 +131,34 @@
   z-index: 200;
   background: var(--bg);
   transform: translateX(100%);
-  transition: transform .45s var(--ease);
+  opacity: 0;
+  visibility: hidden;
+  /* fermeture : on glisse + s'estompe, puis on masque (visibility) APRÈS l'anim */
+  transition: transform .45s var(--ease), opacity .4s var(--ease), visibility 0s linear .45s;
   display: flex;
   flex-direction: column;
-  padding: 24px;
-  visibility: hidden;
+  padding: 0 0 24px;
 }
-.mobile-menu.is-open { transform: translateX(0); visibility: visible; }
+.mobile-menu.is-open {
+  transform: translateX(0);
+  opacity: 1;
+  visibility: visible;
+  transition: transform .45s var(--ease), opacity .4s var(--ease), visibility 0s;
+}
+/* La barre du haut du drawer reproduit EXACTEMENT le header (hauteur + marge latérale)
+   pour que « LEGIFORCE » reste au même niveau que celui de la navbar. */
 .mobile-menu__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 30px;
+  height: 70px;
+  flex: 0 0 auto;
+  padding-inline: clamp(18px, 5vw, 56px);
+  margin-bottom: 18px;
 }
+.mobile-menu nav,
+.mobile-menu__social,
+.mobile-menu__foot { padding-inline: clamp(18px, 5vw, 56px); }
 .mobile-menu nav { display: flex; flex-direction: column; }
 .mobile-menu nav a {
   font-family: var(--font-body);
