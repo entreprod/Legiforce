@@ -98,6 +98,17 @@ choisie, et aller à l'**étape 3**.
   collectées (nom, stack, hébergeur, URL, branche, carte des fichiers, pièges).
 - Ne garder que les sections pertinentes (ne pas inventer de contenu).
 
+## Étape 3bis — Vérifier que le kit sera VERSIONNÉ (piège `.gitignore`)
+⚠️ Piège fréquent : si le `.gitignore` du projet ignore `.claude/` ou `CLAUDE.md`,
+le kit n'est jamais poussé → l'installation est un coup d'épée dans l'eau. Corriger :
+- **Retirer** du `.gitignore` toute règle qui masque le kit (`.claude`, `.claude/`,
+  `CLAUDE.md`).
+- **Garder hors-dépôt** uniquement les fichiers locaux/régénérables :
+  `.claude/kit.config`, `.claude/settings.local.json`, `graphify-out/`, `__pycache__/`.
+- Vérifier : `git check-ignore .claude/settings.json CLAUDE.md` ne doit **rien**
+  renvoyer (le kit passe), alors que `git check-ignore .claude/kit.config` doit, lui,
+  bien renvoyer le chemin (fichier local ignoré).
+
 ## Étape 4 — Écrire `.claude/kit.config`
 ```bash
 mkdir -p .claude
@@ -109,7 +120,15 @@ EOF
 - Demander/confirmer l'URL Vercel de prod (sert au rappel du lien live).
 
 ## Étape 5 — Déploiement Vercel (selon complexité)
-- **Projet statique simple** : rien à configurer (Vercel sert le dossier).
+- **Mécanisme par défaut = intégration Git Vercel** : le repo doit être **importé
+  une fois** dans Vercel (vercel.com/new → Import → choisir le repo → Deploy).
+  Ensuite chaque push sur la branche de prod **redéploie tout seul**. Si l'équipe
+  Vercel ne contient pas encore le projet, **guider cet import unique**.
+- ⚠️ **En session cloud, ne PAS tenter le CLI Vercel** (`vercel deploy`) :
+  `api.vercel.com` est hors de la liste blanche réseau de la session → la commande
+  échoue (`Host not in allowlist`). Le déploiement passe donc par l'intégration Git
+  (ci-dessus), ou par une session dont la politique réseau autorise Vercel.
+- **Projet statique simple** : rien d'autre à configurer (Vercel sert le dossier).
 - **Projet avec build / variables d'env / dépendances** : prévenir qu'il faudra,
   côté Vercel/GitHub, régler **Build Command**, **Output Directory**, **Install
   Command** et les **Environment Variables**. Proposer un `vercel.json` adapté

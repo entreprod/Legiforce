@@ -48,3 +48,7 @@ repo**. Réponds en **français**.
 - Toujours la **branche détectée** (jamais codée en dur), jamais de PR.
 - Messages de commit en **français**, format `type(scope): description`.
 - Ne jamais committer de secret.
+- **Déploiement = push Git** (intégration Vercel). Le projet doit être **importé
+  une fois** dans Vercel pour que le push déclenche le redeploy. **Ne PAS utiliser
+  le CLI Vercel en session cloud** : `api.vercel.com` est hors liste blanche réseau
+  → échec (`Host not in allowlist`).
