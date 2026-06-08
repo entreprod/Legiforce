@@ -19,14 +19,16 @@ session (y compris les sessions cloud depuis l'iPhone).
 ## 🔗 Liens en fin de réponse
 Donner les **trois liens du projet** — dans l'ordre : **GitHub** (repo), **tableau
 de bord Vercel**, puis **live** (Vercel) — **une SEULE fois**, tout en bas.
+🔡 **Tout en minuscules (impératif)** : aucun lien de fin ne doit contenir de
+majuscule (les URLs GitHub sont insensibles à la casse → la minuscule marche).
 ⚠️ **Anti-répétition (impératif)** :
 - jamais deux fois dans la même réponse ;
 - **ne PAS les réafficher** sur une réponse de **suivi courte / un simple accusé
   de réception** (typiquement après le hook `Stop`, ou quand il n'y a rien de
   neuf) — sinon ils s'empilent message après message.
 
-🔗 https://github.com/loangm/Legiforce
-🔗 https://vercel.com/loangm/Legiforce
+🔗 https://github.com/loangm/legiforce
+🔗 https://vercel.com/loangm/legiforce
 🔗 https://legiforce.vercel.app
 
 *(Le hook `Stop` sert déjà de filet de sécurité pour le rappel.)*
