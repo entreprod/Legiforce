@@ -29,6 +29,11 @@ deploy_url() {
   [ -f .claude/kit.config ] || return 0
   sed -n 's/^DEPLOY_URL=//p' .claude/kit.config | head -n1 | tr -d '"'
 }
+# Tableau de bord Vercel du projet (3e lien), lu depuis kit.config.
+vercel_url() {
+  [ -f .claude/kit.config ] || return 0
+  sed -n 's/^VERCEL_URL=//p' .claude/kit.config | head -n1 | tr -d '"'
+}
 # Permet de forcer la branche de déploiement via kit.config (sinon auto-détection).
 forced_branch() {
   [ -f .claude/kit.config ] || return 0
@@ -56,10 +61,13 @@ git rev-parse --git-dir >/dev/null 2>&1 || quiet   # pas un dépôt git -> rien
 
 URL="$(deploy_url)"
 REPO="$(repo_url)"
-# Les deux liens du projet, GitHub au-dessus du live, une seule fois en fin de message.
+VERC="$(vercel_url)"
+# Les trois liens (repo GitHub, dashboard Vercel, live), une seule fois en fin de message.
 LINK_MSG=""
 [ -n "$REPO" ] && LINK_MSG="${LINK_MSG}
 🔗 $REPO"
+[ -n "$VERC" ] && LINK_MSG="${LINK_MSG}
+🔗 $VERC"
 [ -n "$URL" ]  && LINK_MSG="${LINK_MSG}
 🔗 $URL"
 

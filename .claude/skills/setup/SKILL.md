@@ -100,6 +100,8 @@ choisie, et aller à l'**étape 3**.
   du remote — **même en session cloud** où l'URL passe par un proxy
   (`.../git/owner/repo`) : prendre les **deux derniers segments** du chemin.
   Ex. : `git remote get-url origin | sed -E 's#\.git$##; s#^.*[/:]([^/]+/[^/]+)$#\1#'`.
+- **`{{VERCEL_PROJECT_URL}}`** = `https://vercel.com/<team>/<projet>` (tableau de
+  bord Vercel). Confirmer le `<team>` (souvent `loangm`) et le nom du projet Vercel.
 - Ne garder que les sections pertinentes (ne pas inventer de contenu).
 
 ## Étape 3bis — Vérifier que le kit sera VERSIONNÉ (piège `.gitignore`)
@@ -118,6 +120,7 @@ le kit n'est jamais poussé → l'installation est un coup d'épée dans l'eau. 
 mkdir -p .claude
 cat > .claude/kit.config <<EOF
 DEPLOY_URL=${DEPLOY_URL:-https://NOM-DU-PROJET.vercel.app}
+VERCEL_URL=${VERCEL_URL:-https://vercel.com/loangm/NOM-DU-PROJET}
 # DEPLOY_BRANCH=   # laisser vide => auto-détection
 EOF
 ```

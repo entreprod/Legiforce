@@ -34,14 +34,14 @@ repo**. Réponds en **français**.
    - Rejet non-fast-forward : `git fetch` → `git rebase origin/$BRANCH` → repousser.
    - ⚠️ Jamais de `--force`. Jamais de Pull Request (sauf demande explicite).
 7. **Confirmer** — push passé, Vercel redéploie (~1-2 min). **Terminer la réponse
-   par les deux liens, GitHub AU-DESSUS du live** (ordre imposé par loangm) : le
-   **lien du repo** (`git remote get-url origin`) puis, **juste en dessous**, le
-   **lien live** (`DEPLOY_URL` de `.claude/kit.config`). ⚠️ Les **deux liens
-   concernent LE MÊME projet** — même `nom_du_projet` dans les deux URL, jamais le
-   GitHub d'un projet et le live d'un autre. **Une seule fois, tout en bas de la
-   réponse — jamais répétés ailleurs** :
+   par les trois liens** (ordre imposé par loangm) : **repo GitHub**
+   (`git remote get-url origin`), puis **tableau de bord Vercel** (`VERCEL_URL` de
+   `.claude/kit.config`), puis **live** (`DEPLOY_URL`). ⚠️ Les **trois concernent
+   LE MÊME projet** — même `nom_du_projet` partout. **Une seule fois, tout en bas
+   de la réponse — jamais répétés ailleurs** :
    ```
    🔗 https://github.com/loangm/nom_du_projet
+   🔗 https://vercel.com/loangm/nom_du_projet
    🔗 https://nom_du_projet.vercel.app
    ```
 
