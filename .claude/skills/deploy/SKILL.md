@@ -38,10 +38,11 @@ repo**. Réponds en **français**.
    **lien du repo** (`git remote get-url origin`) puis, **juste en dessous**, le
    **lien live** (`DEPLOY_URL` de `.claude/kit.config`). ⚠️ Les **deux liens
    concernent LE MÊME projet** — même `nom_du_projet` dans les deux URL, jamais le
-   GitHub d'un projet et le live d'un autre :
+   GitHub d'un projet et le live d'un autre. **Une seule fois, tout en bas de la
+   réponse — jamais répétés ailleurs** :
    ```
    🔗 https://github.com/loangm/nom_du_projet
-   📱 https://nom_du_projet.vercel.app
+   🔗 https://nom_du_projet.vercel.app
    ```
 
 ## Règles

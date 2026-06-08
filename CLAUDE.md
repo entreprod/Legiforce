@@ -17,12 +17,14 @@ session (y compris les sessions cloud depuis l'iPhone).
   s'ouvre tel quel dans un navigateur.
 
 ## 🔗 À la fin de CHAQUE réponse
-Toujours redonner le lien live, en **texte simple** (une ligne propre), pour
-ouverture immédiate sur Safari/iPhone :
+Terminer **chaque** réponse par les **deux liens du projet**, **une seule fois**,
+tout en bas — le **lien GitHub AU-DESSUS** du **lien live**. ⚠️ **Ne pas les
+répéter** ailleurs dans la réponse : une seule occurrence, à la toute fin.
 
-📱 Voir en live : https://legiforce.vercel.app
+🔗 https://github.com/loangm/Legiforce
+🔗 https://legiforce.vercel.app
 
-*(Un hook `Stop` le réaffiche aussi automatiquement, en filet de sécurité.)*
+*(Un hook `Stop` les réaffiche aussi automatiquement, en filet de sécurité.)*
 
 ## 🔁 Workflow Git OBLIGATOIRE (à chaque modif de code)
 1. `git add` + `git commit` — message clair en **français**, format

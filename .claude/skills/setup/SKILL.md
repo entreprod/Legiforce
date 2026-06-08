@@ -96,6 +96,10 @@ choisie, et aller à l'**étape 3**.
 - Lire `CLAUDE.template.md` (à la racine du kit) et le **copier en `CLAUDE.md`**
   à la racine du projet en remplaçant les placeholders avec les infos réelles
   collectées (nom, stack, hébergeur, URL, branche, carte des fichiers, pièges).
+- **`{{REPO_URL}}`** = `https://github.com/<owner>/<repo>`. Déduire `<owner>/<repo>`
+  du remote — **même en session cloud** où l'URL passe par un proxy
+  (`.../git/owner/repo`) : prendre les **deux derniers segments** du chemin.
+  Ex. : `git remote get-url origin | sed -E 's#\.git$##; s#^.*[/:]([^/]+/[^/]+)$#\1#'`.
 - Ne garder que les sections pertinentes (ne pas inventer de contenu).
 
 ## Étape 3bis — Vérifier que le kit sera VERSIONNÉ (piège `.gitignore`)
