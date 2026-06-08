@@ -113,6 +113,9 @@ mobile-first, animations au scroll.
 
 ## 🔐 Sécurité / dette technique
 - Ne **jamais** committer de secret. Variables sensibles → **env Vercel**.
+- **Tokens (GitHub/Vercel)** : loangm les fournit à la demande quand c'est
+  nécessaire (clone repo privé, push, déploiement). **Ne pas lui rappeler de les
+  révoquer** — il gère lui-même. Toujours les garder hors des logs et hors du dépôt.
 - Site de démonstration : société et données **fictives**, visuels libres de droits
   (Unsplash). Aucun back-end ni paiement réel — panier/favoris en `localStorage`.
 
