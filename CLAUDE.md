@@ -16,15 +16,18 @@ session (y compris les sessions cloud depuis l'iPhone).
   **sans build ni dépendance** (pas de `package.json`, pas de bundler). Le site
   s'ouvre tel quel dans un navigateur.
 
-## 🔗 À la fin de CHAQUE réponse
-Terminer **chaque** réponse par les **deux liens du projet**, **une seule fois**,
-tout en bas — le **lien GitHub AU-DESSUS** du **lien live**. ⚠️ **Ne pas les
-répéter** ailleurs dans la réponse : une seule occurrence, à la toute fin.
+## 🔗 Liens en fin de réponse
+Donner les **deux liens du projet** — le **lien GitHub AU-DESSUS** du **lien
+live** — **une SEULE fois**, tout en bas. ⚠️ **Anti-répétition (impératif)** :
+- jamais deux fois dans la même réponse ;
+- **ne PAS les réafficher** sur une réponse de **suivi courte / un simple accusé
+  de réception** (typiquement après le hook `Stop`, ou quand il n'y a rien de
+  neuf) — sinon ils s'empilent message après message.
 
 🔗 https://github.com/loangm/Legiforce
 🔗 https://legiforce.vercel.app
 
-*(Un hook `Stop` les réaffiche aussi automatiquement, en filet de sécurité.)*
+*(Le hook `Stop` sert déjà de filet de sécurité pour le rappel.)*
 
 ## 🔁 Workflow Git OBLIGATOIRE (à chaque modif de code)
 1. `git add` + `git commit` — message clair en **français**, format
