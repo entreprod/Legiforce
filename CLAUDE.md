@@ -17,8 +17,9 @@ session (y compris les sessions cloud depuis l'iPhone).
   s'ouvre tel quel dans un navigateur.
 
 ## 🔗 Liens en fin de réponse
-Donner les **deux liens du projet** — le **lien GitHub AU-DESSUS** du **lien
-live** — **une SEULE fois**, tout en bas. ⚠️ **Anti-répétition (impératif)** :
+Donner les **trois liens du projet** — dans l'ordre : **GitHub** (repo), **live**
+(Vercel), puis **tableau de bord Vercel** — **une SEULE fois**, tout en bas.
+⚠️ **Anti-répétition (impératif)** :
 - jamais deux fois dans la même réponse ;
 - **ne PAS les réafficher** sur une réponse de **suivi courte / un simple accusé
   de réception** (typiquement après le hook `Stop`, ou quand il n'y a rien de
@@ -26,6 +27,7 @@ live** — **une SEULE fois**, tout en bas. ⚠️ **Anti-répétition (impérat
 
 🔗 https://github.com/loangm/Legiforce
 🔗 https://legiforce.vercel.app
+🔗 https://vercel.com/loangm/legiforce
 
 *(Le hook `Stop` sert déjà de filet de sécurité pour le rappel.)*
 
@@ -101,7 +103,7 @@ mobile-first, animations au scroll.
    l'installes. Sinon le hook reste inactif (zéro impact) et le `CLAUDE.md` suffit.
 5. **`/compact`** quand la conversation s'allonge.
 6. **Pas de méta-narration** : appliquer les automatismes du kit (identité git
-   `loangm`, hook `Stop`, règle des deux liens, etc.) **silencieusement**. Ne pas
+   `loangm`, hook `Stop`, règle des liens de fin, etc.) **silencieusement**. Ne pas
    répéter ni expliquer à chaque réponse ce qui est censé être fait par défaut.
 
 ## 🎨 UI / design
