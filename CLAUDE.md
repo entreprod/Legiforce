@@ -100,6 +100,9 @@ mobile-first, animations au scroll.
    (`graphify .`) ferait gagner des tokens sur les prochaines sessions si tu
    l'installes. Sinon le hook reste inactif (zéro impact) et le `CLAUDE.md` suffit.
 5. **`/compact`** quand la conversation s'allonge.
+6. **Pas de méta-narration** : appliquer les automatismes du kit (identité git
+   `loangm`, hook `Stop`, règle des deux liens, etc.) **silencieusement**. Ne pas
+   répéter ni expliquer à chaque réponse ce qui est censé être fait par défaut.
 
 ## 🎨 UI / design
 - Pour concevoir ou revoir une UI : utiliser le skill **ui-ux-pro-max**
