@@ -102,25 +102,38 @@ choisie, et aller à l'**étape 3**.
   Ex. : `git remote get-url origin | sed -E 's#\.git$##; s#^.*[/:]([^/]+/[^/]+)$#\1#'`.
 - **`{{VERCEL_PROJECT_URL}}`** = `https://vercel.com/<team>/<projet>` (tableau de
   bord Vercel). Confirmer le `<team>` (souvent `loangm`) et le nom du projet Vercel.
+  🔤 **Nom de projet Vercel SANS TIRET** : nom du repo en minuscules, sans tiret ni
+  séparateur (`PauseManger` → `pausemanger` → live `https://pausemanger.vercel.app`,
+  dashboard `https://vercel.com/loangm/pausemanger`). Ne pas reprendre un nom
+  auto-suggéré par Vercel s'il ajoute des tirets.
 - Ne garder que les sections pertinentes (ne pas inventer de contenu).
 
-## Étape 3bis — Vérifier que le kit sera VERSIONNÉ (piège `.gitignore`)
-⚠️ Piège fréquent : si le `.gitignore` du projet ignore `.claude/` ou `CLAUDE.md`,
-le kit n'est jamais poussé → l'installation est un coup d'épée dans l'eau. Corriger :
-- **Retirer** du `.gitignore` toute règle qui masque le kit (`.claude`, `.claude/`,
-  `CLAUDE.md`).
-- **Garder hors-dépôt** uniquement les fichiers locaux/régénérables :
-  `.claude/kit.config`, `.claude/settings.local.json`, `graphify-out/`, `__pycache__/`.
-- Vérifier : `git check-ignore .claude/settings.json CLAUDE.md` ne doit **rien**
-  renvoyer (le kit passe), alors que `git check-ignore .claude/kit.config` doit, lui,
-  bien renvoyer le chemin (fichier local ignoré).
+## Étape 3bis — `.gitignore` : adapté au projet + kit versionné
+**a) Créer un `.gitignore` adapté s'il manque (ou le compléter).** Beaucoup de repos
+n'en ont pas → risque de committer `node_modules/`, des builds, des secrets. Mettre
+les règles **utiles à la stack détectée**, et rien d'inutile :
+- Toujours : `node_modules/`, `.env`, `.env.local`, `.env.*.local`, logs (`*.log`).
+- Selon la stack : sortie de build régénérable (`build/`, `dist/`, `.next/`, `out/`,
+  `.svelte-kit/`, `__pycache__/`, `target/`…). Ne PAS en mettre pour une stack absente.
+- Kit (fichiers locaux) : `.claude/kit.config`, `.claude/settings.local.json`,
+  `graphify-out/`.
+- OS/éditeur : `.DS_Store`.
+> ✂️ **Élaguer** : retirer d'un `.gitignore` existant les règles **inutiles** (entrées
+> mortes qui ne correspondent à rien dans le repo) pour le garder court et lisible.
+
+**b) NE PAS masquer le kit (piège fréquent).** Si le `.gitignore` ignore `.claude/`
+ou `CLAUDE.md`, le kit n'est jamais poussé → installation inutile. **Retirer** toute
+règle qui masque `.claude`, `.claude/`, `CLAUDE.md`.
+- Vérifier : `git check-ignore .claude/settings.json CLAUDE.md` ne renvoie **rien**
+  (le kit passe), alors que `git check-ignore .claude/kit.config` renvoie bien le
+  chemin (fichier local ignoré).
 
 ## Étape 4 — Écrire `.claude/kit.config`
 ```bash
 mkdir -p .claude
 cat > .claude/kit.config <<EOF
-DEPLOY_URL=${DEPLOY_URL:-https://NOM-DU-PROJET.vercel.app}
-VERCEL_URL=${VERCEL_URL:-https://vercel.com/loangm/NOM-DU-PROJET}
+DEPLOY_URL=${DEPLOY_URL:-https://nomduprojet.vercel.app}
+VERCEL_URL=${VERCEL_URL:-https://vercel.com/loangm/nomduprojet}
 # DEPLOY_BRANCH=   # laisser vide => auto-détection
 EOF
 ```
@@ -131,6 +144,13 @@ EOF
   une fois** dans Vercel (vercel.com/new → Import → choisir le repo → Deploy).
   Ensuite chaque push sur la branche de prod **redéploie tout seul**. Si l'équipe
   Vercel ne contient pas encore le projet, **guider cet import unique**.
+- 🌐 **Lien public (IMPORTANT — à régler vite)** : Vercel active souvent la
+  **Deployment Protection** (*Vercel Authentication*) par défaut → le lien live
+  renvoie **401/403** à tout visiteur non connecté, alors que le kit sert justement
+  à **partager le lien** (iPhone/Safari). Après le 1er déploiement, **vérifier que le
+  live est public** : `curl -I <DEPLOY_URL>` doit renvoyer **200** (pas 401/403). Si
+  protégé → Vercel → projet → **Settings → Deployment Protection** → désactiver
+  **Vercel Authentication** (au moins en *Production*). À vérifier pour **chaque projet**.
 - ⚠️ **En session cloud, ne PAS tenter le CLI Vercel** (`vercel deploy`) :
   `api.vercel.com` est hors de la liste blanche réseau de la session → la commande
   échoue (`Host not in allowlist`). Le déploiement passe donc par l'intégration Git
@@ -140,6 +160,16 @@ EOF
   côté Vercel/GitHub, régler **Build Command**, **Output Directory**, **Install
   Command** et les **Environment Variables**. Proposer un `vercel.json` adapté
   et lister les variables d'env à créer (sans jamais committer de secret).
+- **Adapter le `vercel.json` au type de repo — UNIQUEMENT si le repo le réclame** :
+  - **CRA (Create React App)** → variable d'env **`CI=false`** (sinon un *warning*
+    ESLint fait échouer le build).
+  - **Backend seul** (Express, Fastify, Koa, FastAPI…) → préréglage *framework*
+    backend Vercel ; exporter l'app (ou `app.listen(process.env.PORT)`).
+  - **Monorepo front + back** (plusieurs dossiers déployables, chacun son
+    `package.json`/manifeste) → préréglage **Services** : `experimentalServices`
+    dans `vercel.json`, **chaque service déclare `framework` OU `entrypoint`**, et le
+    `routePrefix` est **retiré** avant d'atteindre le service. Détails + exemple
+    complet : [`references/vercel-services.md`](references/vercel-services.md).
 
 ## Étape 6 — Récap
 Présenter en français : stack retenue, branche de prod, URL, fichiers clés,
