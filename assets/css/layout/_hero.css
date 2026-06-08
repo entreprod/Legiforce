@@ -1,0 +1,285 @@
+/* ==========================================================================
+   Hero (page d'accueil)
+   Objectifs : tenir dans la première hauteur d'écran, respirer entre les
+   éléments, et mettre le visuel produit en valeur dès le mobile.
+   ========================================================================== */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: calc(100svh - 108px);
+  padding-block: clamp(28px, 4vw, 60px);
+  overflow: hidden;
+}
+/* halo doux dans la teinte de marque, derrière le contenu */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -14%;
+  right: -6%;
+  width: min(46vw, 540px);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 26%, transparent) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+.hero .container { position: relative; z-index: 1; }
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: clamp(36px, 5vw, 76px);
+  align-items: center;
+}
+
+/* ----------  Colonne texte  ---------- */
+.hero__content { display: flex; flex-direction: column; align-items: flex-start; }
+.hero__content .eyebrow { margin-bottom: clamp(26px, 3.2vw, 40px); }
+.hero__title {
+  font-family: var(--font-disp);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(3.2rem, 9.6vw, 7.4rem);
+  line-height: 1.04;
+  letter-spacing: -.005em;
+  margin: 0;
+}
+.hero__title .out { color: transparent; -webkit-text-stroke: 2px var(--ink); }
+.hero__title .accent { color: var(--accent); }
+.hero p.lead {
+  font-size: clamp(1rem, 1.3vw, 1.14rem);
+  color: var(--ink-soft);
+  max-width: 42ch;
+  margin: clamp(30px, 3.6vw, 42px) 0 0;
+}
+.hero__cta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: clamp(34px, 4.2vw, 50px);
+}
+
+/* ----------  Bandeau statistiques (sous le hero)  ---------- */
+.hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(28px, 5vw, 64px);
+  margin-top: clamp(40px, 5vw, 64px);
+  padding-top: clamp(26px, 3vw, 36px);
+  border-top: 1px solid var(--line);
+}
+.hero__stats b { font-family: var(--font-disp); font-weight: 400; font-size: 2rem; display: block; }
+.hero__stats span { font-size: .78rem; color: var(--muted); letter-spacing: .04em; }
+
+/* ----------  Colonne visuelle  ---------- */
+.hero__visual {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-height: min(72vh, calc(100svh - 200px));
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.hero__visual img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+.hero__visual:hover img { transform: scale(1.05); }
+.hero__tag {
+  position: absolute;
+  left: 18px; bottom: 18px;
+  background: rgba(244,241,234,.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 12px 18px;
+  border-radius: 100px;
+  font-size: .78rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero__tag::before {
+  content: "";
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 26%, transparent);
+}
+.hero__badge {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 96px; height: 96px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-family: var(--font-disp);
+  font-size: .8rem;
+  line-height: 1.1;
+  transform: rotate(-12deg);
+  animation: spin-badge 14s linear infinite;
+}
+@keyframes spin-badge { to { transform: rotate(348deg); } }
+
+/* ----------  Responsive  ---------- */
+@media (max-width: 900px) {
+  .hero {
+    min-height: auto;
+    padding-block: clamp(24px, 6vw, 44px);
+  }
+  .hero::before { width: 72vw; top: -8%; }
+  .hero__grid { grid-template-columns: 1fr; gap: clamp(30px, 7vw, 46px); }
+  /* le visuel suit directement le texte et reste bien visible */
+  .hero__visual {
+    width: 100%;
+    max-width: 560px;
+    margin-inline: auto;
+    aspect-ratio: 4 / 5;
+    max-height: 58vh;
+  }
+}
+@media (max-width: 680px) {
+  .hero__cta { gap: 10px; width: 100%; }
+  .hero__cta .btn { flex: 1 1 auto; }
+  .hero__stats { gap: 24px; }
+  .hero__stats b { font-size: 1.7rem; }
+  .hero__visual { aspect-ratio: 5 / 6; max-height: 56vh; }
+  .hero__badge { width: 78px; height: 78px; font-size: .72rem; }
+}
+
+/* ==========================================================================
+   Hero "cover" plein écran (accueil) — image plein cadre + texte surimposé
+   ========================================================================== */
+.hero.hero--cover {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #fff;
+  padding: clamp(80px, 12vh, 110px) 0 clamp(116px, 17vh, 168px);
+}
+.hero--cover::before { content: none; }            /* pas de halo sur l'image */
+/* diaporama plein cadre */
+.hero__slides { position: absolute; inset: 0; z-index: 0; }
+.hero__slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease);
+}
+.hero__slide.is-active { opacity: 1; }
+/* triple dégradé : sombre en haut, transparent au centre (on voit l'image), sombre en bas */
+.hero--cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg,
+    rgba(20,17,13,.62) 0%,
+    rgba(20,17,13,.18) 20%,
+    rgba(20,17,13,0) 40%,
+    rgba(20,17,13,0) 58%,
+    rgba(20,17,13,.24) 78%,
+    rgba(20,17,13,.72) 100%);
+}
+.hero__cover-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 960px;
+  padding: 0 clamp(20px, 5vw, 40px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.hero--cover .eyebrow { color: #fff; justify-content: center; margin-bottom: clamp(18px, 3vw, 28px); }
+.hero--cover .eyebrow::before { background: #fff; }
+.hero--cover .hero__title {
+  color: #fff;
+  font-size: clamp(4rem, 20vw, 11rem);
+  line-height: 1.08;
+  letter-spacing: -.01em;
+  margin: 0;
+  text-shadow: 0 2px 30px rgba(0,0,0,.55), 0 2px 8px rgba(0,0,0,.5);
+}
+.hero--cover .hero__title .accent { color: var(--accent); }
+.hero__cover-sub {
+  margin: clamp(22px, 3.2vw, 34px) 0 clamp(34px, 4.5vw, 46px);
+  max-width: 26ch;
+  text-wrap: balance;
+  font-size: clamp(1rem, 1.4vw, 1.18rem);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, .92);
+  text-shadow: 0 1px 18px rgba(0,0,0,.35);
+}
+.hero__cta--center { justify-content: center; }
+/* boutons identiques, empilés et centrés */
+.hero--cover .hero__cta {
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 0;
+  width: 100%;
+}
+.hero--cover .hero__cta .btn { width: min(100%, 340px); flex: 0 0 auto; }
+.hero__dots {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+.hero__dots button {
+  width: 8px; height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .45);
+  cursor: pointer;
+  transition: background .25s var(--ease), width .25s var(--ease);
+}
+.hero__dots button.is-active { background: #fff; width: 22px; border-radius: 5px; }
+.hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 66px;
+  z-index: 2;
+  transform: translateX(-50%);
+  width: 46px; height: 46px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 1.3rem;
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: 50%;
+  transition: background .25s, color .25s;
+  animation: heroScroll 2.2s var(--ease) infinite;
+}
+.hero__scroll:hover { background: #fff; color: var(--ink); }
+@keyframes heroScroll {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 7px); }
+}
+
+/* Bandeau statistiques centré, sous le hero cover */
+.hero__stats--center {
+  justify-content: center;
+  text-align: center;
+  border-top: none;
+  margin-top: 0;
+  padding-top: 0;
+  gap: clamp(28px, 6vw, 72px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__scroll { animation: none; }
+}

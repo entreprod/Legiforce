@@ -1,0 +1,25 @@
+/* ==========================================================================
+   Avis clients (fiche produit)
+   ========================================================================== */
+.stars { color: #f5a623; font-size: .8rem; letter-spacing: 1px; }
+
+.reviews {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: clamp(24px, 4vw, 52px);
+  align-items: start;
+}
+.reviews__score { text-align: center; }
+.reviews__score b { font-family: var(--font-disp); font-weight: 400; font-size: 3.4rem; display: block; line-height: 1; }
+.reviews__score .stars { font-size: 1rem; }
+.reviews__count { display: block; color: var(--muted); font-size: .82rem; margin-top: 4px; }
+.reviews__bars { margin-top: 18px; display: grid; gap: 6px; text-align: left; }
+.rbar { display: flex; align-items: center; gap: 8px; font-size: .72rem; color: var(--ink-soft); }
+.rbar i { flex: 1; height: 6px; background: var(--line); border-radius: 100px; overflow: hidden; display: block; }
+.rbar u { display: block; height: 100%; background: var(--accent); }
+.reviews__list { display: grid; gap: 14px; }
+.review { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.review__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.review p { margin: 0; color: var(--ink-soft); font-size: .92rem; }
+
+@media (max-width: 680px) { .reviews { grid-template-columns: 1fr; } }

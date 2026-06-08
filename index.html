@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LEGIFORCE — Streetwear féminin | Boutique en ligne</title>
+  <meta name="description" content="LEGIFORCE, le streetwear féminin qui ne demande pas la permission. Hoodies oversize, cargos, vestes et sneakers. Livraison offerte dès 80€.">
+  <meta name="theme-color" content="#f4f1ea">
+  <link rel="canonical" href="https://legiforce.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LEGIFORCE">
+  <meta property="og:title" content="LEGIFORCE — Streetwear féminin | Boutique en ligne">
+  <meta property="og:description" content="LEGIFORCE, le streetwear féminin qui ne demande pas la permission. Hoodies oversize, cargos, vestes et sneakers. Livraison offerte dès 80€.">
+  <meta property="og:url" content="https://legiforce.vercel.app/">
+  <meta property="og:image" content="https://legiforce.vercel.app/assets/img/hero/hero-1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-family='Arial' font-weight='bold'>L</text></svg>">
+</head>
+<body data-page="index.html">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero hero--cover">
+      <div class="hero__slides" aria-hidden="true">
+        <img class="hero__slide is-active" src="assets/img/hero/hero-1.jpg" alt="">
+        <img class="hero__slide" src="assets/img/looks/look-1.jpg" alt="">
+        <img class="hero__slide" src="assets/img/collections/collection-2.jpg" alt="">
+      </div>
+      <div class="hero__cover-inner reveal is-in">
+        <span class="eyebrow">Nouvelle saison · SS26</span>
+        <h1 class="hero__title">OWN THE<br><span class="accent">STREET.</span></h1>
+        <p class="hero__cover-sub">Le streetwear féminin qui ne demande pas la permission.</p>
+        <div class="hero__cta hero__cta--center">
+          <a href="boutique.html" class="btn btn--light">Découvrir la boutique <span class="arrow">→</span></a>
+          <a href="collections.html" class="btn btn--outline-light">Voir les collections</a>
+        </div>
+      </div>
+      <div class="hero__dots" id="heroDots"></div>
+      <a class="hero__scroll" href="#univers" aria-label="Découvrir la suite">↓</a>
+    </section>
+
+    <!-- MARQUEE BAND -->
+    <div class="band" aria-hidden="true">
+      <div class="track">
+        <span>OVERSIZE <span class="star">✦</span> RESPONSABLE <span class="star">✦</span> URBAIN <span class="star">✦</span> SANS GENRE DICTÉ <span class="star">✦</span> ÉDITION LIMITÉE <span class="star">✦</span> FAIT À PARIS <span class="star">✦</span>&nbsp;</span>
+        <span>OVERSIZE <span class="star">✦</span> RESPONSABLE <span class="star">✦</span> URBAIN <span class="star">✦</span> SANS GENRE DICTÉ <span class="star">✦</span> ÉDITION LIMITÉE <span class="star">✦</span> FAIT À PARIS <span class="star">✦</span>&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- CATEGORIES / COLLECTIONS -->
+    <section class="section container" id="univers">
+      <div class="section-head section-head--row">
+        <div>
+          <span class="eyebrow">Nos univers</span>
+          <h2>Trois collections,<br>une seule attitude.</h2>
+        </div>
+        <a href="collections.html" class="link-arrow">Tout explorer →</a>
+      </div>
+      <div class="cat-grid" id="homeCollections"></div>
+    </section>
+
+    <!-- BEST SELLERS -->
+    <section class="section container" style="padding-top:0">
+      <div class="section-head section-head--row">
+        <div>
+          <span class="eyebrow">Les plus désirés</span>
+          <h2>Best-sellers</h2>
+        </div>
+        <a href="boutique.html" class="link-arrow">Toute la boutique →</a>
+      </div>
+      <div class="carousel" id="homeBestsellers"></div>
+    </section>
+
+    <!-- EDITORIAL -->
+    <section class="section container" style="padding-top:0">
+      <div class="editorial reveal">
+        <img src="assets/img/products/product-sneakers-1.jpg" alt="Lookbook LEGIFORCE">
+        <div class="editorial__body">
+          <span class="eyebrow" style="color:var(--accent)">Lookbook SS26</span>
+          <h2>Concrete<br>Bloom.</h2>
+          <p>Le bitume rencontre la couleur. Une garde-robe qui ose les teintes acidulées, les imprimés graphiques et les volumes assumés.</p>
+          <a href="collections.html#concrete-bloom" class="btn btn--light">Découvrir le lookbook <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW ARRIVALS -->
+    <section class="section container" style="padding-top:0">
+      <div class="section-head section-head--row">
+        <div>
+          <span class="eyebrow">Fraîchement arrivé</span>
+          <h2>Nouveautés</h2>
+        </div>
+        <a href="boutique.html?sort=new" class="link-arrow">Voir les nouveautés →</a>
+      </div>
+      <div class="carousel" id="homeNew"></div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section--tight container">
+      <div class="features reveal">
+        <div class="feature"><span data-icon="truck"></span><h4>Livraison express</h4><p>Offerte dès 80€ d'achat, expédiée en 48h partout en France.</p></div>
+        <div class="feature"><span data-icon="refresh"></span><h4>Retours gratuits</h4><p>30 jours pour changer d'avis. Retour simple et sans frais.</p></div>
+        <div class="feature"><span data-icon="shield"></span><h4>Paiement sécurisé</h4><p>Paiement en 3x sans frais. Données chiffrées et protégées.</p></div>
+        <div class="feature"><span data-icon="leaf"></span><h4>Mode responsable</h4><p>Coton bio, matières recyclées et production éthique certifiée.</p></div>
+      </div>
+    </section>
+
+    <!-- LOOKBOOK GRID -->
+    <section class="section container" style="padding-top:0">
+      <div class="section-head" style="text-align:center">
+        <span class="eyebrow" style="justify-content:center">@legiforce</span>
+        <h2 style="font-family:var(--font-disp);font-weight:400;text-transform:uppercase;font-size:clamp(2rem,5vw,3.6rem)">Rejoins le mouvement</h2>
+        <p style="color:var(--ink-soft);max-width:48ch;margin:8px auto 0">Tague <strong>#legiforce</strong> pour apparaître dans notre galerie et inspirer la communauté.</p>
+      </div>
+      <div class="gram-grid" id="gramGrid"></div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="section--tight container" style="padding-bottom:clamp(56px,9vw,120px)">
+      <div class="newsletter reveal">
+        <span class="eyebrow" style="color:var(--accent);justify-content:center">-10% sur ta 1ʳᵉ commande</span>
+        <h2>Entre dans le crew</h2>
+        <p>Drops en avant-première, ventes privées et ton code de bienvenue STREET10.</p>
+        <form data-newsletter>
+          <input type="email" placeholder="Adresse e-mail" required aria-label="Adresse e-mail">
+          <button class="btn btn--accent" type="submit">Je m'inscris</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/pages/index.js"></script>
+</body>
+</html>

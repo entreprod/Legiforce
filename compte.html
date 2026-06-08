@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon compte — LEGIFORCE</title>
+  <meta name="description" content="Connectez-vous ou créez votre compte LEGIFORCE pour suivre vos commandes et accéder aux ventes privées.">
+  <meta name="theme-color" content="#f4f1ea">
+  <link rel="canonical" href="https://legiforce.vercel.app/compte.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LEGIFORCE">
+  <meta property="og:title" content="Mon compte — LEGIFORCE">
+  <meta property="og:description" content="Connectez-vous ou créez votre compte LEGIFORCE pour suivre vos commandes et accéder aux ventes privées.">
+  <meta property="og:url" content="https://legiforce.vercel.app/compte.html">
+  <meta property="og:image" content="https://legiforce.vercel.app/assets/img/hero/hero-1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-family='Arial' font-weight='bold'>L</text></svg>">
+</head>
+<body data-page="compte.html">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="section--tight container">
+      <div class="breadcrumb"><a href="index.html">Accueil</a><span>/</span> Mon compte</div>
+      <div class="auth">
+        <div class="auth__visual">
+          <img src="assets/img/products/product-hoodie-2.jpg" alt="Streetwear LEGIFORCE">
+          <div class="quote">
+            <span class="eyebrow" style="color:var(--accent)">Crew LEGIFORCE</span>
+            <p>Rejoins le crew, prends la rue.</p>
+          </div>
+        </div>
+        <div class="auth__panel">
+          <div class="auth__tabs">
+            <button id="tabLogin" class="is-active">Connexion</button>
+            <button id="tabRegister">Créer un compte</button>
+          </div>
+
+          <!-- LOGIN -->
+          <form id="formLogin">
+            <h2 style="font-family:var(--font-disp);font-weight:400;text-transform:uppercase;font-size:1.8rem;margin-bottom:6px">Re-bonjour 👋</h2>
+            <p style="color:var(--ink-soft);margin:0 0 24px;font-size:.92rem">Connecte-toi pour retrouver tes commandes et tes favoris.</p>
+            <div class="field">
+              <label for="loginEmail">Adresse e-mail</label>
+              <input type="email" id="loginEmail" placeholder="ton@email.com" required>
+            </div>
+            <div class="field">
+              <label for="loginPwd">Mot de passe</label>
+              <input type="password" id="loginPwd" placeholder="••••••••" required>
+            </div>
+            <div class="checkrow" style="justify-content:space-between">
+              <label style="display:flex;gap:8px;align-items:center"><input type="checkbox"> Se souvenir de moi</label>
+              <a href="#">Mot de passe oublié ?</a>
+            </div>
+            <button class="btn btn--accent btn--block" type="submit">Se connecter</button>
+            <div class="divider">ou continuer avec</div>
+            <div class="social-auth">
+              <button type="button" data-social>Google</button>
+              <button type="button" data-social>Apple</button>
+            </div>
+            <p class="form-foot">Pas encore de compte ? <a href="#" id="goRegister">Inscris-toi</a></p>
+          </form>
+
+          <!-- REGISTER -->
+          <form id="formRegister" style="display:none">
+            <h2 style="font-family:var(--font-disp);font-weight:400;text-transform:uppercase;font-size:1.8rem;margin-bottom:6px">Rejoins le crew</h2>
+            <p style="color:var(--ink-soft);margin:0 0 24px;font-size:.92rem">Crée ton compte et reçois <strong>-10%</strong> sur ta première commande.</p>
+            <div class="field field--row">
+              <div><label for="rgFirst">Prénom</label><input type="text" id="rgFirst" placeholder="Léa" required></div>
+              <div><label for="rgLast">Nom</label><input type="text" id="rgLast" placeholder="Martin" required></div>
+            </div>
+            <div class="field">
+              <label for="rgEmail">Adresse e-mail</label>
+              <input type="email" id="rgEmail" placeholder="ton@email.com" required>
+            </div>
+            <div class="field">
+              <label for="rgPwd">Mot de passe</label>
+              <input type="password" id="rgPwd" placeholder="8 caractères minimum" minlength="8" required>
+            </div>
+            <div class="checkrow">
+              <input type="checkbox" id="rgTerms" required>
+              <span>J'accepte les <a href="cgv.html">conditions générales</a> et la <a href="confidentialite.html">politique de confidentialité</a>.</span>
+            </div>
+            <div class="checkrow" style="margin-top:-8px">
+              <input type="checkbox" id="rgNews" checked>
+              <span>Je veux recevoir les drops & offres exclusives par e-mail.</span>
+            </div>
+            <button class="btn btn--accent btn--block" type="submit">Créer mon compte</button>
+            <p class="form-foot">Déjà membre ? <a href="#" id="goLogin">Connecte-toi</a></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/pages/compte.js"></script>
+</body>
+</html>

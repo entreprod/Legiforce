@@ -1,0 +1,53 @@
+/* ==========================================================================
+   LEGIFORCE — Streetwear féminin
+   Point d'entrée des styles.
+
+   Le design est découpé par responsabilité et assemblé ici via @import :
+     base/        → tokens, reset, utilitaires, responsive global
+     components/  → éléments réutilisables (boutons, header, cartes…)
+     layout/      → grandes zones de mise en page (hero, bandeau, page-hero)
+     pages/       → styles propres à une page (boutique, produit, panier…)
+
+   L'ordre des imports reflète la cascade : tokens et base d'abord,
+   responsive en dernier.
+   ========================================================================== */
+
+/* --- Base --- */
+@import "base/_tokens.css";
+@import "base/_base.css";
+
+/* --- Composants --- */
+@import "components/_buttons.css";
+@import "components/_header.css";
+
+/* --- Mise en page --- */
+@import "layout/_hero.css";
+@import "layout/_marquee.css";
+
+/* --- Composants (suite) --- */
+@import "components/_cards.css";
+@import "components/_content-blocks.css";
+@import "components/_newsletter.css";
+@import "components/_footer.css";
+
+/* --- Mise en page (suite) --- */
+@import "layout/_page-hero.css";
+
+/* --- Pages --- */
+@import "pages/_shop.css";
+@import "pages/_product.css";
+@import "pages/_reviews.css";
+@import "pages/_cart.css";
+@import "pages/_checkout.css";
+@import "pages/_account.css";
+@import "pages/_contact.css";
+@import "pages/_legal.css";
+
+/* --- Composants flottants --- */
+@import "components/_toast.css";
+
+/* --- Animations & micro-interactions --- */
+@import "base/_animations.css";
+
+/* --- Responsive global (en dernier) --- */
+@import "base/_responsive.css";

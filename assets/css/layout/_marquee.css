@@ -1,0 +1,21 @@
+/* ==========================================================================
+   Bandeau défilant (marquee)
+   ========================================================================== */
+.band {
+  background: var(--ink);
+  color: var(--bg);
+  padding-block: 16px;
+  overflow: hidden;
+  border-block: 1px solid var(--ink);
+}
+.band .track {
+  display: inline-flex;
+  gap: 2.4rem;
+  white-space: nowrap;
+  animation: marquee 30s linear infinite;
+  font-family: var(--font-disp);
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  text-transform: uppercase;
+}
+.band .track span { display: inline-flex; align-items: center; gap: 2.4rem; }
+.band .star { color: var(--accent); }

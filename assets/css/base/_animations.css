@@ -1,0 +1,43 @@
+/* ==========================================================================
+   Animations & micro-interactions premium
+   (toujours dégradables — voir prefers-reduced-motion en bas)
+   ========================================================================== */
+
+/* Apparition au scroll — léger décalage en cascade dans les grilles */
+.product-grid .reveal:nth-child(2),
+.cat-grid .reveal:nth-child(2) { transition-delay: .06s; }
+.product-grid .reveal:nth-child(3),
+.cat-grid .reveal:nth-child(3) { transition-delay: .12s; }
+.product-grid .reveal:nth-child(4),
+.cat-grid .reveal:nth-child(4) { transition-delay: .18s; }
+
+/* Cartes univers : léger soulèvement au survol */
+.cat-card { transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+.cat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+
+/* Retour tactile sur les éléments cliquables */
+.btn:active { transform: translateY(0) scale(.97); }
+.icon-btn:active { transform: scale(.9); }
+.card__fav:active { transform: scale(.88); }
+.size-btn:active, .color-pick:active, .chip:active { transform: scale(.96); }
+
+/* Lien favori sur la carte : petit battement quand activé */
+.card__fav.is-active svg { animation: favPop .35s var(--ease); }
+@keyframes favPop { 0% { transform: scale(.6); } 60% { transform: scale(1.2); } 100% { transform: scale(1); } }
+
+/* Accroche douce sur les liens fléchés */
+.link-arrow { will-change: gap; }
+
+/* Image produit : zoom déjà géré dans _cards.css ; on lisse le rendu */
+.card__media img, .cat-card img, .gram img { will-change: transform; backface-visibility: hidden; }
+
+/* Accessibilité : on coupe tout si l'utilisateur préfère moins d'animations */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}

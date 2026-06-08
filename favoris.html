@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mes favoris — LEGIFORCE</title>
+  <meta name="description" content="Retrouvez vos pièces favorites LEGIFORCE et ajoutez-les au panier en un clic.">
+  <meta name="theme-color" content="#f4f1ea">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-family='Arial' font-weight='bold'>L</text></svg>">
+</head>
+<body data-page="favoris.html">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Accueil</a><span>/</span> Mes favoris</div>
+        <h1>Mes favoris</h1>
+        <p>Tes coups de cœur réunis. Ajoute-les au panier quand tu es prête.</p>
+      </div>
+    </section>
+
+    <section class="section--tight container">
+      <div class="product-grid" id="favGrid"></div>
+      <div id="favEmpty" class="empty-state" style="display:none">
+        <h3>Ta liste est vide</h3>
+        <p>Touche le cœur sur une pièce pour la retrouver ici.</p>
+        <a href="boutique.html" class="btn btn--accent">Découvrir la boutique <span class="arrow">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/pages/favoris.js"></script>
+</body>
+</html>

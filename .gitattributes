@@ -1,0 +1,13 @@
+# Normalisation des fins de ligne
+* text=auto eol=lf
+
+# Binaires (pas de normalisation EOL)
+*.jpg  binary
+*.jpeg binary
+*.png  binary
+*.gif  binary
+*.ico  binary
+*.webp binary
+*.glb  binary
+*.woff  binary
+*.woff2 binary

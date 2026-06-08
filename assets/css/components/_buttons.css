@@ -1,0 +1,47 @@
+/* ==========================================================================
+   Boutons & liens fléchés
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6em;
+  padding: 15px 30px;
+  border: 1.5px solid var(--ink);
+  border-radius: 100px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  font-size: .82rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  transition: transform .35s var(--ease), background .3s, color .3s, box-shadow .3s;
+  white-space: nowrap;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.btn--accent { background: var(--accent); border-color: var(--accent); }
+.btn--ghost { background: transparent; color: var(--ink); }
+.btn--ghost:hover { background: var(--ink); color: #fff; }
+.btn--light { background: #fff; color: var(--ink); border-color: #fff; }
+.btn--block { width: 100%; }
+.btn--sm { padding: 11px 20px; font-size: .74rem; }
+.btn .arrow { transition: transform .35s var(--ease); }
+.btn:hover .arrow { transform: translateX(4px); }
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  font-weight: 600;
+  font-size: .82rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 3px;
+  transition: gap .3s var(--ease), color .3s;
+}
+.link-arrow:hover { gap: .9em; color: var(--accent); border-color: var(--accent); }
+
+/* Variante claire à contour (sur image / fond sombre) */
+.btn--outline-light { background: transparent; border-color: rgba(255, 255, 255, .7); color: #fff; }
+.btn--outline-light:hover { background: #fff; border-color: #fff; color: var(--ink); }

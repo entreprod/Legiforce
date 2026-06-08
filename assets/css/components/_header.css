@@ -1,0 +1,197 @@
+/* ==========================================================================
+   En-tête : barre d'annonce, header sticky, navigation, menu mobile
+   (markup généré par buildHeader() dans assets/js/site.js)
+   ========================================================================== */
+
+/* ----------  Barre d'annonce  ---------- */
+.announce {
+  background: var(--ink);
+  color: #fff;
+  font-size: .76rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.announce .track {
+  display: inline-flex;
+  gap: 3rem;
+  padding-block: 9px;
+  animation: marquee 28s linear infinite;
+}
+.announce span { display: inline-flex; align-items: center; gap: 3rem; }
+.announce b { color: var(--accent); font-weight: 600; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ----------  Header  ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(244, 241, 234, .82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line-soft);
+  transition: box-shadow .3s, background .3s;
+}
+.header.is-scrolled { box-shadow: 0 10px 30px -22px rgba(0,0,0,.5); }
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  height: 70px;
+}
+.brand {
+  font-family: var(--font-disp);
+  font-size: 1.95rem;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: .06rem;
+  line-height: 1;
+}
+.brand .dot { color: var(--accent); }
+.brand small {
+  font-family: var(--font-body);
+  font-size: .54rem;
+  letter-spacing: .3em;
+  font-weight: 600;
+  color: var(--muted);
+  align-self: flex-end;
+  margin-bottom: 4px;
+}
+
+.nav { display: flex; gap: 4px; }
+.nav a {
+  position: relative;
+  padding: 10px 14px;
+  font-size: .82rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  color: var(--ink);
+  border-radius: 8px;
+  transition: color .25s;
+}
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 14px; right: 14px; bottom: 6px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s var(--ease);
+}
+.nav a:hover::after,
+.nav a.is-active::after { transform: scaleX(1); }
+.nav a.is-active { font-weight: 600; }
+
+.header__actions { display: flex; align-items: center; gap: 4px; }
+.icon-btn {
+  width: 42px; height: 42px;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  color: var(--ink);
+  position: relative;
+  transition: background .25s;
+}
+.icon-btn:hover { background: rgba(20,17,13,.07); }
+.icon-btn svg { width: 21px; height: 21px; }
+.cart-badge {
+  position: absolute;
+  top: 4px; right: 4px;
+  min-width: 18px; height: 18px;
+  padding: 0 4px;
+  background: var(--accent);
+  color: #fff;
+  font-size: .64rem;
+  font-weight: 700;
+  border-radius: 100px;
+  display: grid;
+  place-items: center;
+  transform: scale(0);
+  transition: transform .3s var(--ease);
+}
+.cart-badge.is-visible { transform: scale(1); }
+
+.burger { display: none; }
+
+/* ----------  Menu mobile  ---------- */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--bg);
+  transform: translateX(100%);
+  transition: transform .45s var(--ease);
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  visibility: hidden;
+}
+.mobile-menu.is-open { transform: translateX(0); visibility: visible; }
+.mobile-menu__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+.mobile-menu nav { display: flex; flex-direction: column; }
+.mobile-menu nav a {
+  font-family: var(--font-body);
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.mobile-menu__foot { margin-top: auto; display: grid; gap: 12px; }
+.mobile-menu__social { display: flex; gap: 10px; margin-top: 22px; }
+.mobile-menu__social a {
+  width: 38px; height: 38px;
+  display: grid; place-items: center;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  transition: color .2s;
+}
+.mobile-menu__social a:hover { color: var(--accent); }
+.mobile-menu__social svg { width: 18px; height: 18px; }
+
+/* ----------  Accueil : header transparent par-dessus le hero plein écran  ---------- */
+body[data-page="index.html"] .announce { display: none; }
+body[data-page="index.html"] .header {
+  position: fixed;
+  left: 0; right: 0; top: 0;
+  background: transparent;
+  border-bottom-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+body[data-page="index.html"] .header .brand,
+body[data-page="index.html"] .header .nav a,
+body[data-page="index.html"] .header .icon-btn { color: #fff; }
+body[data-page="index.html"] .header .brand .dot { color: var(--accent); }
+body[data-page="index.html"] .header .icon-btn:hover { background: rgba(255, 255, 255, .15); }
+
+/* …et redevient solide dès qu'on défile */
+body[data-page="index.html"] .header.is-scrolled {
+  background: rgba(244, 241, 234, .92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: var(--line-soft);
+}
+body[data-page="index.html"] .header.is-scrolled .brand,
+body[data-page="index.html"] .header.is-scrolled .nav a,
+body[data-page="index.html"] .header.is-scrolled .icon-btn { color: var(--ink); }
+body[data-page="index.html"] .header.is-scrolled .brand .dot { color: var(--accent); }
+body[data-page="index.html"] .header.is-scrolled .icon-btn:hover { background: rgba(20, 17, 13, .07); }

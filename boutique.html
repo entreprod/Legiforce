@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boutique — LEGIFORCE Streetwear féminin</title>
+  <meta name="description" content="Découvrez toute la collection LEGIFORCE : hoodies, cargos, vestes, robes et sneakers streetwear pour femmes.">
+  <meta name="theme-color" content="#f4f1ea">
+  <link rel="canonical" href="https://legiforce.vercel.app/boutique.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LEGIFORCE">
+  <meta property="og:title" content="Boutique — LEGIFORCE Streetwear féminin">
+  <meta property="og:description" content="Découvrez toute la collection LEGIFORCE : hoodies, cargos, vestes, robes et sneakers streetwear pour femmes.">
+  <meta property="og:url" content="https://legiforce.vercel.app/boutique.html">
+  <meta property="og:image" content="https://legiforce.vercel.app/assets/img/hero/hero-1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-family='Arial' font-weight='bold'>L</text></svg>">
+</head>
+<body data-page="boutique.html">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Accueil</a><span>/</span> Boutique</div>
+        <h1>La Boutique</h1>
+        <p>Tout le vestiaire streetwear féminin LEGIFORCE. Filtre par catégorie, collection ou couleur et trouve la pièce qui te ressemble.</p>
+      </div>
+    </section>
+
+    <section class="section--tight container">
+      <div class="shop-layout">
+        <!-- FILTRES -->
+        <aside class="filters" id="filters">
+          <div class="filter-group">
+            <h4>Catégories</h4>
+            <ul class="filter-list" id="filterCats"></ul>
+          </div>
+          <div class="filter-group">
+            <h4>Collections</h4>
+            <ul class="filter-list" id="filterCols"></ul>
+          </div>
+          <div class="filter-group">
+            <h4>Couleurs</h4>
+            <div class="color-dots" id="filterColors"></div>
+          </div>
+          <div class="filter-group">
+            <h4>Prix maximum : <span id="priceVal">150€</span></h4>
+            <input type="range" min="30" max="150" value="150" step="10" id="priceRange" style="width:100%">
+          </div>
+          <button class="btn btn--ghost btn--block btn--sm" id="resetFilters">Réinitialiser</button>
+        </aside>
+
+        <!-- RESULTATS -->
+        <div>
+          <div class="shop-toolbar">
+            <button class="chip filter-toggle" id="filterToggle">⚙ Filtres</button>
+            <input type="search" id="searchInput" class="shop-search" placeholder="Rechercher un article…" aria-label="Rechercher un article">
+            <span class="count" id="resultCount"></span>
+            <select id="sortSelect" aria-label="Trier">
+              <option value="featured">Trier : En vedette</option>
+              <option value="new">Nouveautés</option>
+              <option value="price-asc">Prix croissant</option>
+              <option value="price-desc">Prix décroissant</option>
+              <option value="rating">Mieux notés</option>
+            </select>
+          </div>
+          <div class="chips" id="activeChips"></div>
+          <div class="product-grid" id="shopGrid"></div>
+          <div id="noResult" class="empty-state" style="display:none">
+            <h3>Aucun résultat</h3>
+            <p>Essaie d'élargir tes filtres pour trouver ton bonheur.</p>
+            <button class="btn" onclick="document.getElementById('resetFilters').click()">Réinitialiser les filtres</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/pages/boutique.js"></script>
+</body>
+</html>

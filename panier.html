@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon panier — LEGIFORCE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-family='Arial' font-weight='bold'>L</text></svg>">
+</head>
+<body data-page="panier.html">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Accueil</a><span>/</span> Panier</div>
+        <h1>Mon panier</h1>
+      </div>
+    </section>
+
+    <section class="section--tight container">
+      <div id="cartArea"></div>
+    </section>
+
+    <section class="section container" id="favSection" style="padding-top:0;display:none">
+      <div class="section-head"><span class="eyebrow">Tes coups de cœur</span><h2 style="font-family:var(--font-disp);font-weight:400;text-transform:uppercase;font-size:clamp(1.8rem,4vw,3rem)">Mes favoris</h2></div>
+      <div class="product-grid" id="favGrid"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/pages/panier.js"></script>
+</body>
+</html>

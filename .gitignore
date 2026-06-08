@@ -1,0 +1,20 @@
+# Résidus OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Éditeurs / IDE / outillage local
+.vscode/
+.idea/
+.claude/
+*.swp
+
+# Artefacts d'agent IA — jamais dans le dépôt
+CLAUDE.md
+AGENTS.md
+
+# Dépendances / artefacts (pas utilisés ici, mais au cas où)
+node_modules/
+dist/
+build/
+*.log

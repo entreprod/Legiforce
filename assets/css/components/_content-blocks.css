@@ -1,0 +1,69 @@
+/* ==========================================================================
+   Blocs de contenu : bannière éditoriale, points forts, galerie lookbook
+   ========================================================================== */
+
+/* ----------  Bannière éditoriale  ---------- */
+.editorial {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  color: #fff;
+}
+.editorial img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.editorial::after { content:""; position:absolute; inset:0; background: linear-gradient(90deg, rgba(20,17,13,.78) 0%, rgba(20,17,13,.25) 70%); }
+.editorial__body { position: relative; z-index: 2; padding: clamp(28px, 6vw, 70px); max-width: 620px; }
+.editorial__body h2 {
+  font-family: var(--font-disp);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(2.2rem, 6vw, 4.6rem);
+  margin-bottom: .3em;
+}
+
+/* ----------  Points forts / valeurs  ---------- */
+.features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--line);
+}
+.feature {
+  background: var(--bg);
+  padding: 30px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.feature svg { width: 30px; height: 30px; color: var(--accent); }
+.feature h4 { font-size: 1rem; margin: 0; }
+.feature p { font-size: .85rem; color: var(--ink-soft); margin: 0; }
+
+/* ----------  Galerie lookbook / instagram  ---------- */
+.gram-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+.gram {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.gram img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+.gram:hover img { transform: scale(1.1); }
+.gram::after {
+  content: "\2197";
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  background: rgba(20,17,13,.45);
+  color: #fff; font-size: 1.5rem;
+  opacity: 0; transition: opacity .3s;
+}
+.gram:hover::after { opacity: 1; }

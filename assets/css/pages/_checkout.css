@@ -1,0 +1,53 @@
+/* ==========================================================================
+   Tunnel d'achat (checkout) — stepper + mise en page
+   ========================================================================== */
+.steps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 clamp(24px, 4vw, 40px);
+  flex-wrap: wrap;
+}
+.step {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .76rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.step span {
+  width: 26px; height: 26px;
+  display: grid; place-items: center;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  font-size: .76rem;
+}
+.step.is-active { color: var(--ink); }
+.step.is-active span { background: var(--ink); color: #fff; border-color: var(--ink); }
+.step.is-done span { background: var(--accent); color: #fff; border-color: var(--accent); }
+.step:not(:last-child)::after { content: ""; width: 22px; height: 1px; background: var(--line); margin-left: 4px; }
+
+.checkout-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: clamp(24px, 4vw, 48px);
+  align-items: start;
+}
+.checkout-card {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(22px, 3vw, 34px);
+}
+.checkout-card svg { width: 18px; height: 18px; vertical-align: -3px; }
+.checkout-actions { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; align-items: center; }
+
+@media (max-width: 900px) {
+  .checkout-layout { grid-template-columns: 1fr; }
+  .checkout-layout .summary { position: static; order: -1; }
+}

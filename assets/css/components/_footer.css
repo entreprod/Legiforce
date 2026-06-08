@@ -1,0 +1,68 @@
+/* ==========================================================================
+   Pied de page épuré (markup généré par buildFooter() dans assets/js/site.js)
+   ========================================================================== */
+.footer {
+  background: var(--ink);
+  color: rgba(244, 241, 234, .66);
+  padding-block: clamp(56px, 8vw, 96px) clamp(64px, 10vw, 104px);
+}
+.footer a { transition: color .2s; }
+.footer a:hover { color: #fff; }
+
+/* ----------  Colonne unique de liens  ---------- */
+.footer__cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(30px, 5vw, 46px);
+  padding-bottom: clamp(36px, 6vw, 56px);
+}
+.footer__col h5 {
+  font-size: .68rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #fff;
+  font-weight: 600;
+  margin: 0 0 20px;
+}
+.footer__col li { margin-bottom: 8px; }
+.footer__col a {
+  font-size: .68rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: rgba(244, 241, 234, .62);
+}
+
+/* ----------  Ligne de base : marque · réseaux · copyright  ---------- */
+.footer__base {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  flex-wrap: wrap;
+  padding-top: clamp(26px, 3vw, 36px);
+  border-top: 1px solid rgba(255, 255, 255, .12);
+}
+.footer__base .brand { color: #fff; font-size: 1.5rem; }
+.footer__social { display: flex; gap: 8px; }
+.footer__social a {
+  width: 38px; height: 38px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  transition: background .2s, transform .2s var(--ease);
+}
+.footer__social a:hover { background: rgba(255, 255, 255, .1); transform: translateY(-2px); }
+.footer__social svg { width: 18px; height: 18px; }
+.footer__copy {
+  font-family: ui-monospace, 'SF Mono', 'Menlo', 'Consolas', monospace;
+  font-size: .62rem;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  color: rgba(244, 241, 234, .5);
+  margin-top: clamp(10px, 3vw, 20px);
+}
+
+@media (max-width: 680px) {
+  .footer__base { flex-direction: column; align-items: flex-start; gap: 22px; }
+}

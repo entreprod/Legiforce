@@ -1,0 +1,93 @@
+/* ==========================================================================
+   Base — reset, éléments globaux, conteneurs, sections, utilitaires
+   ========================================================================== */
+
+/* ----------  Reset  ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: clamp(84px, 12vh, 104px); }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.6;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+ul { list-style: none; margin: 0; padding: 0; }
+
+h1, h2, h3, h4 { margin: 0 0 .4em; line-height: 1.05; font-weight: 700; }
+
+.display {
+  font-family: var(--font-disp);
+  font-weight: 400;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  line-height: .92;
+}
+
+/* ----------  Conteneur & sections  ---------- */
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: clamp(18px, 5vw, 56px);
+}
+
+.section { padding-block: clamp(56px, 9vw, 120px); }
+.section--tight { padding-block: clamp(40px, 6vw, 72px); }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.eyebrow::before {
+  content: "";
+  width: 26px; height: 2px;
+  background: var(--accent);
+}
+/* Respiration systématique entre un eyebrow et le titre/texte qui suit */
+.eyebrow + h1,
+.eyebrow + h2,
+.eyebrow + h3,
+.eyebrow + p { margin-top: clamp(16px, 1.8vw, 24px); }
+
+.section-head { margin-bottom: clamp(28px, 4vw, 52px); }
+.section-head h2 {
+  font-family: var(--font-disp);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(2.1rem, 6vw, 4.4rem);
+  letter-spacing: .005em;
+}
+.section-head--row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.section-head p { color: var(--ink-soft); max-width: 46ch; margin: 0; }
+
+/* ----------  Utilitaires  ---------- */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+.tag-line { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag-line span { font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 6px 12px; border: 1px solid var(--line); border-radius: 100px; color: var(--ink-soft); }

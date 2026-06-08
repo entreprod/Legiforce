@@ -1,0 +1,18 @@
+/* ==========================================================================
+   Hero intérieur (pages secondaires) & fil d'Ariane
+   ========================================================================== */
+.page-hero {
+  padding-block: clamp(40px, 6vw, 72px) clamp(28px, 4vw, 44px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.page-hero h1 {
+  font-family: var(--font-disp);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(2.6rem, 8vw, 6rem);
+  letter-spacing: -.005em;
+}
+.page-hero p { color: var(--ink-soft); max-width: 56ch; margin: 8px 0 0; }
+.breadcrumb { font-size: .78rem; color: var(--muted); margin-bottom: 18px; display: flex; gap: 8px; align-items: center; }
+.breadcrumb a:hover { color: var(--accent); }
+.breadcrumb span { opacity: .5; }

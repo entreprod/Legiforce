@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commande — LEGIFORCE</title>
+  <meta name="description" content="Finalise ta commande LEGIFORCE en toute sécurité : livraison, paiement et confirmation.">
+  <meta name="theme-color" content="#f4f1ea">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-family='Arial' font-weight='bold'>L</text></svg>">
+</head>
+<body data-page="checkout.html">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Accueil</a><span>/</span> <a href="panier.html">Panier</a><span>/</span> Commande</div>
+        <h1>Commande</h1>
+      </div>
+    </section>
+
+    <section class="section--tight container">
+      <ol class="steps" id="steps">
+        <li class="step is-active" data-step="1"><span>1</span> Livraison</li>
+        <li class="step" data-step="2"><span>2</span> Paiement</li>
+        <li class="step" data-step="3"><span>3</span> Confirmation</li>
+      </ol>
+      <div class="checkout-layout">
+        <div id="checkoutMain"></div>
+        <aside class="summary" id="checkoutSummary"></aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/pages/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — LEGIFORCE</title>
+  <meta name="description" content="Une question ? Contactez l'équipe LEGIFORCE. Service client réactif, showroom à Paris.">
+  <meta name="theme-color" content="#f4f1ea">
+  <link rel="canonical" href="https://legiforce.vercel.app/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LEGIFORCE">
+  <meta property="og:title" content="Contact — LEGIFORCE">
+  <meta property="og:description" content="Une question ? Contactez l'équipe LEGIFORCE. Service client réactif, showroom à Paris.">
+  <meta property="og:url" content="https://legiforce.vercel.app/contact.html">
+  <meta property="og:image" content="https://legiforce.vercel.app/assets/img/hero/hero-1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-family='Arial' font-weight='bold'>L</text></svg>">
+</head>
+<body data-page="contact.html">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Accueil</a><span>/</span> Contact</div>
+        <h1>Parlons-en</h1>
+        <p>Une question sur une commande, une taille, une collab ? Notre équipe te répond sous 24h ouvrées. On adore avoir de tes nouvelles.</p>
+      </div>
+    </section>
+
+    <section class="section--tight container">
+      <div class="contact-grid">
+        <!-- INFOS -->
+        <div class="contact-info">
+          <div class="contact-card">
+            <span data-i="mail"></span>
+            <div><h4>E-mail</h4><p>contact@legiforce.fr<br>presse@legiforce.fr</p></div>
+          </div>
+          <div class="contact-card">
+            <span data-i="phone"></span>
+            <div><h4>Téléphone</h4><p>+33 1 84 80 12 34<br>Service client</p></div>
+          </div>
+          <div class="contact-card">
+            <span data-i="pin"></span>
+            <div><h4>Showroom</h4><p>42 rue du Faubourg<br>75011 Paris, France</p></div>
+          </div>
+          <div class="contact-card">
+            <span data-i="clock"></span>
+            <div><h4>Horaires</h4><p>Lun–Ven : 9h–18h<br>Sam : 11h–19h (showroom)</p></div>
+          </div>
+          <div class="map-embed">
+            <iframe title="Carte showroom LEGIFORCE" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=2.3522%2C48.8520%2C2.3850%2C48.8680&layer=mapnik&marker=48.8600%2C2.3686"></iframe>
+          </div>
+        </div>
+
+        <!-- FORMULAIRE -->
+        <div class="form-card">
+          <span class="eyebrow">Écris-nous</span>
+          <h2 style="font-family:var(--font-disp);font-weight:400;text-transform:uppercase;font-size:1.9rem;margin:6px 0 22px">Envoie ton message</h2>
+          <form id="contactForm">
+            <div class="field field--row">
+              <div><label for="cFirst">Prénom *</label><input id="cFirst" type="text" required placeholder="Léa"></div>
+              <div><label for="cLast">Nom *</label><input id="cLast" type="text" required placeholder="Martin"></div>
+            </div>
+            <div class="field field--row">
+              <div><label for="cEmail">E-mail *</label><input id="cEmail" type="email" required placeholder="ton@email.com"></div>
+              <div><label for="cPhone">Téléphone</label><input id="cPhone" type="tel" placeholder="06 12 34 56 78"></div>
+            </div>
+            <div class="field">
+              <label for="cSubject">Sujet *</label>
+              <select id="cSubject" required>
+                <option value="">Choisis un sujet…</option>
+                <option>Suivi de commande</option>
+                <option>Retour ou échange</option>
+                <option>Question produit / taille</option>
+                <option>Collaboration & presse</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cMsg">Message *</label>
+              <textarea id="cMsg" required placeholder="Dis-nous tout…"></textarea>
+            </div>
+            <div class="checkrow">
+              <input type="checkbox" required id="cConsent">
+              <span>J'accepte que mes données soient traitées conformément à la <a href="confidentialite.html">politique de confidentialité</a>.</span>
+            </div>
+            <button class="btn btn--accent btn--block" type="submit">Envoyer le message →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section container" id="faq" style="padding-top:0">
+      <div class="section-head" style="text-align:center">
+        <span class="eyebrow" style="justify-content:center">FAQ</span>
+        <h2 style="font-family:var(--font-disp);font-weight:400;text-transform:uppercase;font-size:clamp(2rem,5vw,3.4rem)">Questions fréquentes</h2>
+      </div>
+      <div class="accordion prose" style="margin:0 auto" id="faqAcc">
+        <div class="accordion__item is-open"><button class="accordion__head">Quels sont les délais de livraison ? <span>+</span></button><div class="accordion__body"><p>Livraison standard en 48-72h (offerte dès 80€), ou express en 24h. Tu reçois un suivi par e-mail dès l'expédition.</p></div></div>
+        <div class="accordion__item"><button class="accordion__head">Comment fonctionnent les retours ? <span>+</span></button><div class="accordion__body"><p>Tu disposes de 30 jours pour nous renvoyer un article. Les retours sont gratuits en France via notre portail en ligne. Le remboursement est effectué sous 5 jours après réception.</p></div></div>
+        <div class="accordion__item"><button class="accordion__head">Les coupes taillent-elles grand ? <span>+</span></button><div class="accordion__body"><p>Nos pièces sont pensées oversize. Si tu préfères un tombé ajusté, prends une taille en dessous. Chaque fiche produit indique un guide des tailles détaillé.</p></div></div>
+        <div class="accordion__item"><button class="accordion__head">Puis-je payer en plusieurs fois ? <span>+</span></button><div class="accordion__body"><p>Oui, le paiement en 3x sans frais est disponible dès 100€ d'achat, en toute sécurité au moment du paiement.</p></div></div>
+        <div class="accordion__item"><button class="accordion__head">Proposez-vous des collaborations ? <span>+</span></button><div class="accordion__body"><p>Avec plaisir ! Écris-nous à presse@legiforce.fr ou via le formulaire en sélectionnant « Collaboration & presse ».</p></div></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/pages/contact.js"></script>
+</body>
+</html>
