@@ -6,11 +6,21 @@ desktop.ini
 # Éditeurs / IDE / outillage local
 .vscode/
 .idea/
-.claude/
 *.swp
 
-# Artefacts d'agent IA — jamais dans le dépôt
-CLAUDE.md
+# Kit Lodekit — la config est versionnée (.claude/ + CLAUDE.md),
+# SAUF les fichiers propres à la machine / au projet local :
+.claude/settings.local.json
+.claude/kit.config
+
+# Index graphify (régénérable)
+graphify-out/
+
+# Python (skill ui-ux-pro-max)
+__pycache__/
+*.pyc
+
+# Autres agents IA (non utilisés ici)
 AGENTS.md
 
 # Dépendances / artefacts (pas utilisés ici, mais au cas où)
