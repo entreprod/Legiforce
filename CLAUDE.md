@@ -27,6 +27,10 @@ majuscule (les URLs GitHub sont insensibles à la casse → la minuscule marche)
   de réception** (typiquement après le hook `Stop`, ou quand il n'y a rien de
   neuf) — sinon ils s'empilent message après message.
 
+🟦 **Liens toujours en texte BRUT (impératif)** : ne jamais entourer un lien de
+`**gras**` ou d'autre markdown — les caractères se collent à l'URL et cassent le
+lien cliquable (404 sur iPhone). Vaut pour TOUT lien donné, pas que ceux de fin.
+
 🔗 https://github.com/loangm/legiforce
 🔗 https://vercel.com/loangm/legiforce
 🔗 https://legiforce.vercel.app
