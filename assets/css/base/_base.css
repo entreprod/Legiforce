@@ -7,7 +7,7 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: clamp(84px, 12vh, 104px); }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: clamp(84px, 12vh, 104px); overflow-x: clip; }
 
 body {
   margin: 0;
