@@ -114,6 +114,10 @@ mobile-first, animations au scroll.
 - **Tester les changements visuels en dark ET light** quand le projet a un thème.
 - Pas d'emoji comme icône (SVG : Heroicons/Lucide/Simple-icons) ; `cursor-pointer`
   sur tout élément cliquable ; transitions 150-300ms ; respect `prefers-reduced-motion`.
+- 🖼️ **Proposer plusieurs visuels = DÉMO DIRECTE obligatoire** : ne jamais se
+  contenter de liens de recherche ou de descriptions. Fournir un aperçu **visible**
+  (page/galerie de prévisualisation à ouvrir, ou image envoyée) pour voir les
+  options en vrai et choisir.
 
 ## 🔐 Sécurité / dette technique
 - Ne **jamais** committer de secret. Variables sensibles → **env Vercel**.
