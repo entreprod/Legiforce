@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>LEGIFORCE — Aperçu visuels à valider</title>
+  <style>
+    :root { --ink:#14110d; --bg:#f4f1ea; --accent:#e8674c; --line:#e2ddd2; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+    header { padding:28px 20px 8px; text-align:center; }
+    h1 { font-size:1.4rem; margin:0 0 6px; letter-spacing:.02em; text-transform:uppercase; }
+    .sub { color:#6b6557; font-size:.9rem; max-width:640px; margin:0 auto; line-height:1.5; }
+    .sub b { color:var(--accent); }
+    h2 { font-size:.8rem; letter-spacing:.18em; text-transform:uppercase; color:#6b6557; margin:34px 20px 10px; padding-bottom:8px; border-bottom:1px solid var(--line); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; padding:0 20px 40px; max-width:1100px; margin:0 auto; }
+    .tile { background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+    .tile .ph { position:relative; aspect-ratio:4/5; background:#e9e4d9; }
+    .tile img { width:100%; height:100%; object-fit:cover; object-position:center top; display:block; }
+    .tile .num { position:absolute; top:8px; left:8px; background:var(--ink); color:#fff; font-size:.72rem; font-weight:700; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; }
+    .tile .cap { padding:8px 10px 11px; }
+    .tile .cap b { display:block; font-size:.84rem; }
+    .tile .cap span { font-size:.72rem; color:#8a8475; }
+    footer { text-align:center; padding:10px 20px 40px; color:#8a8475; font-size:.8rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Aperçu visuels — à valider</h1>
+    <p class="sub">20 propositions (images <b>libres de droit</b>, à titre d'aperçu pour choisir l'ambiance). Note les numéros que tu gardes / veux changer, et je câble les bons sur le site.</p>
+  </header>
+
+  <h2>A · NOS UNIVERS — 3 photos éditoriales inédites</h2>
+  <div class="grid" id="univers"></div>
+
+  <h2>B · 17 nouveaux articles à ajouter</h2>
+  <div class="grid" id="articles"></div>
+
+  <footer>LEGIFORCE · page d'aperçu temporaire (non référencée)</footer>
+
+  <script>
+    // Images d'aperçu : LoremFlickr (Creative Commons), pinnées par ?lock= pour rester stables.
+    const img = (kw, lock) => `https://loremflickr.com/600/760/${encodeURIComponent(kw)}?lock=${lock}`;
+    const UNIVERS = [
+      ["Night Shift", "total black, nocturne", "black,streetwear,night", 101],
+      ["Concrete Bloom", "street coloré", "colorful,streetwear,fashion", 102],
+      ["Off Duty", "confort premium, beige", "beige,loungewear,minimal", 103],
+    ];
+    const ARTICLES = [
+      ["Sneakers blanches", "Chaussures", "white,sneakers", 1],
+      ["Sneakers chunky", "Chaussures", "chunky,sneakers", 2],
+      ["Casquette", "Accessoires", "cap,streetwear", 3],
+      ["Bonnet", "Accessoires", "beanie,hat", 4],
+      ["Bucket hat", "Accessoires", "bucket,hat", 5],
+      ["Tote bag", "Accessoires", "tote,bag", 6],
+      ["Sac crossbody", "Accessoires", "crossbody,bag", 7],
+      ["Lunettes de soleil", "Accessoires", "sunglasses,fashion", 8],
+      ["Ceinture", "Accessoires", "belt,fashion", 9],
+      ["Chaussettes", "Accessoires", "socks", 10],
+      ["Doudoune puffer", "Vestes", "puffer,jacket,woman", 11],
+      ["Bomber", "Vestes", "bomber,jacket,woman", 12],
+      ["Jupe cargo", "Jupes", "cargo,skirt", 13],
+      ["Short en jean", "Shorts", "denim,shorts", 14],
+      ["Legging", "Pantalons", "leggings,sport", 15],
+      ["Veste zip à capuche", "Sweats & Hoodies", "zip,hoodie,woman", 16],
+      ["Écharpe", "Accessoires", "scarf,fashion", 17],
+    ];
+    const tile = (n, name, sub, kw, lock) => `
+      <div class="tile">
+        <div class="ph"><span class="num">${n}</span><img loading="lazy" src="${img(kw, lock)}" alt="${name}"></div>
+        <div class="cap"><b>${name}</b><span>${sub}</span></div>
+      </div>`;
+    document.getElementById("univers").innerHTML = UNIVERS.map((u, i) => tile(i + 1, u[0], u[1], u[2], u[3])).join("");
+    document.getElementById("articles").innerHTML = ARTICLES.map((a, i) => tile(i + 4, a[0], a[1], a[2], a[3])).join("");
+  </script>
+</body>
+</html>
