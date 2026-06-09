@@ -1,8 +1,9 @@
 /* ==========================================================================
    Fiche produit (PDP) : galerie, options, achat, accordéon
    ========================================================================== */
-.pdp { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
-.pdp__gallery { display: grid; gap: 12px; position: sticky; top: 90px; }
+.pdp { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+.pdp__gallery { display: grid; gap: 12px; position: sticky; top: 90px; min-width: 0; }
+.pdp__info { min-width: 0; }
 .pdp__main { aspect-ratio: 4/5; border-radius: var(--radius); overflow: hidden; background:#ece8df; }
 .pdp__main img { width:100%; height:100%; object-fit: cover; object-position: center top; }
 .pdp__thumbs { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }

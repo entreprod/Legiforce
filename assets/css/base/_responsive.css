@@ -10,7 +10,7 @@
 @media (max-width: 900px) {
   .nav, .header__actions .desktop-only { display: none; }
   .burger { display: grid; }
-  .pdp { grid-template-columns: 1fr; }
+  .pdp { grid-template-columns: minmax(0, 1fr); }
   .pdp__gallery { position: static; }
   .auth { grid-template-columns: 1fr; }
   .auth__visual { min-height: 240px; }
