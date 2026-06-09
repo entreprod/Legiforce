@@ -1,5 +1,6 @@
 /* ==========================================================================
    LEGIFORCE — Données produits & collections
+   Catalogue refondu : 1 fiche soignée par visuel réel (assets/img/catalog/).
    ========================================================================== */
 
 const COLLECTIONS = [
@@ -29,1101 +30,541 @@ const COLLECTIONS = [
   }
 ];
 
+/* Tailles réutilisables */
+const SZ_TOP = ["XS", "S", "M", "L", "XL"];
+const SZ_BOTTOM = ["34", "36", "38", "40", "42"];
+
 const PRODUCTS = [
+  /* ----------------------------  NIGHT SHIFT  ---------------------------- */
   {
-    "id": "hoodie-oversize-noir",
-    "name": "Hoodie Oversize Eclipse",
+    "id": "sweat-col-rond-navy",
+    "name": "Sweat Col Rond Midnight",
     "cat": "Sweats & Hoodies",
     "collection": "night-shift",
-    "price": 89.9,
+    "price": 74.9,
     "oldPrice": null,
     "badge": "Bestseller",
     "rating": 4.9,
     "reviews": 214,
-    "colors": [
-      {
-        "name": "Noir",
-        "hex": "#1a1a1a"
-      },
-      {
-        "name": "Anthracite",
-        "hex": "#4b4f54"
-      },
-      {
-        "name": "Crème",
-        "hex": "#e9e3d5"
-      }
-    ],
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "assets/img/catalog/sweat-navy.jpg",
-      "assets/img/catalog/sweat-grey.jpg"
-    ],
-    "desc": "Le hoodie signature LEGIFORCE. Molleton gratté 420g/m², coupe oversize droite et capuche doublée.",
+    "colors": [{ "name": "Navy", "hex": "#1f2a44" }, { "name": "Noir", "hex": "#1a1a1a" }, { "name": "Gris", "hex": "#8d9197" }],
+    "sizes": SZ_TOP,
+    "images": ["assets/img/catalog/sweat-navy.jpg", "assets/img/catalog/sweat-grey.jpg"],
+    "desc": "Le sweat signature LEGIFORCE en bleu nuit profond. Molleton gratté épais, coupe oversize droite et bords côtelés qui tiennent dans le temps.",
+    "fabric": "80% coton bio, 20% polyester recyclé · 380 g/m²",
+    "new": false
+  },
+  {
+    "id": "veste-bomber-navy",
+    "name": "Bomber Aviator Navy",
+    "cat": "Vestes",
+    "collection": "night-shift",
+    "price": 129.0,
+    "oldPrice": null,
+    "badge": null,
+    "rating": 4.8,
+    "reviews": 96,
+    "colors": [{ "name": "Navy", "hex": "#1f2a44" }, { "name": "Noir", "hex": "#1a1a1a" }],
+    "sizes": SZ_TOP,
+    "images": ["assets/img/catalog/jacket-navy.jpg", "assets/img/catalog/vest-grey.jpg"],
+    "desc": "Un bomber structuré au bleu marine intense, zip métal et poches latérales. La pièce qui termine n'importe quelle silhouette nocturne.",
+    "fabric": "Nylon technique déperlant · doublure matelassée",
+    "new": false
+  },
+  {
+    "id": "jogger-noir-tech",
+    "name": "Jogger Tech Eclipse",
+    "cat": "Joggings",
+    "collection": "night-shift",
+    "price": 72.0,
+    "oldPrice": null,
+    "badge": "Bestseller",
+    "rating": 4.9,
+    "reviews": 188,
+    "colors": [{ "name": "Noir", "hex": "#161616" }, { "name": "Anthracite", "hex": "#3b3f45" }],
+    "sizes": SZ_BOTTOM,
+    "images": ["assets/img/catalog/jogger-black.jpg", "assets/img/catalog/jogger-charcoal.jpg"],
+    "desc": "Jogger noir total, taille élastiquée à cordon et bas resserré. Coupe fuselée qui structure sans comprimer.",
+    "fabric": "Molleton brossé · 70% coton, 30% polyester recyclé",
+    "new": false
+  },
+  {
+    "id": "jogger-anthracite",
+    "name": "Jogger Brossé Anthracite",
+    "cat": "Joggings",
+    "collection": "night-shift",
+    "price": 72.0,
+    "oldPrice": null,
+    "badge": null,
+    "rating": 4.7,
+    "reviews": 73,
+    "colors": [{ "name": "Anthracite", "hex": "#3b3f45" }, { "name": "Noir", "hex": "#161616" }],
+    "sizes": SZ_BOTTOM,
+    "images": ["assets/img/catalog/jogger-charcoal.jpg", "assets/img/catalog/jogger-black.jpg"],
+    "desc": "La version gris fumé de notre jogger culte. Intérieur gratté ultra-doux, poches zippées discrètes.",
+    "fabric": "Molleton brossé · 70% coton, 30% polyester recyclé",
+    "new": false
+  },
+  {
+    "id": "pantalon-cargo-noir",
+    "name": "Pantalon Cargo Nocturne",
+    "cat": "Pantalons",
+    "collection": "night-shift",
+    "price": 84.9,
+    "oldPrice": null,
+    "badge": null,
+    "rating": 4.6,
+    "reviews": 64,
+    "colors": [{ "name": "Noir", "hex": "#161616" }],
+    "sizes": SZ_BOTTOM,
+    "images": ["assets/img/catalog/pants-black.jpg", "assets/img/catalog/jogger-black.jpg"],
+    "desc": "Cargo noir à poches volume, coupe droite légèrement ample. Le pantalon utilitaire qui passe du jour à la nuit.",
+    "fabric": "Sergé de coton robuste · finitions renforcées",
+    "new": false
+  },
+
+  /* --------------------------  CONCRETE BLOOM  -------------------------- */
+  {
+    "id": "hoodie-rose-bloom",
+    "name": "Hoodie Oversize Bloom",
+    "cat": "Sweats & Hoodies",
+    "collection": "concrete-bloom",
+    "price": 89.9,
+    "oldPrice": null,
+    "badge": "Bestseller",
+    "rating": 4.9,
+    "reviews": 241,
+    "colors": [{ "name": "Rose poudré", "hex": "#e7b6c0" }, { "name": "Crème", "hex": "#e9e3d5" }],
+    "sizes": SZ_TOP,
+    "images": ["assets/img/catalog/hoodie-pink.jpg", "assets/img/catalog/sweater-pink.jpg"],
+    "desc": "Notre hoodie iconique en rose poudré. Capuche doublée, poche kangourou et molleton 420 g/m² d'un confort total.",
     "fabric": "80% coton bio, 20% polyester recyclé · 420 g/m²",
     "new": false
   },
   {
-    "id": "sweat-zip-tonal",
-    "name": "Sweat Zippé Tonal Fog",
+    "id": "pull-maille-rose",
+    "name": "Pull Maille Tendre",
     "cat": "Sweats & Hoodies",
-    "collection": "night-shift",
-    "price": 94.9,
+    "collection": "concrete-bloom",
+    "price": 79.0,
+    "oldPrice": null,
+    "badge": null,
+    "rating": 4.7,
+    "reviews": 58,
+    "colors": [{ "name": "Rose", "hex": "#e7b6c0" }, { "name": "Écru", "hex": "#ece4d6" }],
+    "sizes": SZ_TOP,
+    "images": ["assets/img/catalog/sweater-pink.jpg", "assets/img/catalog/hoodie-pink.jpg"],
+    "desc": "Un pull en maille douce rose tendre, col rond et manches légèrement bouffantes. La douceur version street.",
+    "fabric": "Maille coton mélangé · toucher peau de pêche",
+    "new": true
+  },
+  {
+    "id": "veste-jean-bloom",
+    "name": "Veste en Jean Brute",
+    "cat": "Vestes",
+    "collection": "concrete-bloom",
+    "price": 99.0,
     "oldPrice": null,
     "badge": "Bestseller",
     "rating": 4.8,
-    "reviews": 158,
-    "colors": [
-      {
-        "name": "Anthracite",
-        "hex": "#4b4f54"
-      },
-      {
-        "name": "Noir",
-        "hex": "#1a1a1a"
-      },
-      {
-        "name": "Gris chiné",
-        "hex": "#9b9690"
-      }
-    ],
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "assets/img/catalog/sweat-grey.jpg",
-      "assets/img/catalog/sweat-navy.jpg"
-    ],
-    "desc": "Sweat zippé col montant à broderie ton sur ton. Molleton dense pour les soirées fraîches.",
-    "fabric": "80% coton bio, 20% polyester recyclé · 400 g/m²",
+    "reviews": 167,
+    "colors": [{ "name": "Bleu denim", "hex": "#5b7aa6" }],
+    "sizes": SZ_TOP,
+    "images": ["assets/img/catalog/jacket-denim.jpg", "assets/img/catalog/overshirt-denim.jpg"],
+    "desc": "La veste en jean intemporelle, denim brut non délavé et coupe trucker légèrement courte. À porter ouverte sur tout.",
+    "fabric": "100% coton denim · 12 oz",
     "new": false
   },
   {
-    "id": "crop-zip-hoodie",
-    "name": "Crop Hoodie Zip Pulse",
-    "cat": "Sweats & Hoodies",
-    "collection": "concrete-bloom",
-    "price": 74.9,
-    "oldPrice": 89.9,
-    "badge": "Promo",
-    "rating": 4.7,
-    "reviews": 121,
-    "colors": [
-      {
-        "name": "Rose",
-        "hex": "#e8a0b4"
-      },
-      {
-        "name": "Corail",
-        "hex": "#e8836a"
-      },
-      {
-        "name": "Noir",
-        "hex": "#1a1a1a"
-      }
-    ],
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "assets/img/catalog/crop-pink.jpg",
-      "assets/img/catalog/hoodie-pink.jpg"
-    ],
-    "desc": "Hoodie zippé court à capuche structurée. Idéal pour superposer et jouer les contrastes.",
-    "fabric": "85% coton, 15% polyester · 340 g/m²",
-    "new": false
-  },
-  {
-    "id": "hoodie-bloom",
-    "name": "Hoodie Bloom Halo",
-    "cat": "Sweats & Hoodies",
-    "collection": "concrete-bloom",
-    "price": 84.9,
-    "oldPrice": null,
-    "badge": null,
-    "rating": 4.8,
-    "reviews": 64,
-    "colors": [
-      {
-        "name": "Rose",
-        "hex": "#e8a0b4"
-      },
-      {
-        "name": "Crème",
-        "hex": "#e9e3d5"
-      }
-    ],
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "assets/img/catalog/hoodie-pink.jpg",
-      "assets/img/catalog/sweater-pink.jpg"
-    ],
-    "desc": "Hoodie oversize teinté dans la masse, poche kangourou et cordon coton.",
-    "fabric": "100% coton bio · 380 g/m²",
-    "new": true
-  },
-  {
-    "id": "sweater-cloud",
-    "name": "Sweat Col Rond Cloud",
-    "cat": "Sweats & Hoodies",
-    "collection": "off-duty",
-    "price": 69.9,
-    "oldPrice": null,
-    "badge": null,
-    "rating": 4.7,
-    "reviews": 88,
-    "colors": [
-      {
-        "name": "Rose",
-        "hex": "#e8a0b4"
-      },
-      {
-        "name": "Crème",
-        "hex": "#e9e3d5"
-      },
-      {
-        "name": "Gris chiné",
-        "hex": "#9b9690"
-      }
-    ],
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "assets/img/catalog/sweater-pink.jpg",
-      "assets/img/catalog/crop-pink.jpg"
-    ],
-    "desc": "Sweat col rond en molleton brossé ultra doux, coupe droite.",
-    "fabric": "70% coton, 30% polyester recyclé · 360 g/m²",
-    "new": false
-  },
-  {
-    "id": "tee-graphic-bloom",
-    "name": "T-shirt Graphic Bloom",
-    "cat": "T-shirts",
-    "collection": "concrete-bloom",
-    "price": 39.9,
-    "oldPrice": null,
-    "badge": "Nouveau",
-    "rating": 4.8,
-    "reviews": 92,
-    "colors": [
-      {
-        "name": "Blanc",
-        "hex": "#f3efe6"
-      },
-      {
-        "name": "Lavande",
-        "hex": "#c9bfe0"
-      },
-      {
-        "name": "Corail",
-        "hex": "#e8836a"
-      }
-    ],
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "assets/img/catalog/tee-print.jpg",
-      "assets/img/catalog/tee-floral.jpg"
-    ],
-    "desc": "T-shirt jersey épais à impression sérigraphiée exclusive. Coupe boxy, col côtelé.",
-    "fabric": "100% coton bio peigné · 220 g/m²",
-    "new": true
-  },
-  {
-    "id": "tee-box-logo",
-    "name": "T-shirt Box Logo",
-    "cat": "T-shirts",
-    "collection": "concrete-bloom",
-    "price": 34.9,
-    "oldPrice": null,
-    "badge": "Nouveau",
-    "rating": 4.7,
-    "reviews": 58,
-    "colors": [
-      {
-        "name": "Gris chiné",
-        "hex": "#9b9690"
-      },
-      {
-        "name": "Blanc",
-        "hex": "#f3efe6"
-      },
-      {
-        "name": "Corail",
-        "hex": "#e8836a"
-      }
-    ],
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "assets/img/catalog/tee-grl.jpg",
-      "assets/img/catalog/tee-yellow.jpg"
-    ],
-    "desc": "T-shirt coupe boxy à logo encadré floqué. Col renforcé.",
-    "fabric": "100% coton bio · 210 g/m²",
-    "new": true
-  },
-  {
-    "id": "tee-pink-pulse",
-    "name": "T-shirt Pulse",
-    "cat": "T-shirts",
-    "collection": "concrete-bloom",
-    "price": 32.9,
-    "oldPrice": null,
-    "badge": null,
-    "rating": 4.6,
-    "reviews": 47,
-    "colors": [
-      {
-        "name": "Rose",
-        "hex": "#e8a0b4"
-      },
-      {
-        "name": "Corail",
-        "hex": "#e8836a"
-      },
-      {
-        "name": "Blanc",
-        "hex": "#f3efe6"
-      }
-    ],
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "assets/img/catalog/tee-pink.jpg",
-      "assets/img/catalog/top-rose.jpg"
-    ],
-    "desc": "Tee coton doux coupe ajustée, teintes acidulées.",
-    "fabric": "100% coton bio · 180 g/m²",
-    "new": false
-  },
-  {
-    "id": "tank-azure",
-    "name": "Débardeur Court Azure",
-    "cat": "T-shirts",
-    "collection": "off-duty",
-    "price": 27.9,
-    "oldPrice": null,
-    "badge": null,
-    "rating": 4.5,
-    "reviews": 39,
-    "colors": [
-      {
-        "name": "Corail",
-        "hex": "#e8836a"
-      },
-      {
-        "name": "Bleu délavé",
-        "hex": "#8aa3bf"
-      },
-      {
-        "name": "Noir",
-        "hex": "#1a1a1a"
-      }
-    ],
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "assets/img/catalog/tank-red.jpg",
-      "assets/img/catalog/tee-azure.jpg"
-    ],
-    "desc": "Débardeur côtelé court, parfait en superposition.",
-    "fabric": "95% coton, 5% élasthanne",
-    "new": false
-  },
-  {
-    "id": "top-cream-boxy",
-    "name": "Top Boxy Cream",
-    "cat": "T-shirts",
-    "collection": "off-duty",
-    "price": 36.9,
-    "oldPrice": null,
-    "badge": null,
-    "rating": 4.6,
-    "reviews": 52,
-    "colors": [
-      {
-        "name": "Crème",
-        "hex": "#e9e3d5"
-      },
-      {
-        "name": "Sable",
-        "hex": "#cdbfa3"
-      }
-    ],
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "assets/img/catalog/top-cream.jpg",
-      "assets/img/catalog/tee-sky.jpg"
-    ],
-    "desc": "Top boxy maille fine, tombé fluide et col rond net.",
-    "fabric": "100% coton · 200 g/m²",
-    "new": false
-  },
-  {
-    "id": "tee-long-stripe",
-    "name": "Manches Longues Track",
-    "cat": "T-shirts",
-    "collection": "off-duty",
-    "price": 44.9,
-    "oldPrice": null,
-    "badge": null,
-    "rating": 4.6,
-    "reviews": 71,
-    "colors": [
-      {
-        "name": "Bleu délavé",
-        "hex": "#8aa3bf"
-      },
-      {
-        "name": "Crème",
-        "hex": "#e9e3d5"
-      },
-      {
-        "name": "Noir",
-        "hex": "#1a1a1a"
-      }
-    ],
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "assets/img/catalog/tee-sky.jpg",
-      "assets/img/catalog/tee-azure.jpg"
-    ],
-    "desc": "Top manches longues côtelé, col montant pour un layering impeccable.",
-    "fabric": "95% coton, 5% élasthanne",
-    "new": false
-  },
-  {
-    "id": "veste-bomber-tech",
-    "name": "Bomber Technique Aero",
-    "cat": "Vestes",
-    "collection": "night-shift",
-    "price": 139.9,
-    "oldPrice": null,
-    "badge": "Bestseller",
-    "rating": 4.9,
-    "reviews": 76,
-    "colors": [
-      {
-        "name": "Noir",
-        "hex": "#1a1a1a"
-      },
-      {
-        "name": "Olive",
-        "hex": "#5d6043"
-      }
-    ],
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "assets/img/catalog/jacket-navy.jpg",
-      "assets/img/catalog/vest-grey.jpg"
-    ],
-    "desc": "Bomber matelassé déperlant, doublure thermique et zips étanches.",
-    "fabric": "Nylon recyclé déperlant · doublure thermique",
-    "new": false
-  },
-  {
-    "id": "veste-denim-patch",
-    "name": "Veste en Jean Patchwork",
+    "id": "surchemise-denim",
+    "name": "Surchemise Denim Workwear",
     "cat": "Vestes",
     "collection": "concrete-bloom",
-    "price": 109.9,
-    "oldPrice": null,
-    "badge": "Nouveau",
-    "rating": 4.9,
-    "reviews": 43,
-    "colors": [
-      {
-        "name": "Bleu délavé",
-        "hex": "#8aa3bf"
-      },
-      {
-        "name": "Indigo",
-        "hex": "#3c4a63"
-      }
-    ],
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "assets/img/catalog/jacket-denim.jpg",
-      "assets/img/catalog/overshirt-denim.jpg"
-    ],
-    "desc": "Veste en jean oversize aux empiècements patchwork et coutures contrastées.",
-    "fabric": "100% coton denim · lavage écologique",
-    "new": true
-  },
-  {
-    "id": "cardigan-ecru",
-    "name": "Cardigan Maille Ecru",
-    "cat": "Vestes",
-    "collection": "off-duty",
-    "price": 84.9,
-    "oldPrice": null,
-    "badge": null,
-    "rating": 4.7,
-    "reviews": 55,
-    "colors": [
-      {
-        "name": "Crème",
-        "hex": "#e9e3d5"
-      },
-      {
-        "name": "Sable",
-        "hex": "#cdbfa3"
-      }
-    ],
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "assets/img/catalog/cardigan-ecru.jpg",
-      "assets/img/catalog/top-cream.jpg"
-    ],
-    "desc": "Cardigan maille douce, boutonné, parfait mi-saison.",
-    "fabric": "60% coton, 40% acrylique recyclé",
-    "new": false
-  },
-  {
-    "id": "overshirt-denim",
-    "name": "Surchemise Denim",
-    "cat": "Vestes",
-    "collection": "off-duty",
-    "price": 79.9,
+    "price": 89.0,
     "oldPrice": null,
     "badge": null,
     "rating": 4.6,
     "reviews": 41,
-    "colors": [
-      {
-        "name": "Bleu délavé",
-        "hex": "#8aa3bf"
-      }
-    ],
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "assets/img/catalog/overshirt-denim.jpg",
-      "assets/img/catalog/jacket-denim.jpg"
-    ],
-    "desc": "Surchemise en denim souple, à porter ouverte ou fermée.",
-    "fabric": "100% coton denim",
-    "new": false
+    "colors": [{ "name": "Bleu denim", "hex": "#5b7aa6" }],
+    "sizes": SZ_TOP,
+    "images": ["assets/img/catalog/overshirt-denim.jpg", "assets/img/catalog/jacket-denim.jpg"],
+    "desc": "Mi-chemise mi-veste : la surchemise en denim souple, deux poches poitrine et boutons nacrés. La couche d'entre-saison parfaite.",
+    "fabric": "Denim léger lavé · 100% coton",
+    "new": true
   },
   {
-    "id": "vest-utility",
-    "name": "Veste Sans Manches Utility",
-    "cat": "Vestes",
-    "collection": "night-shift",
+    "id": "jean-droit-bleu",
+    "name": "Jean Droit Indigo",
+    "cat": "Pantalons",
+    "collection": "concrete-bloom",
     "price": 89.9,
     "oldPrice": null,
     "badge": null,
-    "rating": 4.6,
-    "reviews": 33,
-    "colors": [
-      {
-        "name": "Gris chiné",
-        "hex": "#9b9690"
-      },
-      {
-        "name": "Noir",
-        "hex": "#1a1a1a"
-      }
-    ],
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "assets/img/catalog/vest-grey.jpg",
-      "assets/img/catalog/jacket-navy.jpg"
-    ],
-    "desc": "Veste sans manches matelassée, poches multiples, esprit utilitaire.",
-    "fabric": "Nylon recyclé",
-    "new": true
-  },
-  {
-    "id": "cargo-pant-utility",
-    "name": "Pantalon Cargo Utility",
-    "cat": "Pantalons",
-    "collection": "off-duty",
-    "price": 79.9,
-    "oldPrice": 99.9,
-    "badge": "Promo",
     "rating": 4.7,
-    "reviews": 138,
-    "colors": [
-      {
-        "name": "Kaki",
-        "hex": "#6b6a52"
-      },
-      {
-        "name": "Noir",
-        "hex": "#1a1a1a"
-      },
-      {
-        "name": "Sable",
-        "hex": "#cdbfa3"
-      }
-    ],
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "assets/img/catalog/pants-black.jpg",
-      "assets/img/catalog/jeans-blue.jpg"
-    ],
-    "desc": "Cargo taille haute à poches multiples, bas resserrable, toile ripstop.",
-    "fabric": "98% coton, 2% élasthanne · ripstop",
+    "reviews": 112,
+    "colors": [{ "name": "Indigo", "hex": "#41557a" }],
+    "sizes": SZ_BOTTOM,
+    "images": ["assets/img/catalog/jeans-blue.jpg", "assets/img/catalog/jeans-light.jpg"],
+    "desc": "Jean indigo taille haute, jambe droite qui tombe net sur la cheville. Le brut qui se patine avec le temps.",
+    "fabric": "Denim stretch · 98% coton, 2% élasthanne",
     "new": false
   },
   {
-    "id": "jeans-straight",
-    "name": "Jean Straight Raw",
-    "cat": "Pantalons",
-    "collection": "off-duty",
-    "price": 84.9,
+    "id": "jogger-mint",
+    "name": "Jogger Color Mint",
+    "cat": "Joggings",
+    "collection": "concrete-bloom",
+    "price": 69.0,
     "oldPrice": null,
-    "badge": null,
-    "rating": 4.7,
-    "reviews": 96,
-    "colors": [
-      {
-        "name": "Bleu délavé",
-        "hex": "#8aa3bf"
-      },
-      {
-        "name": "Indigo",
-        "hex": "#3c4a63"
-      }
-    ],
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "assets/img/catalog/jeans-blue.jpg",
-      "assets/img/catalog/jeans-light.jpg"
-    ],
-    "desc": "Jean coupe droite taille haute en denim brut, finitions nettes.",
-    "fabric": "100% coton denim",
-    "new": false
-  },
-  {
-    "id": "wideleg-tailored",
-    "name": "Pantalon Wide Leg",
-    "cat": "Pantalons",
-    "collection": "off-duty",
-    "price": 74.9,
-    "oldPrice": null,
-    "badge": null,
+    "badge": "Nouveau",
     "rating": 4.8,
-    "reviews": 84,
-    "colors": [
-      {
-        "name": "Crème",
-        "hex": "#e9e3d5"
-      },
-      {
-        "name": "Sable",
-        "hex": "#cdbfa3"
-      },
-      {
-        "name": "Noir",
-        "hex": "#1a1a1a"
-      }
-    ],
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "assets/img/catalog/wideleg-cream.jpg",
-      "assets/img/catalog/jeans-light.jpg"
-    ],
-    "desc": "Pantalon large taille haute, tombé fluide et plis marqués.",
-    "fabric": "65% viscose, 35% coton",
+    "reviews": 47,
+    "colors": [{ "name": "Menthe", "hex": "#a9d6c2" }, { "name": "Crème", "hex": "#e9e3d5" }],
+    "sizes": SZ_BOTTOM,
+    "images": ["assets/img/catalog/jogger-mint.jpg", "assets/img/catalog/jogger-grey.jpg"],
+    "desc": "Un jogger vert menthe frais pour réveiller le vestiaire. Coupe fuselée, taille à cordon plat.",
+    "fabric": "Molleton brossé · 70% coton, 30% polyester recyclé",
     "new": true
   },
   {
-    "id": "pants-print-lounge",
-    "name": "Pantalon Imprimé Bloom",
+    "id": "pantalon-imprime",
+    "name": "Pantalon Graphic Print",
     "cat": "Pantalons",
     "collection": "concrete-bloom",
-    "price": 59.9,
-    "oldPrice": 72.9,
-    "badge": "Promo",
+    "price": 79.0,
+    "oldPrice": null,
+    "badge": null,
     "rating": 4.5,
-    "reviews": 38,
-    "colors": [
-      {
-        "name": "Rose",
-        "hex": "#e8a0b4"
-      },
-      {
-        "name": "Lavande",
-        "hex": "#c9bfe0"
-      }
-    ],
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "assets/img/catalog/pants-print.jpg",
-      "assets/img/catalog/lounge-pant.jpg"
-    ],
-    "desc": "Pantalon fluide à imprimé all-over, taille élastiquée confort.",
-    "fabric": "100% viscose",
+    "reviews": 33,
+    "colors": [{ "name": "Imprimé", "hex": "#8a8f98" }],
+    "sizes": SZ_BOTTOM,
+    "images": ["assets/img/catalog/pants-print.jpg", "assets/img/catalog/pants-black.jpg"],
+    "desc": "Pantalon fluide à imprimé graphique all-over, taille élastiquée. Une pièce statement qui se suffit à elle-même.",
+    "fabric": "Twill léger imprimé · tombé fluide",
     "new": false
   },
   {
-    "id": "jogger-brushed",
-    "name": "Jogger Brushed Cloud",
-    "cat": "Joggings",
-    "collection": "off-duty",
-    "price": 69.9,
-    "oldPrice": null,
-    "badge": null,
-    "rating": 4.8,
-    "reviews": 167,
-    "colors": [
-      {
-        "name": "Gris chiné",
-        "hex": "#9b9690"
-      },
-      {
-        "name": "Noir",
-        "hex": "#1a1a1a"
-      },
-      {
-        "name": "Chocolat",
-        "hex": "#5b4636"
-      }
-    ],
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "assets/img/catalog/jogger-grey.jpg",
-      "assets/img/catalog/jogger-charcoal.jpg"
-    ],
-    "desc": "Jogger fuselé en molleton brossé, taille à cordon, chevilles resserrées.",
-    "fabric": "70% coton, 30% polyester recyclé · 380 g/m²",
-    "new": false
-  },
-  {
-    "id": "jogger-storm",
-    "name": "Jogger Tapered Storm",
-    "cat": "Joggings",
-    "collection": "night-shift",
-    "price": 72.9,
-    "oldPrice": null,
-    "badge": "Bestseller",
-    "rating": 4.9,
-    "reviews": 142,
-    "colors": [
-      {
-        "name": "Noir",
-        "hex": "#1a1a1a"
-      },
-      {
-        "name": "Anthracite",
-        "hex": "#4b4f54"
-      }
-    ],
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "assets/img/catalog/jogger-black.jpg",
-      "assets/img/catalog/jogger-charcoal.jpg"
-    ],
-    "desc": "Jogger fuselé molleton dense, poches zippées, allure technique.",
-    "fabric": "80% coton bio, 20% polyester recyclé · 400 g/m²",
-    "new": false
-  },
-  {
-    "id": "jogger-mint-drift",
-    "name": "Jogger Drift Mint",
-    "cat": "Joggings",
-    "collection": "off-duty",
-    "price": 69.9,
-    "oldPrice": null,
-    "badge": null,
-    "rating": 4.7,
-    "reviews": 61,
-    "colors": [
-      {
-        "name": "Vert d'eau",
-        "hex": "#bfd8c9"
-      },
-      {
-        "name": "Gris chiné",
-        "hex": "#9b9690"
-      }
-    ],
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "assets/img/catalog/jogger-mint.jpg",
-      "assets/img/catalog/jogger-grey.jpg"
-    ],
-    "desc": "Jogger coupe relax couleur douce, parfait off-duty.",
-    "fabric": "70% coton, 30% polyester recyclé",
-    "new": true
-  },
-  {
-    "id": "lounge-pant-cloud",
-    "name": "Pantalon Lounge Cloud",
-    "cat": "Joggings",
-    "collection": "off-duty",
-    "price": 54.9,
+    "id": "crop-top-rose",
+    "name": "Crop Top Côtelé Rose",
+    "cat": "T-shirts",
+    "collection": "concrete-bloom",
+    "price": 32.0,
     "oldPrice": null,
     "badge": null,
     "rating": 4.6,
-    "reviews": 44,
-    "colors": [
-      {
-        "name": "Rose",
-        "hex": "#e8a0b4"
-      },
-      {
-        "name": "Crème",
-        "hex": "#e9e3d5"
-      }
-    ],
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "assets/img/catalog/lounge-pant.jpg",
-      "assets/img/catalog/jogger-grey.jpg"
-    ],
-    "desc": "Pantalon lounge ultra doux, taille élastiquée, esprit cocooning.",
-    "fabric": "95% coton, 5% élasthanne",
+    "reviews": 88,
+    "colors": [{ "name": "Rose", "hex": "#e89bb0" }, { "name": "Crème", "hex": "#ece4d6" }],
+    "sizes": SZ_TOP,
+    "images": ["assets/img/catalog/crop-pink.jpg", "assets/img/catalog/tee-pink.jpg"],
+    "desc": "Crop top côtelé rose, encolure ronde et coupe près du corps. Se porte taille haute pour la silhouette street.",
+    "fabric": "Côte coton stretch · 95% coton, 5% élasthanne",
     "new": false
   },
   {
-    "id": "robe-blanche-halo",
-    "name": "Robe Courte Halo",
-    "cat": "Robes",
-    "collection": "off-duty",
-    "price": 89.9,
-    "oldPrice": null,
-    "badge": null,
-    "rating": 4.8,
-    "reviews": 57,
-    "colors": [
-      {
-        "name": "Blanc",
-        "hex": "#f3efe6"
-      },
-      {
-        "name": "Sable",
-        "hex": "#cdbfa3"
-      }
-    ],
-    "sizes": [
-      "XS/S",
-      "M/L",
-      "XL"
-    ],
-    "images": [
-      "assets/img/catalog/dress-white.jpg",
-      "assets/img/collections/collection-3.jpg"
-    ],
-    "desc": "Robe courte fluide, manches légères, taille marquée.",
-    "fabric": "100% coton bio",
-    "new": true
-  },
-  {
-    "id": "robe-sweat-oversize",
-    "name": "Robe Sweat Oversize Halo",
-    "cat": "Robes",
-    "collection": "off-duty",
-    "price": 84.9,
-    "oldPrice": null,
-    "badge": null,
-    "rating": 4.8,
-    "reviews": 89,
-    "colors": [
-      {
-        "name": "Crème",
-        "hex": "#e9e3d5"
-      },
-      {
-        "name": "Gris chiné",
-        "hex": "#9b9690"
-      },
-      {
-        "name": "Noir",
-        "hex": "#1a1a1a"
-      }
-    ],
-    "sizes": [
-      "XS/S",
-      "M/L",
-      "XL"
-    ],
-    "images": [
-      "assets/img/collections/collection-3.jpg",
-      "assets/img/products/product-sneakers-1.jpg"
-    ],
-    "desc": "Robe sweat mi-longue à capuche et poche kangourou. Confort absolu.",
-    "fabric": "100% coton bio · 360 g/m²",
-    "new": false
-  },
-  {
-    "id": "sneakers-court-bold",
-    "name": "Sneakers Court Bold",
-    "cat": "Chaussures",
+    "id": "debardeur-rouge",
+    "name": "Débardeur Rib Rouge",
+    "cat": "T-shirts",
     "collection": "concrete-bloom",
-    "price": 119.9,
+    "price": 28.0,
+    "oldPrice": null,
+    "badge": null,
+    "rating": 4.5,
+    "reviews": 52,
+    "colors": [{ "name": "Rouge", "hex": "#c1373a" }],
+    "sizes": SZ_TOP,
+    "images": ["assets/img/catalog/tank-red.jpg", "assets/img/catalog/crop-pink.jpg"],
+    "desc": "Le débardeur côtelé rouge vif, fines bretelles et tombé ajusté. La base color qui réveille un total look.",
+    "fabric": "Côte coton stretch · 95% coton, 5% élasthanne",
+    "new": false
+  },
+  {
+    "id": "tee-azur",
+    "name": "T-shirt Box Azur",
+    "cat": "T-shirts",
+    "collection": "concrete-bloom",
+    "price": 32.0,
+    "oldPrice": null,
+    "badge": null,
+    "rating": 4.7,
+    "reviews": 74,
+    "colors": [{ "name": "Azur", "hex": "#7fb4d8" }, { "name": "Ciel", "hex": "#bcd6ea" }],
+    "sizes": SZ_TOP,
+    "images": ["assets/img/catalog/tee-azure.jpg", "assets/img/catalog/tee-sky.jpg"],
+    "desc": "T-shirt bleu azur à coupe boxy, épaules tombantes et col épais. Le basique coloré au tombé impeccable.",
+    "fabric": "Jersey coton lourd · 100% coton bio · 210 g/m²",
+    "new": false
+  },
+  {
+    "id": "tee-floral",
+    "name": "T-shirt Floral Garden",
+    "cat": "T-shirts",
+    "collection": "concrete-bloom",
+    "price": 34.0,
     "oldPrice": null,
     "badge": "Nouveau",
     "rating": 4.6,
-    "reviews": 54,
-    "colors": [
-      {
-        "name": "Blanc",
-        "hex": "#f3efe6"
-      },
-      {
-        "name": "Crème",
-        "hex": "#e9e3d5"
-      }
-    ],
-    "sizes": [
-      "36",
-      "37",
-      "38",
-      "39",
-      "40",
-      "41"
-    ],
-    "images": [
-      "assets/img/products/product-sneakers-2.jpg",
-      "assets/img/looks/look-3.jpg"
-    ],
-    "desc": "Sneakers basses inspirées des terrains de basket vintage. Cuir grainé, semelle crantée.",
-    "fabric": "Cuir & textile recyclé · semelle caoutchouc",
+    "reviews": 39,
+    "colors": [{ "name": "Floral", "hex": "#cf9bb0" }],
+    "sizes": SZ_TOP,
+    "images": ["assets/img/catalog/tee-floral.jpg", "assets/img/catalog/tee-print.jpg"],
+    "desc": "Un tee à imprimé floral graphique, frais et féminin sans être sage. À nouer sur un jean taille haute.",
+    "fabric": "Jersey coton peigné · 100% coton · 190 g/m²",
     "new": true
   },
   {
-    "id": "sneakers-runner-mesh",
-    "name": "Sneakers Runner Mesh",
-    "cat": "Chaussures",
+    "id": "tee-grl",
+    "name": "T-shirt Statement GRL",
+    "cat": "T-shirts",
+    "collection": "concrete-bloom",
+    "price": 34.0,
+    "oldPrice": null,
+    "badge": "Bestseller",
+    "rating": 4.8,
+    "reviews": 156,
+    "colors": [{ "name": "Crème", "hex": "#ece4d6" }, { "name": "Blanc", "hex": "#f4f1ea" }],
+    "sizes": SZ_TOP,
+    "images": ["assets/img/catalog/tee-grl.jpg", "assets/img/catalog/tee-print.jpg"],
+    "desc": "Notre tee manifeste à sérigraphie « GRL », coupe droite unisexe. Le statement maison le plus porté.",
+    "fabric": "Jersey coton lourd · 100% coton bio · 210 g/m²",
+    "new": false
+  },
+  {
+    "id": "tee-print-graphic",
+    "name": "T-shirt Graphic Street",
+    "cat": "T-shirts",
+    "collection": "concrete-bloom",
+    "price": 32.0,
+    "oldPrice": null,
+    "badge": null,
+    "rating": 4.5,
+    "reviews": 61,
+    "colors": [{ "name": "Crème", "hex": "#ece4d6" }],
+    "sizes": SZ_TOP,
+    "images": ["assets/img/catalog/tee-print.jpg", "assets/img/catalog/tee-grl.jpg"],
+    "desc": "T-shirt à imprimé graphique placé, esprit affiche urbaine. Le détail qui fait toute la tenue.",
+    "fabric": "Jersey coton peigné · 100% coton · 190 g/m²",
+    "new": false
+  },
+  {
+    "id": "tee-rose",
+    "name": "T-shirt Essentiel Rose",
+    "cat": "T-shirts",
+    "collection": "concrete-bloom",
+    "price": 29.0,
+    "oldPrice": null,
+    "badge": null,
+    "rating": 4.6,
+    "reviews": 70,
+    "colors": [{ "name": "Rose", "hex": "#e89bb0" }, { "name": "Azur", "hex": "#7fb4d8" }],
+    "sizes": SZ_TOP,
+    "images": ["assets/img/catalog/tee-pink.jpg", "assets/img/catalog/crop-pink.jpg"],
+    "desc": "Le t-shirt essentiel en rose bonbon, coupe droite et col rond net. Le basique couleur à empiler.",
+    "fabric": "Jersey coton peigné · 100% coton · 190 g/m²",
+    "new": false
+  },
+  {
+    "id": "tee-yellow",
+    "name": "T-shirt Sunshine Jaune",
+    "cat": "T-shirts",
+    "collection": "concrete-bloom",
+    "price": 29.0,
+    "oldPrice": 36.0,
+    "badge": "Promo",
+    "rating": 4.5,
+    "reviews": 44,
+    "colors": [{ "name": "Jaune", "hex": "#e8c25a" }],
+    "sizes": SZ_TOP,
+    "images": ["assets/img/catalog/tee-yellow.jpg", "assets/img/catalog/tee-azure.jpg"],
+    "desc": "Un tee jaune soleil pour les jours qui demandent de la couleur. Coupe droite, col rond renforcé.",
+    "fabric": "Jersey coton peigné · 100% coton · 190 g/m²",
+    "new": false
+  },
+  {
+    "id": "top-rose-fitted",
+    "name": "Top Ajusté Rosewood",
+    "cat": "T-shirts",
+    "collection": "concrete-bloom",
+    "price": 35.0,
+    "oldPrice": null,
+    "badge": null,
+    "rating": 4.6,
+    "reviews": 36,
+    "colors": [{ "name": "Rose bois", "hex": "#c98a8f" }, { "name": "Crème", "hex": "#ece4d6" }],
+    "sizes": SZ_TOP,
+    "images": ["assets/img/catalog/top-rose.jpg", "assets/img/catalog/top-cream.jpg"],
+    "desc": "Top ajusté manches longues, ton rose bois élégant. Le layer parfait sous une veste ou seul.",
+    "fabric": "Jersey côtelé doux · stretch confort",
+    "new": false
+  },
+
+  /* ------------------------------  OFF DUTY  ------------------------------ */
+  {
+    "id": "sweat-gris-essential",
+    "name": "Sweat Essentiel Gris",
+    "cat": "Sweats & Hoodies",
     "collection": "off-duty",
-    "price": 104.9,
+    "price": 69.0,
+    "oldPrice": null,
+    "badge": null,
+    "rating": 4.8,
+    "reviews": 129,
+    "colors": [{ "name": "Gris chiné", "hex": "#9a9ea4" }, { "name": "Navy", "hex": "#1f2a44" }],
+    "sizes": SZ_TOP,
+    "images": ["assets/img/catalog/sweat-grey.jpg", "assets/img/catalog/sweat-navy.jpg"],
+    "desc": "Le sweat gris chiné indispensable, intérieur gratté et coupe relax. Celui qu'on attrape sans réfléchir.",
+    "fabric": "80% coton bio, 20% polyester recyclé · 380 g/m²",
+    "new": false
+  },
+  {
+    "id": "cardigan-ecru",
+    "name": "Cardigan Maille Écru",
+    "cat": "Vestes",
+    "collection": "off-duty",
+    "price": 95.0,
+    "oldPrice": null,
+    "badge": null,
+    "rating": 4.7,
+    "reviews": 51,
+    "colors": [{ "name": "Écru", "hex": "#e6ddcb" }],
+    "sizes": SZ_TOP,
+    "images": ["assets/img/catalog/cardigan-ecru.jpg", "assets/img/catalog/top-cream.jpg"],
+    "desc": "Cardigan en grosse maille écru, boutons ton sur ton et coupe enveloppante. Le cocon des journées off.",
+    "fabric": "Maille coton mélangé · grosse jauge",
+    "new": false
+  },
+  {
+    "id": "gilet-sans-manches-gris",
+    "name": "Gilet Sans Manches Gris",
+    "cat": "Vestes",
+    "collection": "off-duty",
+    "price": 79.0,
+    "oldPrice": null,
+    "badge": "Nouveau",
+    "rating": 4.5,
+    "reviews": 27,
+    "colors": [{ "name": "Gris", "hex": "#9a9ea4" }],
+    "sizes": SZ_TOP,
+    "images": ["assets/img/catalog/vest-grey.jpg", "assets/img/catalog/cardigan-ecru.jpg"],
+    "desc": "Le gilet sans manches gris, matelassé léger, à superposer sur un sweat ou une chemise. Layering malin.",
+    "fabric": "Nylon recyclé · garnissage léger",
+    "new": true
+  },
+  {
+    "id": "robe-blanche",
+    "name": "Robe T-shirt Blanche",
+    "cat": "Robes",
+    "collection": "off-duty",
+    "price": 79.0,
     "oldPrice": null,
     "badge": null,
     "rating": 4.7,
     "reviews": 63,
-    "colors": [
-      {
-        "name": "Crème",
-        "hex": "#e9e3d5"
-      },
-      {
-        "name": "Gris chiné",
-        "hex": "#9b9690"
-      },
-      {
-        "name": "Noir",
-        "hex": "#1a1a1a"
-      }
-    ],
-    "sizes": [
-      "36",
-      "37",
-      "38",
-      "39",
-      "40",
-      "41"
-    ],
-    "images": [
-      "assets/img/products/product-sneakers-2.jpg"
-    ],
-    "desc": "Runner légère à tige mesh respirante et semelle coussinée.",
-    "fabric": "Mesh recyclé · semelle EVA",
+    "colors": [{ "name": "Blanc", "hex": "#f1ede4" }],
+    "sizes": SZ_TOP,
+    "images": ["assets/img/catalog/dress-white.jpg", "assets/img/catalog/top-cream.jpg"],
+    "desc": "Robe t-shirt blanche midi, coupe droite et fente discrète. Minimale le jour, parfaite avec des sneakers.",
+    "fabric": "Jersey coton lourd · 100% coton bio",
     "new": false
   },
   {
-    "id": "casquette-street-cap",
-    "name": "Casquette Street Cap",
-    "cat": "Accessoires",
-    "collection": "concrete-bloom",
-    "price": 29.9,
-    "oldPrice": null,
-    "badge": "Nouveau",
-    "rating": 4.7,
-    "reviews": 49,
-    "colors": [
-      {
-        "name": "Noir",
-        "hex": "#1a1a1a"
-      },
-      {
-        "name": "Sable",
-        "hex": "#cdbfa3"
-      },
-      {
-        "name": "Corail",
-        "hex": "#e8836a"
-      }
-    ],
-    "sizes": [
-      "Unique"
-    ],
-    "images": [
-      "assets/img/products/product-denim.jpg",
-      "assets/img/looks/look-3.jpg"
-    ],
-    "desc": "Casquette 6 panneaux à visière incurvée et logo brodé. Tour de tête réglable.",
-    "fabric": "100% coton sergé · boucle métal",
-    "new": true
-  },
-  {
-    "id": "chaussettes-ribbed-duo",
-    "name": "Chaussettes Ribbed (x2)",
-    "cat": "Accessoires",
+    "id": "jean-clair-mom",
+    "name": "Jean Mom Délavé Clair",
+    "cat": "Pantalons",
     "collection": "off-duty",
-    "price": 14.9,
+    "price": 85.0,
     "oldPrice": null,
     "badge": null,
     "rating": 4.6,
-    "reviews": 77,
-    "colors": [
-      {
-        "name": "Crème",
-        "hex": "#e9e3d5"
-      },
-      {
-        "name": "Noir",
-        "hex": "#1a1a1a"
-      }
-    ],
-    "sizes": [
-      "36-40",
-      "41-45"
-    ],
-    "images": [
-      "assets/img/looks/look-3.jpg",
-      "assets/img/products/product-denim.jpg"
-    ],
-    "desc": "Lot de deux paires de chaussettes côtelées à logo tissé.",
-    "fabric": "80% coton peigné, 18% polyamide, 2% élasthanne",
+    "reviews": 92,
+    "colors": [{ "name": "Bleu clair", "hex": "#9fb6cf" }],
+    "sizes": SZ_BOTTOM,
+    "images": ["assets/img/catalog/jeans-light.jpg", "assets/img/catalog/jeans-blue.jpg"],
+    "desc": "Jean mom délavé clair, taille haute et jambe légèrement fuselée. Le denim doux pour les jours tranquilles.",
+    "fabric": "Denim non stretch · 100% coton",
+    "new": false
+  },
+  {
+    "id": "jogger-gris-lounge",
+    "name": "Jogger Lounge Gris",
+    "cat": "Joggings",
+    "collection": "off-duty",
+    "price": 65.0,
+    "oldPrice": null,
+    "badge": null,
+    "rating": 4.8,
+    "reviews": 104,
+    "colors": [{ "name": "Gris chiné", "hex": "#9a9ea4" }, { "name": "Menthe", "hex": "#a9d6c2" }],
+    "sizes": SZ_BOTTOM,
+    "images": ["assets/img/catalog/jogger-grey.jpg", "assets/img/catalog/jogger-mint.jpg"],
+    "desc": "Le jogger gris chiné le plus doux du vestiaire. Taille confort, bas resserré, intérieur peluché.",
+    "fabric": "Molleton brossé · 70% coton, 30% polyester recyclé",
+    "new": false
+  },
+  {
+    "id": "pantalon-lounge",
+    "name": "Pantalon Lounge Fluide",
+    "cat": "Pantalons",
+    "collection": "off-duty",
+    "price": 69.0,
+    "oldPrice": null,
+    "badge": null,
+    "rating": 4.6,
+    "reviews": 38,
+    "colors": [{ "name": "Taupe", "hex": "#b8ad9c" }],
+    "sizes": SZ_BOTTOM,
+    "images": ["assets/img/catalog/lounge-pant.jpg", "assets/img/catalog/wideleg-cream.jpg"],
+    "desc": "Pantalon lounge fluide à taille élastiquée, tombé souple. Le confort qui reste chic en sortant.",
+    "fabric": "Twill léger · tombé fluide",
+    "new": false
+  },
+  {
+    "id": "pantalon-large-creme",
+    "name": "Pantalon Wide-Leg Crème",
+    "cat": "Pantalons",
+    "collection": "off-duty",
+    "price": 79.0,
+    "oldPrice": null,
+    "badge": "Nouveau",
+    "rating": 4.7,
+    "reviews": 29,
+    "colors": [{ "name": "Crème", "hex": "#e9e3d5" }],
+    "sizes": SZ_BOTTOM,
+    "images": ["assets/img/catalog/wideleg-cream.jpg", "assets/img/catalog/lounge-pant.jpg"],
+    "desc": "Pantalon large crème, taille haute et jambe ample qui balaie le sol. L'allure haute couture en mode off.",
+    "fabric": "Crêpe fluide · tombé structuré",
+    "new": true
+  },
+  {
+    "id": "top-creme-manches-longues",
+    "name": "Top Côtelé Crème",
+    "cat": "T-shirts",
+    "collection": "off-duty",
+    "price": 35.0,
+    "oldPrice": null,
+    "badge": null,
+    "rating": 4.6,
+    "reviews": 45,
+    "colors": [{ "name": "Crème", "hex": "#ece4d6" }, { "name": "Rose bois", "hex": "#c98a8f" }],
+    "sizes": SZ_TOP,
+    "images": ["assets/img/catalog/top-cream.jpg", "assets/img/catalog/top-rose.jpg"],
+    "desc": "Top côtelé crème manches longues, encolure montante douce. La base neutre qui s'accorde à tout.",
+    "fabric": "Jersey côtelé doux · stretch confort",
+    "new": false
+  },
+  {
+    "id": "tee-ciel",
+    "name": "T-shirt Box Ciel",
+    "cat": "T-shirts",
+    "collection": "off-duty",
+    "price": 29.0,
+    "oldPrice": null,
+    "badge": null,
+    "rating": 4.7,
+    "reviews": 67,
+    "colors": [{ "name": "Ciel", "hex": "#bcd6ea" }, { "name": "Azur", "hex": "#7fb4d8" }],
+    "sizes": SZ_TOP,
+    "images": ["assets/img/catalog/tee-sky.jpg", "assets/img/catalog/tee-azure.jpg"],
+    "desc": "T-shirt bleu ciel doux, coupe boxy et col épais. Le basique frais à porter toute la belle saison.",
+    "fabric": "Jersey coton lourd · 100% coton bio · 210 g/m²",
     "new": false
   }
 ];
