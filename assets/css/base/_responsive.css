@@ -29,6 +29,8 @@
   .newsletter form { flex-direction: column; }
   .field--row { grid-template-columns: 1fr; }
   .editorial { min-height: 380px; }
+  /* Fiche produit : photo principale contenue et centrée (sinon trop grande sur mobile) */
+  .pdp__gallery { max-width: min(82vw, 360px); margin-inline: auto; }
 }
 @media (max-width: 460px) {
   .product-grid, .product-grid--3 { grid-template-columns: 1fr 1fr; gap: 10px; }
