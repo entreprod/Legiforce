@@ -1,8 +1,8 @@
 /* ==========================================================================
-   LEGIFORCE — Script principal (header/footer, panier, UI)
+   Legiforce — Script principal (header/footer, panier, UI)
    ========================================================================== */
 
-const STORE = "LEGIFORCE";
+const STORE = "Legiforce";
 const CART_KEY = "legiforce_cart";
 const FAV_KEY = "legiforce_fav";
 
@@ -179,7 +179,7 @@ function buildHeader(active) {
   </div>
   <header class="header" id="siteHeader">
     <div class="container header__inner">
-      <a href="index.html" class="brand">LEGIFORCE<span class="dot">.</span></a>
+      <a href="index.html" class="brand">Legiforce<span class="dot">.</span></a>
       <nav class="nav">${links}</nav>
       <div class="header__actions">
         <button class="icon-btn desktop-only" aria-label="Rechercher" data-search-open>${ICON.search}</button>
@@ -194,7 +194,7 @@ function buildHeader(active) {
   </header>
   <div class="mobile-menu" id="mobileMenu">
     <div class="mobile-menu__top">
-      <span class="brand">LEGIFORCE<span class="dot">.</span></span>
+      <span class="brand">Legiforce<span class="dot">.</span></span>
       <button class="icon-btn" aria-label="Fermer" data-menu-close>${ICON.close}</button>
     </div>
     <nav>${NAV.map(n => `<a href="${n.href}">${n.label}</a>`).join("")}</nav>
@@ -251,13 +251,13 @@ function buildFooter() {
         </nav>
       </div>
       <div class="footer__base">
-        <a href="index.html" class="brand">LEGIFORCE<span class="dot">.</span></a>
+        <a href="index.html" class="brand">Legiforce<span class="dot">.</span></a>
         <div class="footer__social">
           <a href="#" class="soc soc--tiktok" aria-label="TikTok">${ICON.tiktok}</a>
           <a href="#" class="soc soc--snapchat" aria-label="Snapchat">${ICON.snapchat}</a>
           <a href="#" class="soc soc--instagram" aria-label="Instagram">${ICON.ig}</a>
         </div>
-        <span class="footer__copy">© ${y} LEGIFORCE<br>Développé par Entreprod</span>
+        <span class="footer__copy">© ${y} Legiforce<br>Développé par Entreprod</span>
       </div>
     </div>
   </footer>`;

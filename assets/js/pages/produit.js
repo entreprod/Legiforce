@@ -2,7 +2,7 @@
 
 const id = new URLSearchParams(location.search).get("id");
 const p = getProduct(id) || PRODUCTS[0];
-document.title = p.name + " — LEGIFORCE";
+document.title = p.name + " — Legiforce";
 
 const sel = { size: null, color: p.colors[0].name, qty: 1, img: 0 };
 

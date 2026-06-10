@@ -1,8 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="LEGIFORCE">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Legiforce">
   <rect width="100" height="100" fill="#ffffff"/>
-  <!-- L : barre verticale + pied -->
-  <rect x="12" y="12" width="21" height="76" fill="#14110d"/>
-  <rect x="12" y="66" width="45" height="22" fill="#14110d"/>
-  <!-- carré glycine (couleur de marque) -->
-  <rect x="67" y="66" width="21" height="22" fill="#7d63b8"/>
+  <!-- barre verticale -->
+  <rect x="22.0" y="22.0" width="15.47" height="56.0" fill="#14110d"/>
+  <!-- pied -->
+  <rect x="22.0" y="61.79" width="33.16" height="16.21" fill="#14110d"/>
+  <!-- carré glycine -->
+  <rect x="62.53" y="61.79" width="15.47" height="16.21" fill="#7d63b8"/>
 </svg>

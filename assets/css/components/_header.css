@@ -49,7 +49,7 @@
   font-family: var(--font-disp);
   font-size: 1.95rem;
   letter-spacing: .02em;
-  text-transform: uppercase;
+  text-transform: none;
   display: inline-flex;
   align-items: center;
   gap: .06rem;
@@ -146,7 +146,7 @@
   transition: transform .45s var(--ease), opacity .4s var(--ease), visibility 0s;
 }
 /* La barre du haut du drawer reproduit EXACTEMENT le header (hauteur + marge latérale)
-   pour que « LEGIFORCE » reste au même niveau que celui de la navbar. */
+   pour que « Legiforce » reste au même niveau que celui de la navbar. */
 .mobile-menu__top {
   display: flex;
   align-items: center;

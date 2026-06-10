@@ -25,7 +25,7 @@ renderProducts("#homeNew", news.length ? news : PRODUCTS.slice(4, 12));
 // Galerie lookbook (mur communauté)
 const grams = ["catalog/tee-pink","catalog/jacket-denim","catalog/hoodie-pink","catalog/top-rose","catalog/sweat-navy","catalog/tee-azure"];
 $("#gramGrid").innerHTML = grams.map(g => `
-  <a class="gram" href="collections.html"><img src="assets/img/${g}.jpg" alt="Look LEGIFORCE" loading="lazy"></a>`).join("");
+  <a class="gram" href="collections.html"><img src="assets/img/${g}.jpg" alt="Look Legiforce" loading="lazy"></a>`).join("");
 
 observeReveal();
 

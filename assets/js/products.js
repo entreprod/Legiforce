@@ -1,5 +1,5 @@
 /* ==========================================================================
-   LEGIFORCE — Données produits & collections
+   Legiforce — Données produits & collections
    Catalogue refondu : 1 fiche soignée par visuel réel (assets/img/catalog/).
    ========================================================================== */
 
@@ -49,7 +49,7 @@ const PRODUCTS = [
     "colors": [{ "name": "Navy", "hex": "#1f2a44" }, { "name": "Noir", "hex": "#1a1a1a" }, { "name": "Gris", "hex": "#8d9197" }],
     "sizes": SZ_TOP,
     "images": ["assets/img/catalog/sweat-navy.jpg", "assets/img/catalog/sweat-grey.jpg"],
-    "desc": "Le sweat signature LEGIFORCE en bleu nuit profond. Molleton gratté épais, coupe oversize droite et bords côtelés qui tiennent dans le temps.",
+    "desc": "Le sweat signature Legiforce en bleu nuit profond. Molleton gratté épais, coupe oversize droite et bords côtelés qui tiennent dans le temps.",
     "fabric": "80% coton bio, 20% polyester recyclé · 380 g/m²",
     "new": false
   },
