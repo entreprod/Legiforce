@@ -309,9 +309,22 @@ function observeReveal(scope = document) {
 }
 
 /* ----------  Intro plein écran (accueil)  ---------- */
+function revealNav() {
+  const header = document.getElementById("siteHeader");
+  if (!header) return;
+  // Marque + liens + actions, dans l'ordre du DOM, en ne gardant que les VISIBLES
+  // (les liens sur mobile et la recherche/burger selon le format sont masqués).
+  const items = [
+    header.querySelector(".brand"),
+    ...header.querySelectorAll(".nav a"),
+    ...header.querySelectorAll(".header__actions > *"),
+  ].filter(el => el && el.offsetParent !== null);
+  items.forEach((el, i) => { el.style.animationDelay = (0.12 + i * 0.08).toFixed(3) + "s"; });
+}
+
 function playIntro() {
   const intro = document.getElementById("intro");
-  const ready = () => document.body.classList.add("is-ready");
+  const ready = () => { revealNav(); document.body.classList.add("is-ready"); };
   if (!intro) { ready(); return; }
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { intro.remove(); ready(); return; }
 

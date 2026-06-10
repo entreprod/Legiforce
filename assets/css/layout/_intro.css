@@ -73,17 +73,15 @@ html.has-js body[data-page="index.html"] .header .header__actions > * {
   opacity: 0;
   transform: translateY(-12px);
 }
-body.is-ready .header .brand { animation: navItemIn .7s var(--ease) .15s both; }
-body.is-ready .header .nav a { animation: navItemIn .6s var(--ease) both; }
-body.is-ready .header .nav a:nth-child(1) { animation-delay: .30s; }
-body.is-ready .header .nav a:nth-child(2) { animation-delay: .38s; }
-body.is-ready .header .nav a:nth-child(3) { animation-delay: .46s; }
-body.is-ready .header .nav a:nth-child(4) { animation-delay: .54s; }
-body.is-ready .header .header__actions > * { animation: navItemIn .6s var(--ease) both; }
-body.is-ready .header .header__actions > *:nth-child(1) { animation-delay: .42s; }
-body.is-ready .header .header__actions > *:nth-child(2) { animation-delay: .50s; }
-body.is-ready .header .header__actions > *:nth-child(3) { animation-delay: .58s; }
-body.is-ready .header .header__actions > *:nth-child(4) { animation-delay: .66s; }
+/* Entrée de la navbar : tous les éléments (marque + liens + actions) jouent
+   navItemIn. Les délais sont posés par JS (revealNav) sur les seuls éléments
+   VISIBLES, dans l'ordre du DOM → cascade gauche→droite propre sur mobile ET
+   desktop, sans rang « gaspillé » par un élément masqué. */
+body.is-ready .header .brand,
+body.is-ready .header .nav a,
+body.is-ready .header .header__actions > * {
+  animation: navItemIn .6s var(--ease) both;
+}
 
 @keyframes navItemIn { to { opacity: 1; transform: none; } }
 
