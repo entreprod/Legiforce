@@ -68,7 +68,7 @@
 .card:hover { transform: none; box-shadow: none; }
 .card__media {
   position: relative;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 7 / 8;            /* ≈ ratio réel des photos (380×437) → plus de bras/têtes coupés */
   overflow: hidden;
   background: #efece4;
   border-radius: 10px;
