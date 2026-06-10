@@ -319,7 +319,8 @@ function revealNav() {
     ...header.querySelectorAll(".nav a"),
     ...header.querySelectorAll(".header__actions > *"),
   ].filter(el => el && el.offsetParent !== null);
-  items.forEach((el, i) => { el.style.animationDelay = (0.12 + i * 0.08).toFixed(3) + "s"; });
+  // base tardive : la navbar charge en dernier, après le hero (qui monte de bas en haut)
+  items.forEach((el, i) => { el.style.animationDelay = (1.0 + i * 0.07).toFixed(3) + "s"; });
 }
 
 function playIntro() {
