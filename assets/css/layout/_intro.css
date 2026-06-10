@@ -55,14 +55,16 @@ html.has-js body[data-page="index.html"] .hero__cover-inner > * {
 html.has-js body[data-page="index.html"] .hero__dots,
 html.has-js body[data-page="index.html"] .hero__scroll { opacity: 0; transition: opacity .8s var(--ease); }
 
+/* Chargement de bas en haut (le rideau se lève vers le haut) :
+   points (le plus bas) → flèche → boutons → sous-titre → titre → eyebrow (le plus haut) */
 body.is-ready .hero__cover-inner > * { animation: heroItemIn .85s var(--ease) both; }
-body.is-ready .hero__cover-inner > *:nth-child(1) { animation-delay: .05s; }
-body.is-ready .hero__cover-inner > *:nth-child(2) { animation-delay: .18s; }
-body.is-ready .hero__cover-inner > *:nth-child(3) { animation-delay: .31s; }
-body.is-ready .hero__cover-inner > *:nth-child(4) { animation-delay: .44s; }
+body.is-ready .hero__cover-inner > *:nth-child(1) { animation-delay: .64s; }  /* eyebrow (haut) */
+body.is-ready .hero__cover-inner > *:nth-child(2) { animation-delay: .52s; }  /* titre */
+body.is-ready .hero__cover-inner > *:nth-child(3) { animation-delay: .40s; }  /* sous-titre */
+body.is-ready .hero__cover-inner > *:nth-child(4) { animation-delay: .28s; }  /* boutons (bas) */
 /* même spécificité que la règle initiale ci-dessus, sinon opacity:0 l'emporte */
-html.has-js body[data-page="index.html"].is-ready .hero__dots   { opacity: 1; transition-delay: .62s; }
-html.has-js body[data-page="index.html"].is-ready .hero__scroll { opacity: 1; transition-delay: .78s; }
+html.has-js body[data-page="index.html"].is-ready .hero__dots   { opacity: 1; transition-delay: .08s; }
+html.has-js body[data-page="index.html"].is-ready .hero__scroll { opacity: 1; transition-delay: .18s; }
 
 @keyframes heroItemIn { to { opacity: 1; transform: none; } }
 
