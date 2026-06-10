@@ -43,5 +43,5 @@
 .link-arrow:hover { gap: .9em; color: var(--accent); border-color: var(--accent); }
 
 /* Variante claire à contour (sur image / fond sombre) */
-.btn--outline-light { background: transparent; border-color: rgba(255, 255, 255, .7); color: #fff; }
+.btn--outline-light { background: transparent; border-width: 2px; border-color: rgba(255, 255, 255, .7); color: #fff; }
 .btn--outline-light:hover { background: #fff; border-color: #fff; color: var(--ink); }
