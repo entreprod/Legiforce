@@ -86,7 +86,7 @@ h1, h2, h3, h4 { margin: 0 0 .4em; line-height: 1.05; font-weight: 700; }
 .section-head p { color: var(--ink-soft); max-width: 46ch; margin: 0; }
 
 /* ----------  Utilitaires  ---------- */
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--reveal-delay, 0ms); }
 .reveal.is-in { opacity: 1; transform: none; }
 
 .tag-line { display: flex; flex-wrap: wrap; gap: 8px; }

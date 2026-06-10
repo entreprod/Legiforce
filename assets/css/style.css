@@ -32,6 +32,7 @@
 
 /* --- Mise en page (suite) --- */
 @import "layout/_page-hero.css";
+@import "layout/_intro.css";
 
 /* --- Pages --- */
 @import "pages/_shop.css";

@@ -288,7 +288,7 @@ function bindChrome() {
   }));
 }
 
-/* ----------  Reveal au scroll  ---------- */
+/* ----------  Reveal au scroll (enchaînement en cascade)  ---------- */
 let revealObserver;
 function observeReveal(scope = document) {
   if (!("IntersectionObserver" in window)) { $$(".reveal", scope).forEach(e => e.classList.add("is-in")); return; }
@@ -297,7 +297,37 @@ function observeReveal(scope = document) {
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-in"); revealObserver.unobserve(e.target); } });
     }, { threshold: 0.12 });
   }
-  $$(".reveal", scope).forEach(e => revealObserver.observe(e));
+  $$(".reveal", scope).forEach(e => {
+    // Décalage en cascade selon le rang de l'élément parmi ses frères « reveal »
+    if (!e.style.getPropertyValue("--reveal-delay")) {
+      const sibs = [...e.parentElement.children].filter(c => c.classList.contains("reveal"));
+      const i = sibs.indexOf(e);
+      if (i > 0) e.style.setProperty("--reveal-delay", Math.min(i, 6) * 90 + "ms");
+    }
+    revealObserver.observe(e);
+  });
+}
+
+/* ----------  Intro plein écran (accueil)  ---------- */
+function playIntro() {
+  const intro = document.getElementById("intro");
+  const ready = () => document.body.classList.add("is-ready");
+  if (!intro) { ready(); return; }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { intro.remove(); ready(); return; }
+
+  let done = false;
+  const exit = () => {
+    if (done) return;
+    done = true;
+    intro.classList.add("is-out");
+    ready();                                   // déclenche la cascade hero + nav
+    intro.addEventListener("animationend", () => intro.remove(), { once: true });
+    setTimeout(() => intro.remove(), 1300);    // filet de sécurité
+  };
+  const timer = setTimeout(exit, 1150);        // laisse le wordmark respirer
+  // on peut écourter l'intro à la première interaction
+  ["click", "keydown", "wheel", "touchstart"].forEach(ev =>
+    window.addEventListener(ev, () => { clearTimeout(timer); exit(); }, { once: true, passive: true }));
 }
 
 /* ----------  Newsletter / fake forms  ---------- */
@@ -316,4 +346,5 @@ document.addEventListener("DOMContentLoaded", () => {
   observeReveal();
   bindFakeForms();
   bindCardActions();
+  playIntro();
 });

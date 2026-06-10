@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.classList.add('has-js')</script>
+  <noscript><style>.intro{display:none!important}</style></noscript>
   <title>Legiforce — Streetwear féminin | Boutique en ligne</title>
   <meta name="description" content="Legiforce, le streetwear féminin qui ne demande pas la permission. Hoodies oversize, cargos, vestes et sneakers. Livraison offerte dès 80€.">
   <meta name="theme-color" content="#f4f1ea">
@@ -31,6 +33,9 @@
   <link rel="manifest" href="/site.webmanifest">
 </head>
 <body data-page="index.html">
+  <div id="intro" class="intro" aria-hidden="true">
+    <span class="intro__brand">Legiforce<span class="dot">.</span></span>
+  </div>
   <div id="site-header"></div>
 
   <main>
@@ -113,11 +118,11 @@
 
     <!-- FEATURES -->
     <section class="section--tight container">
-      <div class="features reveal">
-        <div class="feature"><span data-icon="truck"></span><h4>Livraison express</h4><p>Offerte dès 80€ d'achat, expédiée en 48h partout en France.</p></div>
-        <div class="feature"><span data-icon="refresh"></span><h4>Retours gratuits</h4><p>30 jours pour changer d'avis. Retour simple et sans frais.</p></div>
-        <div class="feature"><span data-icon="shield"></span><h4>Paiement sécurisé</h4><p>Paiement en 3x sans frais. Données chiffrées et protégées.</p></div>
-        <div class="feature"><span data-icon="leaf"></span><h4>Mode responsable</h4><p>Coton bio, matières recyclées et production éthique certifiée.</p></div>
+      <div class="features">
+        <div class="feature reveal"><span data-icon="truck"></span><h4>Livraison express</h4><p>Offerte dès 80€ d'achat, expédiée en 48h partout en France.</p></div>
+        <div class="feature reveal"><span data-icon="refresh"></span><h4>Retours gratuits</h4><p>30 jours pour changer d'avis. Retour simple et sans frais.</p></div>
+        <div class="feature reveal"><span data-icon="shield"></span><h4>Paiement sécurisé</h4><p>Paiement en 3x sans frais. Données chiffrées et protégées.</p></div>
+        <div class="feature reveal"><span data-icon="leaf"></span><h4>Mode responsable</h4><p>Coton bio, matières recyclées et production éthique certifiée.</p></div>
       </div>
     </section>
 

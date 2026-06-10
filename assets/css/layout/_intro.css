@@ -1,0 +1,99 @@
+/* ==========================================================================
+   Intro plein écran (accueil) + entrée en cascade du hero / de la nav
+   Dégradable : sans JS (pas de .has-js) tout reste visible ;
+   prefers-reduced-motion neutralise l'animation (bas de fichier).
+   ========================================================================== */
+
+/* ----------  Rideau d'intro  ---------- */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  will-change: transform;
+}
+.intro__brand {
+  position: relative;
+  font-family: var(--font-disp);
+  font-size: clamp(2.8rem, 12vw, 7.5rem);
+  line-height: 1;
+  letter-spacing: .02em;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(22px) scale(.94);
+  animation: introBrandIn .7s var(--ease) .12s forwards;
+}
+.intro__brand .dot { color: var(--accent); }
+/* trait glycine qui se trace sous le mot */
+.intro__brand::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -.22em;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: introLine .6s var(--ease) .5s forwards;
+}
+/* sortie : le rideau remonte et révèle le hero */
+.intro.is-out { animation: introOut .9s var(--ease) forwards; }
+
+@keyframes introBrandIn { to { opacity: 1; transform: none; } }
+@keyframes introLine    { to { transform: scaleX(1); } }
+@keyframes introOut     { to { transform: translateY(-100%); } }
+
+/* ----------  Hero : chaque élément entre en cascade après le rideau  ---------- */
+html.has-js body[data-page="index.html"] .hero__cover-inner > * {
+  opacity: 0;
+  transform: translateY(30px);
+}
+html.has-js body[data-page="index.html"] .hero__dots,
+html.has-js body[data-page="index.html"] .hero__scroll { opacity: 0; }
+
+body.is-ready .hero__cover-inner > * { animation: heroItemIn .85s var(--ease) both; }
+body.is-ready .hero__cover-inner > *:nth-child(1) { animation-delay: .05s; }
+body.is-ready .hero__cover-inner > *:nth-child(2) { animation-delay: .18s; }
+body.is-ready .hero__cover-inner > *:nth-child(3) { animation-delay: .31s; }
+body.is-ready .hero__cover-inner > *:nth-child(4) { animation-delay: .44s; }
+body.is-ready .hero__dots   { animation: heroItemIn .8s var(--ease) .62s both; }
+body.is-ready .hero__scroll { animation: heroItemIn .8s var(--ease) .78s both; }
+
+@keyframes heroItemIn { to { opacity: 1; transform: none; } }
+
+/* ----------  Nav (accueil) : marque + liens + actions entrent en douceur  ---------- */
+html.has-js body[data-page="index.html"] .header .brand,
+html.has-js body[data-page="index.html"] .header .nav a,
+html.has-js body[data-page="index.html"] .header .header__actions > * {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+body.is-ready .header .brand { animation: navItemIn .7s var(--ease) .15s both; }
+body.is-ready .header .nav a { animation: navItemIn .6s var(--ease) both; }
+body.is-ready .header .nav a:nth-child(1) { animation-delay: .30s; }
+body.is-ready .header .nav a:nth-child(2) { animation-delay: .38s; }
+body.is-ready .header .nav a:nth-child(3) { animation-delay: .46s; }
+body.is-ready .header .nav a:nth-child(4) { animation-delay: .54s; }
+body.is-ready .header .header__actions > * { animation: navItemIn .6s var(--ease) both; }
+body.is-ready .header .header__actions > *:nth-child(1) { animation-delay: .42s; }
+body.is-ready .header .header__actions > *:nth-child(2) { animation-delay: .50s; }
+body.is-ready .header .header__actions > *:nth-child(3) { animation-delay: .58s; }
+body.is-ready .header .header__actions > *:nth-child(4) { animation-delay: .66s; }
+
+@keyframes navItemIn { to { opacity: 1; transform: none; } }
+
+/* ----------  Accessibilité  ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none !important; }
+  html.has-js body[data-page="index.html"] .hero__cover-inner > *,
+  html.has-js body[data-page="index.html"] .hero__dots,
+  html.has-js body[data-page="index.html"] .hero__scroll,
+  html.has-js body[data-page="index.html"] .header .brand,
+  html.has-js body[data-page="index.html"] .header .nav a,
+  html.has-js body[data-page="index.html"] .header .header__actions > * {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
