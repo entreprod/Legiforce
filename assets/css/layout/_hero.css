@@ -198,6 +198,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  text-align: center;   /* centre les lignes du titre (« OWN THE » / « STREET. ») et le sous-titre */
 }
 .hero--cover .eyebrow { color: #fff; justify-content: center; margin-bottom: clamp(18px, 3vw, 28px); }
 .hero--cover .eyebrow::before { background: #fff; }

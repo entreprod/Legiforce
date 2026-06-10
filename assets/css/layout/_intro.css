@@ -36,7 +36,7 @@
   background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
-  animation: introLine .6s var(--ease) .5s forwards;
+  animation: introLine 1.15s var(--ease) .45s forwards;   /* trait qui se charge lentement */
 }
 /* sortie : le rideau remonte et révèle le hero */
 .intro.is-out { animation: introOut .9s var(--ease) forwards; }

@@ -324,7 +324,7 @@ function playIntro() {
     intro.addEventListener("animationend", () => intro.remove(), { once: true });
     setTimeout(() => intro.remove(), 1300);    // filet de sécurité
   };
-  const timer = setTimeout(exit, 1150);        // laisse le wordmark respirer
+  const timer = setTimeout(exit, 1900);        // laisse le wordmark + le trait se charger
   // on peut écourter l'intro à la première interaction
   ["click", "keydown", "wheel", "touchstart"].forEach(ev =>
     window.addEventListener(ev, () => { clearTimeout(timer); exit(); }, { once: true, passive: true }));
