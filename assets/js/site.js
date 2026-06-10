@@ -8,14 +8,14 @@ const FAV_KEY = "legiforce_fav";
 const ACCENT_KEY = "legiforce_accent";
 
 /* ----------  Palettes d'accent (sélecteur navbar, aperçu en direct)  ---------- */
-const ACCENT_DEFAULT = "#e8836a";
+const ACCENT_DEFAULT = "#7d63b8";
 const PALETTES = [
-  { name: "Corail (défaut)", hex: "#e8836a" },
+  { name: "Corail", hex: "#e8836a" },
   { name: "Rose", hex: "#e8729a" },
   { name: "Vieux rose", hex: "#a85a78" },
   { name: "Rouge", hex: "#d1495b" },
   { name: "Lavande", hex: "#6f5cc4" },
-  { name: "Glycine", hex: "#7d63b8" },
+  { name: "Glycine (défaut)", hex: "#7d63b8" },
   { name: "Mauve", hex: "#8a5fa3" },
   { name: "Prune", hex: "#8a4f7d" },
   { name: "Aubergine", hex: "#6d4b73" },

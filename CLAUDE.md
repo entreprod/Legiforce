@@ -81,7 +81,7 @@ Carte « fonctionnalité → fichier » :
 | **Header, footer, panier, favoris, UI globale** | `assets/js/site.js` |
 | **Logique d'une page** | `assets/js/pages/<page>.js` (1 fichier / page) |
 | **Libs tierces** (model-viewer 3D) | `assets/js/vendor/` |
-| **Couleurs / typo / design tokens** | `assets/css/base/_tokens.css` (`--accent` corail, `--ink`, `--bg`…) |
+| **Couleurs / typo / design tokens** | `assets/css/base/_tokens.css` (`--accent` glycine (violet), `--ink`, `--bg`…) |
 | **Point d'entrée CSS** | `assets/css/style.css` (`@import` des partials) |
 | **Style d'un composant** | `assets/css/components/_*.css` (boutons, header, cartes, footer, toast…) |
 | **Style d'une page** | `assets/css/pages/_*.css` |

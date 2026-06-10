@@ -9,8 +9,13 @@
   --muted:     #8c867b;
   --line:      rgba(20, 17, 13, .12);
   --line-soft: rgba(20, 17, 13, .07);
-  --accent:    #e8836a;   /* corail doux — couleur de marque */
+  --accent:    #7d63b8;   /* glycine — couleur de marque */
   --accent-ink:#ffffff;
+  /* couleurs d'appoint — petits détails colorés (features, puces, accents) */
+  --c-rose:    #e8729a;
+  --c-blue:    #5f6cc0;
+  --c-mint:    #2f9e80;
+  --c-amber:   #d99a3a;
   --lime:      var(--accent); /* alias rétro-compatible (ancien accent fluo) */
   --dark:      #14110d;
   --radius:    14px;

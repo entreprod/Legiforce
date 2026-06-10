@@ -40,7 +40,17 @@
   flex-direction: column;
   gap: 10px;
 }
-.feature svg { width: 30px; height: 30px; color: var(--accent); }
+.feature svg {
+  width: 46px; height: 46px;
+  padding: 11px;
+  border-radius: 50%;
+  color: var(--c, var(--accent));
+  background: color-mix(in srgb, var(--c, var(--accent)) 14%, transparent);
+}
+.feature:nth-child(1) { --c: var(--accent); }
+.feature:nth-child(2) { --c: var(--c-rose); }
+.feature:nth-child(3) { --c: var(--c-blue); }
+.feature:nth-child(4) { --c: var(--c-mint); }
 .feature h4 { font-size: 1rem; margin: 0; }
 .feature p { font-size: .85rem; color: var(--ink-soft); margin: 0; }
 
