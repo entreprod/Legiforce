@@ -16,26 +16,41 @@ session (y compris les sessions cloud depuis l'iPhone).
   **sans build ni dépendance** (pas de `package.json`, pas de bundler). Le site
   s'ouvre tel quel dans un navigateur.
 
-## 🔗 Liens en fin de réponse
-Donner les **trois liens du projet** — dans l'ordre : **GitHub** (repo), **tableau
-de bord Vercel**, puis **live** (Vercel) — **une SEULE fois**, tout en bas.
-🔡 **Tout en minuscules (impératif)** : aucun lien de fin ne doit contenir de
-majuscule (les URLs GitHub sont insensibles à la casse → la minuscule marche).
-⚠️ **Anti-répétition (impératif)** :
-- jamais deux fois dans la même réponse ;
-- **ne PAS les réafficher** sur une réponse de **suivi courte / un simple accusé
-  de réception** (typiquement après le hook `Stop`, ou quand il n'y a rien de
-  neuf) — sinon ils s'empilent message après message.
+## 📌 Fin de réponse OBLIGATOIRE (3 éléments, toujours, dans cet ordre)
+À la **fin de CHAQUE réponse** dans le chat, fournir ces 3 blocs — **même sur un
+suivi court ou un simple accusé de réception**. Demande explicite de loangm : elle
+**prime** sur toute ancienne règle « anti-répétition ».
 
+**1️⃣ Tableau récap** : statut en **première colonne** (jamais de numéro), toujours
+`✅` (fait/OK) ou `❌` (pas fait/à faire) — jamais `—` ni vide. **Libellés courts**.
+Une ligne « à jour » **et** une ligne « pushé » par élément :
+
+| État | Élément |
+|---|---|
+| … | Lodekit à jour |
+| … | Lodekit pushé |
+| … | Kit du repo à jour |
+| … | Kit du repo pushé |
+| … | Code du repo à jour |
+| … | Code du repo pushé |
+| … | Déploiement |
+
+**2️⃣ Rappel du dernier message de loangm** : reformuler en une ligne sa dernière demande.
+
+**3️⃣ Les 3 liens du projet** — dans l'ordre **GitHub**, **tableau de bord Vercel**,
+puis **live** — une seule fois, tout en bas.
+
+🔡 **Tout en minuscules (impératif)** : aucun lien ne doit contenir de majuscule
+(les URLs GitHub sont insensibles à la casse → la minuscule marche).
 🟦 **Liens toujours en texte BRUT (impératif)** : ne jamais entourer un lien de
 `**gras**` ou d'autre markdown — les caractères se collent à l'URL et cassent le
-lien cliquable (404 sur iPhone). Vaut pour TOUT lien donné, pas que ceux de fin.
+lien cliquable (404 sur iPhone). Vaut pour TOUT lien donné.
 
 🔗 https://github.com/loangm/legiforce
 🔗 https://vercel.com/loangm/legiforce
 🔗 https://legiforce.vercel.app
 
-*(Le hook `Stop` sert déjà de filet de sécurité pour le rappel.)*
+*(Le hook `Stop` sert de filet de sécurité ; ce bloc reste produit à la main à chaque réponse.)*
 
 ## 🔁 Workflow Git OBLIGATOIRE (à chaque modif de code)
 1. `git add` + `git commit` — message clair en **français**, format
@@ -109,8 +124,10 @@ mobile-first, animations au scroll.
    l'installes. Sinon le hook reste inactif (zéro impact) et le `CLAUDE.md` suffit.
 5. **`/compact`** quand la conversation s'allonge.
 6. **Pas de méta-narration** : appliquer les automatismes du kit (identité git
-   `loangm`, hook `Stop`, règle des liens de fin, etc.) **silencieusement**. Ne pas
-   répéter ni expliquer à chaque réponse ce qui est censé être fait par défaut.
+   `loangm`, hook `Stop`, etc.) **silencieusement**. Ne pas répéter ni expliquer à
+   chaque réponse ce qui est censé être fait par défaut.
+   ⚠️ Exception : le **bloc de fin obligatoire** (tableau de statut + rappel du
+   dernier message + 3 liens) est un **livrable** → produit à **chaque** réponse.
 
 ## 🎨 UI / design
 - Pour concevoir ou revoir une UI : utiliser le skill **ui-ux-pro-max**
