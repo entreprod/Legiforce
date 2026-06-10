@@ -56,14 +56,18 @@ if (heroSlides.length > 1) {
   function next() { go((hi + 1) % heroSlides.length); }
 }
 
-// Bouton ↓ du hero : scroll fluide et précis vers la section « NOS UNIVERS »
-// (#univers). Le décalage du header est géré par `scroll-padding-top` (CSS).
+// Bouton ↓ du hero : scroll fluide et PRÉCIS vers « NOS UNIVERS » (#univers).
+// On calcule l'offset réel du header (l'accueil n'a pas de barre d'annonce, ~70px)
+// pour caler la section pile sous le header, sans laisser apparaître le hero au-dessus.
 const heroScroll = $(".hero__scroll");
 if (heroScroll) {
   heroScroll.addEventListener("click", e => {
     const target = document.querySelector(heroScroll.getAttribute("href"));
     if (!target) return;
     e.preventDefault();
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    const header = document.querySelector("#siteHeader");
+    const offset = header ? header.offsetHeight : 70;
+    const y = target.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
   });
 }
