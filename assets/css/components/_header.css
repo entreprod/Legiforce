@@ -55,7 +55,7 @@
   gap: .06rem;
   line-height: 1;
 }
-.brand .dot { color: var(--accent); -webkit-text-stroke: 1.5px #fff; paint-order: stroke fill; }
+.brand .dot { color: var(--accent); -webkit-text-stroke: 1.5px #fff; paint-order: stroke fill; font-size: .78em; }
 .brand small {
   font-family: var(--font-body);
   font-size: .54rem;
