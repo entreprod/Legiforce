@@ -10,6 +10,14 @@ la **plus récente en haut**.
 > dans le skill / le template concerné et la **retirer d'ici** (garder court).
 
 ## Leçons
+- 2026-06-10 — [réponses] **Bloc de fin OBLIGATOIRE à CHAQUE réponse** (même un
+  suivi court) dans CET ordre : (1) tableau récap avec le **statut ✅/❌ en première
+  colonne** (jamais de numéro), une ligne « à jour » **et** une ligne « pushé » par
+  élément (Lodekit, kit du repo, code du repo) + une ligne « déploiement », libellés
+  **courts** (iPhone) ; (2) **rappel en une ligne** du dernier message de loangm ;
+  (3) les **3 liens** (GitHub, Vercel, live) tout **en minuscules**, texte brut.
+  Toujours `✅` ou `❌`, jamais `—`/vide. Cette règle **prime** sur toute ancienne
+  consigne anti-répétition. (→ CLAUDE.template, section « Fin de réponse OBLIGATOIRE »)
 - 2026-06-09 — [déploiement] **Piège du même-SHA Vercel** : en cloud le commit est
   poussé d'abord sur la branche dédiée (`claude/...`) → build **preview**. Si `main`
   reçoit ensuite la **même SHA**, Vercel **déduplique** et ne crée **pas** de
