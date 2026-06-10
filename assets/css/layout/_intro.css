@@ -20,6 +20,7 @@
   font-size: clamp(2.8rem, 12vw, 7.5rem);
   line-height: 1;
   letter-spacing: .02em;
+  text-transform: uppercase;   /* splash affiché « LEGIFORCE. » (texte source : « Legiforce ») */
   color: #fff;
   opacity: 0;
   transform: translateY(22px) scale(.94);

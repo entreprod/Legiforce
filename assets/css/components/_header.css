@@ -49,7 +49,7 @@
   font-family: var(--font-disp);
   font-size: 1.95rem;
   letter-spacing: .02em;
-  text-transform: none;
+  text-transform: uppercase;   /* wordmark navbar/footer/drawer affiché « LEGIFORCE. » (texte source : « Legiforce ») */
   display: inline-flex;
   align-items: center;
   gap: .06rem;
