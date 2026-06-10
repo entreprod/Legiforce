@@ -10,6 +10,15 @@ la **plus récente en haut**.
 > dans le skill / le template concerné et la **retirer d'ici** (garder court).
 
 ## Leçons
+- 2026-06-10 — [déploiement] **Déploiements en temps réel vs workflow d'aperçus** :
+  un workflow GitHub qui regénère des assets (vignettes…) et **commit à chaque push**
+  déclenche un **2ᵉ déploiement Vercel** par modif → la file (1 build à la fois)
+  s'empile et le live retarde (le user croit que « le repo n'est pas à jour » alors
+  que Git l'est). Fix : `vercel.json` → `"ignoreCommand": "git diff --quiet HEAD^
+  HEAD -- . ':(exclude)<dossier-assets>'"` (exit 0 = build **ignoré**, ≠0 = build) →
+  seuls les vrais changements de code déploient, les commits assets-only sont sautés.
+  ⚠️ Toujours rassurer : le **dépôt reste à jour** (Git inchangé), le retard n'est
+  QUE côté Vercel. (→ skills/deploy, CLAUDE.template § déploiement)
 - 2026-06-10 — [réponses] **Bloc de fin OBLIGATOIRE à CHAQUE réponse** (même un
   suivi court) dans CET ordre : (1) tableau récap avec le **statut ✅/❌ en première
   colonne** (jamais de numéro), une ligne « à jour » **et** une ligne « pushé » par
