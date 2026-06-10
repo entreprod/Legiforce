@@ -5,6 +5,31 @@
 const STORE = "LEGIFORCE";
 const CART_KEY = "legiforce_cart";
 const FAV_KEY = "legiforce_fav";
+const ACCENT_KEY = "legiforce_accent";
+
+/* ----------  Palettes d'accent (sélecteur navbar, aperçu en direct)  ---------- */
+const ACCENT_DEFAULT = "#e8836a";
+const PALETTES = [
+  { name: "Corail (défaut)", hex: "#e8836a" },
+  { name: "Rose", hex: "#e8729a" },
+  { name: "Vieux rose", hex: "#a85a78" },
+  { name: "Rouge", hex: "#d1495b" },
+  { name: "Lavande", hex: "#6f5cc4" },
+  { name: "Glycine", hex: "#7d63b8" },
+  { name: "Mauve", hex: "#8a5fa3" },
+  { name: "Prune", hex: "#8a4f7d" },
+  { name: "Aubergine", hex: "#6d4b73" },
+  { name: "Periwinkle", hex: "#5f6cc0" },
+  { name: "Indigo doux", hex: "#5d5bb0" },
+  { name: "Bleu nuit", hex: "#3a6ea5" },
+  { name: "Émeraude", hex: "#2f9e80" },
+  { name: "Olive", hex: "#7a8450" },
+  { name: "Ambre", hex: "#d99a3a" },
+  { name: "Encre", hex: "#14110d" }
+];
+function savedAccent() { try { return localStorage.getItem(ACCENT_KEY); } catch { return null; } }
+function applyAccent(hex) { if (hex) document.documentElement.style.setProperty("--accent", hex); }
+applyAccent(savedAccent());   // applique la couleur choisie au plus tôt (évite le flash)
 
 /* ----------  Icônes SVG (jeu fin, traits 1.5, bouts arrondis)  ---------- */
 const ICON = {
@@ -15,6 +40,7 @@ const ICON = {
   heartFill: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/></svg>',
   close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
   burger: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>',
+  palette: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 10.5a6 6 0 0 1-12 0C6 9.5 12 3 12 3Z"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
   truck: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h12v10H2z"/><path d="M14 10h4l4 4v3h-8z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg>',
   refresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v4h-4"/></svg>',
@@ -183,6 +209,7 @@ function buildHeader(active) {
       <nav class="nav">${links}</nav>
       <div class="header__actions">
         <button class="icon-btn desktop-only" aria-label="Rechercher" data-search-open>${ICON.search}</button>
+        <button class="icon-btn" aria-label="Couleur du site" title="Couleur du site" data-theme-open>${ICON.palette}</button>
         <a href="compte.html" class="icon-btn" aria-label="Mon compte">${ICON.user}</a>
         <a href="favoris.html" class="icon-btn" aria-label="Favoris" title="Favoris" style="position:relative" data-favlink>
           ${ICON.heart}<span class="cart-badge" data-fav-badge>0</span>
@@ -285,6 +312,44 @@ function bindChrome() {
   $$("[data-search-open]").forEach(b => b.addEventListener("click", () => {
     const q = prompt("Que recherchez-vous ?");
     if (q) location.href = "boutique.html?q=" + encodeURIComponent(q);
+  }));
+
+  bindThemePicker();
+}
+
+/* ----------  Sélecteur de couleur d'accent (aperçu en direct)  ---------- */
+function bindThemePicker() {
+  let pop = $(".theme-pop");
+  if (!pop) {
+    pop = document.createElement("div");
+    pop.className = "theme-pop";
+    pop.innerHTML = `<h4>Couleur du site</h4>
+      <div class="theme-grid">
+        ${PALETTES.map(p => `<button class="theme-sw" type="button" data-accent="${p.hex}" title="${p.name}" aria-label="${p.name}" style="background:${p.hex}"></button>`).join("")}
+      </div>
+      <p class="theme-note">Aperçu en direct · mémorisé sur cet appareil</p>`;
+    document.body.appendChild(pop);
+
+    const markActive = () => {
+      const cur = (savedAccent() || ACCENT_DEFAULT).toLowerCase();
+      $$(".theme-sw", pop).forEach(s => s.classList.toggle("is-active", s.dataset.accent.toLowerCase() === cur));
+    };
+    markActive();
+    $$(".theme-sw", pop).forEach(s => s.addEventListener("click", () => {
+      applyAccent(s.dataset.accent);
+      try { localStorage.setItem(ACCENT_KEY, s.dataset.accent); } catch {}
+      markActive();
+    }));
+    // Fermer si clic en dehors
+    document.addEventListener("click", e => {
+      if (pop.classList.contains("is-open") && !pop.contains(e.target) && !e.target.closest("[data-theme-open]")) {
+        pop.classList.remove("is-open");
+      }
+    });
+  }
+  $$("[data-theme-open]").forEach(b => b.addEventListener("click", e => {
+    e.stopPropagation();
+    pop.classList.toggle("is-open");
   }));
 }
 
