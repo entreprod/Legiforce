@@ -58,7 +58,8 @@
   font-family: ui-monospace, 'SF Mono', 'Menlo', 'Consolas', monospace;
   font-size: .62rem;
   text-transform: uppercase;
-  letter-spacing: .16em;
+  letter-spacing: .04em;
+  line-height: 2.1;
   color: rgba(244, 241, 234, .5);
   margin-top: clamp(10px, 3vw, 20px);
 }
