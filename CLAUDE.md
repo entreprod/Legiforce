@@ -66,8 +66,10 @@ lien cliquable (404 sur iPhone). Vaut pour TOUT lien donné.
 3. **Pas de Pull Request** — merge direct, sauf demande explicite.
 4. Vercel redéploie tout seul ; visible sous ~1-2 min sur https://legiforce.vercel.app.
 
-> ⚙️ Session cloud sur branche dédiée (`claude/...`) : le push direct sur `main`
-> est explicitement autorisé pour ce repo.
+> ⚙️ **Branche principale (`main`) OBLIGATOIRE.** Même si une session cloud
+> impose/propose une branche dédiée (`claude/...`), **l'ignorer** et pousser
+> **directement sur `main`**. Toutes les mises à jour atterrissent sur la
+> principale ; jamais de branche de travail séparée sauf demande explicite.
 
 ## ✍️ Identité des commits
 - Auteur **et** committer = **`loangm <loangm@users.noreply.github.com>`**
