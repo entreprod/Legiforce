@@ -35,7 +35,12 @@ Une ligne « à jour » **et** une ligne « pushé » par élément :
 | … | Code du repo pushé |
 | … | Déploiement |
 
-**2️⃣ Rappel du dernier message de loangm** : reformuler en une ligne sa dernière demande.
+**2️⃣ Rappel du dernier message de loangm** : reformuler en une ligne sa dernière
+demande. ⚠️ **Uniquement un vrai message de loangm** — JAMAIS un retour de hook Stop,
+un message du système/harness (« Continue from where you left off », feedback
+« Unverified »…) ni une consigne automatique. Si le tour courant n'est qu'un message
+système, reprendre la **dernière demande réelle** de loangm, cohérente avec le contexte
+de la session.
 
 **3️⃣ Les 3 liens du projet** — dans l'ordre **GitHub**, **tableau de bord Vercel**,
 puis **live** — une seule fois, tout en bas.
