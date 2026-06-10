@@ -210,36 +210,3 @@ body[data-page="index.html"] .header.is-scrolled .nav a,
 body[data-page="index.html"] .header.is-scrolled .icon-btn { color: var(--ink); }
 body[data-page="index.html"] .header.is-scrolled .brand .dot { color: var(--accent); }
 body[data-page="index.html"] .header.is-scrolled .icon-btn:hover { background: rgba(20, 17, 13, .07); }
-
-/* ----------  Sélecteur de couleur d'accent (panneau)  ---------- */
-.theme-pop {
-  position: fixed;
-  z-index: 250;
-  top: clamp(64px, 11vh, 100px);
-  right: clamp(10px, 4vw, 40px);
-  width: min(288px, 92vw);
-  background: var(--bg-2);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  box-shadow: var(--shadow);
-  padding: 16px;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-8px);
-  transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s linear .25s;
-}
-.theme-pop.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s; }
-.theme-pop h4 { margin: 0 0 12px; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
-.theme-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.theme-sw {
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: none;
-  cursor: pointer;
-  position: relative;
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .55);
-  transition: transform .15s var(--ease);
-}
-.theme-sw:hover { transform: scale(1.1); }
-.theme-sw.is-active { box-shadow: 0 0 0 2px var(--bg-2), 0 0 0 4px var(--ink); }
-.theme-note { margin: 12px 0 0; font-size: .72rem; color: var(--muted); }
