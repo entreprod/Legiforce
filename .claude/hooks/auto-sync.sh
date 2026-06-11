@@ -80,6 +80,15 @@ fi
 [ -z "$TARGET_BRANCH" ] && TARGET_BRANCH="$(git branch --show-current 2>/dev/null)"
 [ -z "$TARGET_BRANCH" ] && TARGET_BRANCH="main"
 
+# --- Garde-fou multi-branches : NE PAS auto-pousser depuis une branche de travail.
+# On n'auto-sync QUE si on est physiquement sur la branche de prod. Sinon (dev/kit/
+# claude-…), on ne touche à rien : ces branches se poussent MANUELLEMENT, jamais
+# sur main. (Évite qu'un dev/kit n'écrase main via le hook.)
+CURRENT_BRANCH="$(git branch --show-current 2>/dev/null)"
+if [ -n "$CURRENT_BRANCH" ] && [ "$CURRENT_BRANCH" != "$TARGET_BRANCH" ]; then
+  quiet
+fi
+
 # --- 1) Commit propre des modifications restantes ---------------------------
 if [ -n "$(git status --porcelain)" ]; then
   git config user.name  "$GIT_NAME"  2>/dev/null || true
