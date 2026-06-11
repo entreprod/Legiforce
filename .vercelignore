@@ -1,0 +1,4 @@
+# Kit Lodekit & docs — présents dans le repo mais JAMAIS servis en prod
+.claude/
+CLAUDE.md
+README.md
