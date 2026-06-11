@@ -26,7 +26,7 @@
   transform: translateY(22px) scale(.94);
   animation: introBrandIn .7s var(--ease) .12s forwards;
 }
-.intro__brand .dot { color: var(--accent); -webkit-text-stroke: 2px #fff; paint-order: stroke fill; font-size: .72em; }
+.intro__brand .dot { color: var(--accent); }
 /* trait glycine qui se trace sous le mot */
 .intro__brand::after {
   content: "";
