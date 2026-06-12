@@ -309,23 +309,9 @@ function observeReveal(scope = document) {
 }
 
 /* ----------  Intro plein écran (accueil)  ---------- */
-function revealNav() {
-  const header = document.getElementById("siteHeader");
-  if (!header) return;
-  // Marque + liens + actions, dans l'ordre du DOM, en ne gardant que les VISIBLES
-  // (les liens sur mobile et la recherche/burger selon le format sont masqués).
-  const items = [
-    header.querySelector(".brand"),
-    ...header.querySelectorAll(".nav a"),
-    ...header.querySelectorAll(".header__actions > *"),
-  ].filter(el => el && el.offsetParent !== null);
-  // base tardive : la navbar charge en dernier, après le hero (qui monte de bas en haut)
-  items.forEach((el, i) => { el.style.animationDelay = (1.0 + i * 0.07).toFixed(3) + "s"; });
-}
-
 function playIntro() {
   const intro = document.getElementById("intro");
-  const ready = () => { revealNav(); document.body.classList.add("is-ready"); };
+  const ready = () => { document.body.classList.add("is-ready"); };
   if (!intro) { ready(); return; }
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { intro.remove(); ready(); return; }
 
@@ -334,14 +320,19 @@ function playIntro() {
     if (done) return;
     done = true;
     intro.classList.add("is-out");
-    ready();                                   // déclenche la cascade hero + nav
+    ready();                                   // déclenche la cascade hero
     intro.addEventListener("animationend", () => intro.remove(), { once: true });
     setTimeout(() => intro.remove(), 1300);    // filet de sécurité
   };
-  const timer = setTimeout(exit, 1900);        // laisse le wordmark + le trait se charger
-  // on peut écourter l'intro à la première interaction
-  ["click", "keydown", "wheel", "touchstart"].forEach(ev =>
-    window.addEventListener(ev, () => { clearTimeout(timer); exit(); }, { once: true, passive: true }));
+
+  // Le splash reste affiché jusqu'au chargement COMPLET du site (images, polices…).
+  // Temps mini pour voir le wordmark + le trait, et plafond dur si le load traîne.
+  const start = performance.now();
+  const MIN_MS = 1100, MAX_MS = 8000;
+  const onLoaded = () => setTimeout(exit, Math.max(0, MIN_MS - (performance.now() - start)));
+  if (document.readyState === "complete") onLoaded();
+  else window.addEventListener("load", onLoaded, { once: true });
+  setTimeout(exit, MAX_MS);                    // sécurité : ne jamais bloquer le site
 }
 
 /* ----------  Newsletter / fake forms  ---------- */
