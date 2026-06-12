@@ -10,9 +10,6 @@
 @media (max-width: 900px) {
   .nav, .header__actions .desktop-only { display: none; }
   .burger { display: grid; }
-  /* Les 3 icônes (compte, favoris, panier) resserrées vers le hamburger,
-     en écho au décalage optique du bloc d'actions vers le bord droit. */
-  .header__actions > a { transform: translateX(4px); }
   .pdp { grid-template-columns: minmax(0, 1fr); }
   .pdp__gallery { position: static; }
   .auth { grid-template-columns: 1fr; }
