@@ -33,6 +33,7 @@ const COLLECTIONS = [
 /* Tailles réutilisables */
 const SZ_TOP = ["XS", "S", "M", "L", "XL"];
 const SZ_BOTTOM = ["34", "36", "38", "40", "42"];
+const SZ_SHOE = ["36", "37", "38", "39", "40", "41", "42"];
 
 const PRODUCTS = [
   /* ----------------------------  NIGHT SHIFT  ---------------------------- */
@@ -566,6 +567,23 @@ const PRODUCTS = [
     "desc": "T-shirt bleu ciel doux, coupe boxy et col épais. Le basique frais à porter toute la belle saison.",
     "fabric": "Jersey coton lourd · 100% coton bio · 210 g/m²",
     "new": false
+  },
+  {
+    "id": "sneakers-concrete-runner",
+    "name": "Sneakers Concrete Runner",
+    "cat": "Chaussures",
+    "collection": "concrete-bloom",
+    "price": 109.9,
+    "oldPrice": null,
+    "badge": "Nouveau",
+    "rating": 4.8,
+    "reviews": 73,
+    "colors": [{ "name": "Crème", "hex": "#e9e3d6" }, { "name": "Glycine", "hex": "#7d63b8" }],
+    "sizes": SZ_SHOE,
+    "images": ["assets/img/products/product-sneakers-1.jpg", "assets/img/products/product-sneakers-2.jpg"],
+    "desc": "La sneaker signature Legiforce : silhouette chunky maîtrisée, tige color-block et détails glycine. Visualisable en 3D — fais-la tourner sous tous les angles avant de craquer.",
+    "fabric": "Tige mesh recyclé & cuir vegan · semelle EVA légère · doublure textile",
+    "new": true
   }
 ];
 
