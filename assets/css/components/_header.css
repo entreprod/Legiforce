@@ -91,7 +91,10 @@
 .nav a.is-active::after { transform: scaleX(1); }
 .nav a.is-active { font-weight: 600; }
 
-.header__actions { display: flex; align-items: center; gap: 4px; }
+/* Décalage optique : les icon-btn (42px) centrent un glyphe de 21px, laissant
+   ~10px de vide à droite. On tire le bloc vers le bord pour que le dernier
+   glyphe s'aligne sur le bord du conteneur, comme le « L » du logo à gauche. */
+.header__actions { display: flex; align-items: center; gap: 4px; margin-right: -10px; }
 .icon-btn {
   width: 42px; height: 42px;
   display: grid;
