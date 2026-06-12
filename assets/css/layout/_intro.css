@@ -68,42 +68,16 @@ html.has-js body[data-page="index.html"].is-ready .hero__scroll { opacity: 1; tr
 
 @keyframes heroItemIn { to { opacity: 1; transform: none; } }
 
-/* ----------  Nav (accueil) : charge en DERNIER (délais posés par JS, base tardive)  ---------- */
-/* Liens + actions : fondu vers le bas */
-html.has-js body[data-page="index.html"] .header .nav a,
-html.has-js body[data-page="index.html"] .header .header__actions > * {
-  opacity: 0;
-  transform: translateY(-12px);
-}
-body.is-ready .header .nav a,
-body.is-ready .header .header__actions > * {
-  animation: navItemIn .6s var(--ease) both;
-}
-@keyframes navItemIn { to { opacity: 1; transform: none; } }
-
-/* La marque : reveal DISTINCT & IMPACTANT — dévoilement gauche→droite + resserrage des lettres */
-html.has-js body[data-page="index.html"] .header .brand {
-  clip-path: inset(-35% 100% -35% -14%);
-}
-body.is-ready .header .brand {
-  animation: brandReveal 1s var(--ease) both;
-}
-@keyframes brandReveal {
-  0%   { clip-path: inset(-35% 100% -35% -14%); letter-spacing: .26em; opacity: .25; }
-  100% { clip-path: inset(-35% -14% -35% -14%); letter-spacing: .02em; opacity: 1; }
-}
+/* ----------  Nav (accueil) : AUCUNE animation d'apparition — navbar statique  ---------- */
+/* (la marque, les liens et les actions s'affichent immédiatement, sans fondu ni reveal) */
 
 /* ----------  Accessibilité  ---------- */
 @media (prefers-reduced-motion: reduce) {
   .intro { display: none !important; }
-  html.has-js body[data-page="index.html"] .hero__cover-inner > *,
-  html.has-js body[data-page="index.html"] .header .brand,
-  html.has-js body[data-page="index.html"] .header .nav a,
-  html.has-js body[data-page="index.html"] .header .header__actions > * {
+  html.has-js body[data-page="index.html"] .hero__cover-inner > * {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;
-    clip-path: none !important;   /* la marque utilise un clip-path : on le neutralise */
   }
   /* dots + flèche : rester visibles SANS toucher leur transform de centrage */
   html.has-js body[data-page="index.html"] .hero__dots,
