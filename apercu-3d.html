@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Legiforce — Maquettes 3D accueil</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#14110d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="/favicon.ico?v=4">
+  <style>
+    .ap{max-width:1180px;margin:0 auto;padding:clamp(20px,5vw,52px) clamp(16px,4vw,30px)}
+    .ap-top a{color:var(--ink-soft,#6b6259);text-decoration:none;font-size:.95rem}
+    .ap-brand{font-family:var(--font-disp,'Anton');font-size:1.5rem;letter-spacing:.02em}
+    .ap-brand .dot{color:var(--accent,#9a86c4)}
+    .ap-intro{margin:26px 0 6px}
+    .ap-intro .eyebrow{display:inline-block;color:var(--accent,#9a86c4);font-weight:600;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+    .ap-intro h1{font-family:var(--font-disp,'Anton');font-weight:400;text-transform:uppercase;font-size:clamp(2rem,6vw,3.4rem);line-height:1;margin:0}
+    .ap-intro p{color:var(--ink-soft,#6b6259);max-width:60ch;margin:12px 0 0;font-size:1.02rem}
+    .ap-help{margin-top:18px;padding:14px 18px;background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:12px;color:var(--ink-soft);font-size:.9rem;line-height:1.6}
+    .ap-help strong{color:var(--ink)}
+    /* sticky nav */
+    .ap-nav{position:sticky;top:0;z-index:20;background:rgba(244,240,232,.86);backdrop-filter:blur(8px);
+      display:flex;gap:8px;flex-wrap:wrap;padding:12px clamp(16px,4vw,30px);border-bottom:1px solid rgba(0,0,0,.06)}
+    .ap-nav a{font-size:.82rem;color:var(--ink-soft);text-decoration:none;padding:6px 12px;border:1px solid rgba(0,0,0,.12);border-radius:999px;transition:.15s}
+    .ap-nav a:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+    /* concept block */
+    .concept{padding:clamp(34px,6vw,70px) 0;border-top:1px dashed rgba(0,0,0,.12)}
+    .concept-head{display:flex;align-items:baseline;gap:12px;margin-bottom:22px}
+    .concept-num{font-family:var(--font-disp);font-size:1.1rem;color:var(--accent)}
+    .concept-head h2{font-family:var(--font-disp);font-weight:400;text-transform:uppercase;font-size:clamp(1.4rem,3.5vw,2.1rem);margin:0;line-height:1}
+    .concept-head p{margin:0;color:var(--ink-soft);font-size:.9rem}
+    /* the canonical 3D section heading reused inside concepts */
+    .s3-head{text-align:center;margin:0 auto 26px;max-width:60ch}
+    .s3-head .eyebrow{color:var(--accent);justify-content:center}
+    .s3-head h3{font-family:var(--font-disp);font-weight:400;text-transform:uppercase;font-size:clamp(1.8rem,4.5vw,3rem);margin:6px 0 0;line-height:1}
+    .s3-head p{color:var(--ink-soft);margin:8px 0 0}
+    .s3-head.light h3,.s3-head.light p,.s3-head.light .eyebrow{color:#f3efe7}
+    .s3-head.light .eyebrow{color:#c8b8ec}
+
+    model-viewer{width:100%;height:100%;--poster-color:transparent;background:radial-gradient(120% 120% at 50% 20%,#f7f3ec 0%,#e7dfd2 100%)}
+
+    /* swatches */
+    .sw{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:8px 0 0}
+    .sw button{width:20px;height:20px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.2);cursor:pointer;padding:0;transition:transform .15s,box-shadow .15s}
+    .sw button:hover{transform:scale(1.12)}
+    .sw button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--accent);transform:scale(1.12)}
+
+    /* generic card */
+    .gcard{background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:18px;overflow:hidden;box-shadow:0 8px 30px rgba(40,34,28,.06);display:flex;flex-direction:column}
+    .gcard .vwrap{height:300px}
+    .gcard .gmeta{padding:14px 16px 16px}
+    .gcard .gmeta .t{display:inline-block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:4px}
+    .gcard .gmeta h4{margin:0;font-size:1.05rem;color:var(--ink)}
+
+    /* 1 — grille épurée */
+    .c-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+
+    /* 2 — bento sombre */
+    .bento-wrap{background:#14110d;border-radius:24px;padding:clamp(20px,4vw,40px)}
+    .c-bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:14px}
+    .bcard{position:relative;border-radius:16px;overflow:hidden;background:#1d1913;border:1px solid rgba(255,255,255,.06)}
+    .bcard model-viewer{background:radial-gradient(120% 120% at 50% 25%,#2a2218 0%,#15110b 100%)}
+    .bcard.big{grid-column:span 2;grid-row:span 2}
+    .bcard .blabel{position:absolute;left:12px;bottom:12px;right:12px;color:#f3efe7;display:flex;flex-direction:column;gap:4px;pointer-events:none}
+    .bcard .blabel span{font-size:.82rem;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+    .bcard .blabel .sw{pointer-events:auto}
+    @media(max-width:760px){.c-bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:140px}.bcard.big{grid-column:span 2;grid-row:span 1}}
+
+    /* 3 — pleine largeur alternée */
+    .c-alt{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,48px);align-items:center;margin:26px 0}
+    .c-alt.rev{direction:rtl}.c-alt.rev>*{direction:ltr}
+    .c-alt .avwrap{height:clamp(320px,42vw,460px);border-radius:20px;overflow:hidden;border:1px solid rgba(0,0,0,.07);box-shadow:0 12px 40px rgba(40,34,28,.08)}
+    .c-alt .atext .t{display:inline-block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+    .c-alt .atext h3{font-family:var(--font-disp);font-weight:400;text-transform:uppercase;font-size:clamp(1.8rem,4.5vw,2.8rem);margin:6px 0 8px;line-height:1}
+    .c-alt .atext p{color:var(--ink-soft);margin:0 0 4px}
+    @media(max-width:760px){.c-alt{grid-template-columns:1fr}.c-alt.rev{direction:ltr}}
+
+    /* 4 — carrousel coverflow */
+    .c-rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;-webkit-overflow-scrolling:touch}
+    .c-rail::-webkit-scrollbar{height:8px}.c-rail::-webkit-scrollbar-thumb{background:rgba(0,0,0,.18);border-radius:8px}
+    .rcard{flex:0 0 clamp(240px,70vw,300px);scroll-snap-align:center;background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:18px;overflow:hidden;box-shadow:0 8px 30px rgba(40,34,28,.06)}
+    .rcard .vwrap{height:300px}
+    .rcard .gmeta{padding:14px 16px 16px}
+    .rcard .gmeta .t{display:inline-block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:4px}
+    .rcard .gmeta h4{margin:0;font-size:1.05rem;color:var(--ink)}
+
+    /* 5 — inline réparti */
+    .c-inline .pimg{height:300px;background:#e7dfd2}
+    .c-inline .pimg img{width:100%;height:100%;object-fit:cover;display:block}
+    .badge3d{background:var(--accent);color:#fff !important;padding:2px 8px;border-radius:999px}
+    .gcard.is3d{outline:2px solid var(--accent);outline-offset:-2px}
+  </style>
+</head>
+<body style="background:var(--bg,#f4f0e8)">
+  <nav class="ap-nav">
+    <a href="#o1">1 · Grille épurée</a>
+    <a href="#o2">2 · Bento sombre</a>
+    <a href="#o3">3 · Pleine largeur</a>
+    <a href="#o4">4 · Carrousel</a>
+    <a href="#o5">5 · Inline produits</a>
+  </nav>
+
+  <div class="ap">
+    <div class="ap-top"><a href="index.html">← Retour au site</a></div>
+    <div class="ap-intro">
+      <span class="eyebrow">Maquettes · à valider avant intégration</span>
+      <h1>5 styles pour la 3D sur l'accueil</h1>
+      <p>Chaque option ci-dessous montre <strong>en vrai</strong> les 4 modèles (t-shirt, sneaker, corset, gourde) dans une disposition différente, avec le titre retenu. Le <strong>corset</strong> et la <strong>gourde</strong> gardent leur couleur d'origine ; le <strong>t-shirt</strong> et la <strong>sneaker</strong> ont les pastilles de coloris. Dis-moi le numéro que tu préfères (ou un mix) et je l'intègre à l'accueil.</p>
+      <div class="ap-help"><strong>Astuce :</strong> glisse pour tourner chaque modèle, et clique les pastilles de couleur. Rien n'est encore sur la vraie page d'accueil.</div>
+    </div>
+  </div>
+
+  <div class="ap">
+    <!-- 1 -->
+    <section class="concept" id="o1">
+      <div class="concept-head"><span class="concept-num">01</span><h2>Grille épurée</h2><p>Une section dédiée, 4 cartes alignées. Sobre et lisible.</p></div>
+      <div class="s3-head"><span class="eyebrow">En 3D</span><h3>Vu sous tous les angles</h3><p>Touche. Tourne. Zoom. Choisis ta couleur.</p></div>
+      <div id="c1"></div>
+    </section>
+
+    <!-- 2 -->
+    <section class="concept" id="o2">
+      <div class="concept-head"><span class="concept-num">02</span><h2>Bento sombre</h2><p>Mosaïque asymétrique sur fond sombre. Très moderne, effet « drop ».</p></div>
+      <div class="bento-wrap">
+        <div class="s3-head light"><span class="eyebrow">En 3D</span><h3>Vu sous tous les angles</h3><p>Touche. Tourne. Zoom. Choisis ta couleur.</p></div>
+        <div id="c2"></div>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="concept" id="o3">
+      <div class="concept-head"><span class="concept-num">03</span><h2>Pleine largeur alternée</h2><p>Chaque modèle en grand, texte à côté, alterné gauche/droite. Façon lookbook.</p></div>
+      <div class="s3-head"><span class="eyebrow">En 3D</span><h3>Vu sous tous les angles</h3><p>Touche. Tourne. Zoom. Choisis ta couleur.</p></div>
+      <div id="c3"></div>
+    </section>
+
+    <!-- 4 -->
+    <section class="concept" id="o4">
+      <div class="concept-head"><span class="concept-num">04</span><h2>Carrousel coverflow</h2><p>Défilement horizontal, snap au centre. Compact, parfait mobile.</p></div>
+      <div class="s3-head"><span class="eyebrow">En 3D</span><h3>Vu sous tous les angles</h3><p>Touche. Tourne. Zoom. Choisis ta couleur.</p></div>
+      <div id="c4"></div>
+    </section>
+
+    <!-- 5 -->
+    <section class="concept" id="o5">
+      <div class="concept-head"><span class="concept-num">05</span><h2>Inline parmi les produits</h2><p>Les modèles 3D glissés dans une rangée de produits (mix image + 3D), « répartis ».</p></div>
+      <div id="c5"></div>
+    </section>
+  </div>
+
+  <script type="module" src="assets/js/vendor/model-viewer.min.js"></script>
+  <script>
+    const M = {
+      tshirt:{src:"tshirt", name:"T-shirt", tag:"Vêtements",
+        paint:{mats:["lambert1"], colors:[["Noir","#121212"],["Blanc","#f1eee7"],["Glycine","#9a86c4"],["Sable","#cabd9f"],["Bordeaux","#7a2230"]]}},
+      sneaker:{src:"sneaker-alt", name:"Sneaker", tag:"Chaussures",
+        paint:{mats:["laces","mesh","caps","stripes","band","patch","inner"], colors:[["Blanc","#f1eee7"],["Noir","#181818"],["Glycine","#9a86c4"],["Sable","#cabd9f"],["Rouge","#a32d2d"]]}},
+      corset:{src:"corset", name:"Corset", tag:"Vêtements"},
+      gourde:{src:"gourde", name:"Gourde", tag:"Goodies"},
+    };
+    const ORDER = ["tshirt","sneaker","corset","gourde"];
+    let _id = 0;
+    function part(key){
+      const m = M[key], id = "v"+(_id++);
+      const tag = `<model-viewer id="${id}" src="assets/models/${m.src}.glb" alt="Modèle 3D — ${m.name}"
+        camera-controls auto-rotate rotation-per-second="24deg" shadow-intensity="1" exposure="1.05"
+        environment-image="neutral" touch-action="pan-y" loading="lazy" reveal="auto"></model-viewer>`;
+      const sw = m.paint
+        ? `<div class="sw" data-mv="${id}" data-mats='${JSON.stringify(m.paint.mats)}'>${
+            m.paint.colors.map((c,i)=>`<button title="${c[0]}" data-hex="${c[1]}" aria-pressed="${i===0}" style="background:${c[1]==='#ffffff'?'#e8e3d8':c[1]}"></button>`).join("")
+          }</div>`
+        : "";
+      return {tag, sw, m};
+    }
+
+    // 1 — grille
+    document.getElementById("c1").innerHTML = `<div class="c-grid">`+ ORDER.map(k=>{
+      const p=part(k); return `<article class="gcard"><div class="vwrap">${p.tag}</div><div class="gmeta"><span class="t">${p.m.tag}</span><h4>${p.m.name}</h4>${p.sw}</div></article>`;
+    }).join("") +`</div>`;
+
+    // 2 — bento (premier en grand)
+    document.getElementById("c2").innerHTML = `<div class="c-bento">`+ ORDER.map((k,i)=>{
+      const p=part(k); return `<article class="bcard ${i===0?'big':''}">${p.tag}<div class="blabel"><span>${p.m.name}</span>${p.sw}</div></article>`;
+    }).join("") +`</div>`;
+
+    // 3 — alternée
+    document.getElementById("c3").innerHTML = ORDER.map((k,i)=>{
+      const p=part(k);
+      return `<div class="c-alt ${i%2?'rev':''}"><div class="avwrap">${p.tag}</div><div class="atext"><span class="t">${p.m.tag}</span><h3>${p.m.name}</h3><p>Tourne, zoome${p.m.paint?', choisis ta couleur':''}.</p>${p.sw}</div></div>`;
+    }).join("");
+
+    // 4 — carrousel
+    document.getElementById("c4").innerHTML = `<div class="c-rail">`+ ORDER.map(k=>{
+      const p=part(k); return `<article class="rcard"><div class="vwrap">${p.tag}</div><div class="gmeta"><span class="t">${p.m.tag}</span><h4>${p.m.name}</h4>${p.sw}</div></article>`;
+    }).join("") +`</div>`;
+
+    // 5 — inline parmi les produits (mix image + 3D)
+    const tp = part("tshirt"), sp = part("sneaker");
+    document.getElementById("c5").innerHTML = `<div class="c-grid c-inline">
+      <article class="gcard"><div class="vwrap pimg"><img src="assets/img/products/product-sneakers-1.jpg" alt="" loading="lazy"></div><div class="gmeta"><span class="t">Chaussures</span><h4>Concrete Runner</h4></div></article>
+      <article class="gcard is3d"><div class="vwrap">${tp.tag}</div><div class="gmeta"><span class="t badge3d">3D · ${tp.m.tag}</span><h4>${tp.m.name}</h4>${tp.sw}</div></article>
+      <article class="gcard"><div class="vwrap pimg"><img src="assets/img/collections/collection-2.jpg" alt="" loading="lazy"></div><div class="gmeta"><span class="t">Collection</span><h4>Concrete Bloom</h4></div></article>
+      <article class="gcard is3d"><div class="vwrap">${sp.tag}</div><div class="gmeta"><span class="t badge3d">3D · ${sp.m.tag}</span><h4>${sp.m.name}</h4>${sp.sw}</div></article>
+    </div>`;
+
+    // recoloration en direct (toutes options)
+    document.querySelectorAll(".sw").forEach(sw=>{
+      const mv = document.getElementById(sw.dataset.mv);
+      const mats = JSON.parse(sw.dataset.mats);
+      sw.addEventListener("click", e=>{
+        const b = e.target.closest("button"); if(!b || !mv.model) return;
+        mats.forEach(n=>{ const mat = mv.model.materials.find(x=>x.name===n); if(mat) mat.pbrMetallicRoughness.setBaseColorFactor(b.dataset.hex); });
+        sw.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b));
+      });
+    });
+  </script>
+</body>
+</html>
