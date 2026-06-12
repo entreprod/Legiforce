@@ -29,6 +29,48 @@ $("#gramGrid").innerHTML = grams.map(g => `
 
 observeReveal();
 
+// Showroom 3D — vitrine interactive (grille 2×2). Corset & gourde : couleur d'origine.
+const HOME3D = [
+  { src: "tshirt", name: "T-shirt", tag: "Vêtements",
+    paint: { mats: ["lambert1"], colors: [["Noir","#121212"],["Blanc","#f1eee7"],["Glycine","#9a86c4"],["Sable","#cabd9f"],["Bordeaux","#7a2230"]] } },
+  { src: "sneaker-alt", name: "Sneaker", tag: "Chaussures",
+    paint: { mats: ["laces","mesh","caps","stripes","band","patch","inner"], colors: [["Blanc","#f1eee7"],["Noir","#181818"],["Glycine","#9a86c4"],["Sable","#cabd9f"],["Rouge","#a32d2d"]] } },
+  { src: "corset", name: "Corset", tag: "Vêtements" },
+  { src: "gourde", name: "Gourde", tag: "Goodies" },
+];
+const home3d = $("#home3d");
+if (home3d) {
+  home3d.innerHTML = HOME3D.map((m, i) => `
+    <article class="s3d-card">
+      <div class="s3d-view">
+        <model-viewer id="h3d${i}" src="assets/models/${m.src}.glb" alt="Modèle 3D — ${m.name}"
+          camera-controls auto-rotate rotation-per-second="24deg" shadow-intensity="1" exposure="1.05"
+          environment-image="neutral" touch-action="pan-y" loading="lazy" reveal="auto"></model-viewer>
+      </div>
+      <div class="s3d-meta">
+        <div class="s3d-name"><span class="t">${m.tag}</span><h3>${m.name}</h3></div>
+        ${m.paint ? `<div class="s3d-sw" data-mv="h3d${i}" data-mats='${JSON.stringify(m.paint.mats)}'>${
+          m.paint.colors.map((c, ci) => `<button type="button" title="${c[0]}" data-hex="${c[1]}" aria-label="Coloris ${c[0]}" aria-pressed="${ci === 0}" style="background:${c[1] === '#ffffff' ? '#e8e3d8' : c[1]}"></button>`).join("")
+        }</div>` : ""}
+      </div>
+    </article>`).join("");
+
+  // Recoloration 3D en direct via l'API model-viewer
+  $$(".s3d-sw").forEach(sw => {
+    const mv = document.getElementById(sw.dataset.mv);
+    const mats = JSON.parse(sw.dataset.mats);
+    sw.addEventListener("click", e => {
+      const b = e.target.closest("button");
+      if (!b || !mv.model) return;
+      mats.forEach(n => {
+        const mat = mv.model.materials.find(x => x.name === n);
+        if (mat) mat.pbrMetallicRoughness.setBaseColorFactor(b.dataset.hex);
+      });
+      sw.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    });
+  });
+}
+
 // Diaporama du hero plein écran (fondu auto + points cliquables)
 const heroSlides = $$(".hero__slide");
 const heroDots = $("#heroDots");

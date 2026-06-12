@@ -1,0 +1,76 @@
+/* ============================================================
+   Showroom 3D — vitrine interactive sur la page d'accueil
+   Grille 2×2, modèles GLB via <model-viewer>, pastilles de coloris.
+   ============================================================ */
+
+.showroom3d { padding-top: 0; }
+
+.s3d-head { text-align: center; }
+.s3d-head .eyebrow { color: var(--accent); justify-content: center; }
+.s3d-head h2 {
+  font-family: var(--font-disp);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  margin: 6px 0 0;
+  line-height: 1;
+}
+.s3d-head p { color: var(--ink-soft); max-width: 48ch; margin: 8px auto 0; }
+
+.s3d-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(16px, 2.4vw, 26px);
+  margin-top: clamp(22px, 3vw, 40px);
+}
+@media (max-width: 640px) { .s3d-grid { grid-template-columns: 1fr; } }
+
+.s3d-card {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, .07);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 34px rgba(40, 34, 28, .07);
+  display: flex;
+  flex-direction: column;
+}
+.s3d-view { height: clamp(300px, 34vw, 400px); }
+.s3d-card model-viewer {
+  width: 100%;
+  height: 100%;
+  --poster-color: transparent;
+  background: radial-gradient(120% 120% at 50% 20%, #f7f3ec 0%, #e7dfd2 100%);
+}
+
+.s3d-meta {
+  padding: 14px 18px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.s3d-name { display: flex; flex-direction: column; }
+.s3d-meta .t {
+  font-size: .68rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+.s3d-meta h3 { margin: 2px 0 0; font-size: 1.08rem; color: var(--ink); }
+
+.s3d-sw { display: flex; gap: 7px; flex-wrap: wrap; }
+.s3d-sw button {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .2);
+  cursor: pointer;
+  padding: 0;
+  transition: transform .15s, box-shadow .15s;
+}
+.s3d-sw button:hover { transform: scale(1.12); }
+.s3d-sw button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent); transform: scale(1.12); }
+@media (prefers-reduced-motion: reduce) { .s3d-sw button { transition: none; } }
