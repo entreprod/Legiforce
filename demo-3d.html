@@ -48,41 +48,71 @@
     <div class="d3-head">
       <span class="eyebrow">Démo · modèles libres téléchargés</span>
       <h1>Modèles 3D</h1>
-      <p>De vrais modèles 3D <strong>libres de droits</strong> (bibliothèque Khronos / 3D Commerce), prêts à l'emploi et optimisés pour le web. Glisse pour tourner, pince pour zoomer. Dis-moi lesquels brancher sur quelles fiches produits.</p>
+      <p>17 vrais modèles 3D <strong>téléchargés depuis GitHub</strong> (bibliothèque Khronos / 3D Commerce + 2 repos de tutoriels), optimisés pour le web. Glisse pour tourner, pince pour zoomer. Dis-moi lesquels brancher sur quelles fiches produits.</p>
     </div>
 
     <div class="d3-grid" id="grid"></div>
 
     <div class="d3-note">
-      <strong>Pour aller plus loin :</strong> des modèles plus « mode » (hoodie, t-shirt, sac, casquette) existent sur Sketchfab / Poly Pizza mais leur téléchargement exige un compte / est bloqué pour moi. Si tu télécharges un <strong>.glb</strong> et que tu me le déposes, je l'optimise et le branche pareil.<br>
-      Modèles ci-dessus : © Khronos glTF-Sample-Assets — licences <strong>CC0</strong> et <strong>CC BY 4.0</strong> (crédits indiqués sur chaque carte).
+      <strong>Licences :</strong> la plupart sont <strong>CC0</strong> ou <strong>CC BY 4.0</strong> (crédit auteur). À vérifier avant usage commercial — le <strong>casque</strong> est en <strong>CC BY-NC</strong> (non commercial), et le t-shirt + la sneaker variante viennent de repos de tutoriels (licence à confirmer).<br>
+      <strong>Limite :</strong> mon réseau n'atteint que GitHub (Sketchfab / Poly Pizza bloqués). Pour un modèle mode précis (hoodie, sac, casquette…), télécharge le <strong>.glb</strong> et dépose-le dans le repo : je l'optimise et le branche pareil.
     </div>
   </div>
 
   <script type="module" src="assets/js/vendor/model-viewer.min.js"></script>
   <script>
     const MODELS = [
-      { src:"sneaker", poster:"sneaker", name:"Sneaker", tag:"Chaussures",
-        desc:"Modèle produit (3 coloris). Déjà actif en ligne sur la fiche sneaker via « Vue 360° ».",
-        credit:'© Shopify — CC BY 4.0' },
-      { src:"lunettes-soleil", poster:"lunettes-soleil", name:"Lunettes de soleil", tag:"Accessoires",
-        desc:"Monture + verres iridescents (transmission, IOR). Idéal pour une fiche lunettes.",
-        credit:'© Eric Chadwick / DGG — CC BY 4.0' },
-      { src:"montre", poster:"montre", name:"Montre chronographe", tag:"Accessoires",
-        desc:"Montre-bracelet avec variantes de matériaux. Pour une rubrique montres / bijoux.",
-        credit:'© Eric Chadwick / DGG — CC BY 4.0' },
-      { src:"corset", poster:"corset", name:"Corset (mannequin)", tag:"Vêtements",
-        desc:"Buste mannequin avec corset et col. Pour présenter un haut / une pièce ajustée.",
-        credit:'© UX3D — CC0' },
-      { src:"gourde", poster:"gourde", name:"Gourde", tag:"Lifestyle",
-        desc:"Gourde métal/roughness. Pour une gamme accessoires « lifestyle ».",
-        credit:'© Microsoft — CC0' },
       { src:"tshirt", poster:"", name:"T-shirt", tag:"T-shirts",
-        desc:"T-shirt texturé (modèle de configurateur three.js). Pour une fiche tee.",
+        desc:"T-shirt texturé (configurateur three.js). Pour une fiche tee.",
         credit:'Repo threejs-t-shirt (GitHub) — licence à confirmer' },
+      { src:"corset", poster:"corset", name:"Corset (mannequin)", tag:"Vêtements",
+        desc:"Buste mannequin avec corset et col. Pour présenter un haut ajusté.",
+        credit:'© UX3D — CC0' },
+      { src:"sneaker", poster:"sneaker", name:"Sneaker", tag:"Chaussures",
+        desc:"Modèle produit (3 coloris). Déjà en ligne sur la fiche via « Vue 360° ».",
+        credit:'© Shopify — CC BY 4.0' },
       { src:"sneaker-alt", poster:"", name:"Sneaker (variante)", tag:"Chaussures",
         desc:"2ᵉ style de sneaker (modèle R3F « floating-shoe »).",
         credit:'Repo drcmda/floating-shoe (GitHub) — licence à confirmer' },
+      { src:"lunettes-soleil", poster:"lunettes-soleil", name:"Lunettes de soleil", tag:"Accessoires",
+        desc:"Monture + verres iridescents. Idéal pour une fiche lunettes.",
+        credit:'© E. Chadwick / DGG — CC BY 4.0' },
+      { src:"montre", poster:"montre", name:"Montre chronographe", tag:"Accessoires",
+        desc:"Montre-bracelet, variantes de matériaux. Rubrique montres / bijoux.",
+        credit:'© E. Chadwick / DGG — CC BY 4.0' },
+      { src:"casque", poster:"casque", name:"Casque", tag:"Accessoires",
+        desc:"Casque détaillé (textures PBR). ⚠️ usage non commercial uniquement.",
+        credit:'© theblueturtle_ — CC BY-NC 4.0' },
+      { src:"gourde", poster:"gourde", name:"Gourde", tag:"Lifestyle",
+        desc:"Gourde métal/roughness. Gamme accessoires « lifestyle ».",
+        credit:'© Microsoft — CC0' },
+      { src:"appareil-photo", poster:"appareil-photo", name:"Appareil photo", tag:"Lifestyle",
+        desc:"Appareil photo vintage. Pour une ambiance éditoriale.",
+        credit:'© UX3D — CC0' },
+      { src:"enceinte", poster:"enceinte", name:"Enceinte", tag:"Lifestyle",
+        desc:"Boombox. Décor / mise en scène lifestyle.",
+        credit:'© Microsoft — CC0' },
+      { src:"lanterne", poster:"lanterne", name:"Lanterne", tag:"Lifestyle",
+        desc:"Lanterne en bois. Décor d'ambiance.",
+        credit:'© Microsoft — CC0' },
+      { src:"avocat", poster:"avocat", name:"Avocat", tag:"Lifestyle",
+        desc:"Avocat (subsurface). Détail food / déco.",
+        credit:'© Microsoft — CC0' },
+      { src:"poisson", poster:"poisson", name:"Poisson", tag:"Lifestyle",
+        desc:"Barramundi. Objet déco insolite.",
+        credit:'© Microsoft — CC0' },
+      { src:"canard", poster:"canard", name:"Canard", tag:"Lifestyle",
+        desc:"Le canard glTF classique. Mascotte / déco.",
+        credit:'Khronos (Duck) — libre' },
+      { src:"voiture", poster:"voiture", name:"Voiture jouet", tag:"Lifestyle",
+        desc:"Petite voiture jouet. Univers ludique.",
+        credit:'© 2019 — CC0' },
+      { src:"fauteuil", poster:"fauteuil", name:"Fauteuil tissu", tag:"Maison",
+        desc:"Fauteuil avec effet sheen (velours). Décor showroom.",
+        credit:'© DGG — CC BY 4.0' },
+      { src:"canape", poster:"canape", name:"Canapé velours", tag:"Maison",
+        desc:"Canapé velours glamour. Décor lifestyle / maison.",
+        credit:'© Wayfair — CC BY 4.0' },
     ];
     document.getElementById("grid").innerHTML = MODELS.map(m => `
       <article class="d3-card">
