@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script>document.documentElement.classList.add('has-js')</script>
   <noscript><style>.intro{display:none!important}</style></noscript>
   <title>Legiforce — Boutique en ligne</title>
@@ -43,9 +43,9 @@
     <!-- HERO -->
     <section class="hero hero--cover">
       <div class="hero__slides" aria-hidden="true">
-        <img class="hero__slide is-active" src="assets/img/looks/look-1.jpg" alt="">
-        <img class="hero__slide" src="assets/img/hero/hero-1.jpg" alt="">
-        <img class="hero__slide" src="assets/img/collections/collection-2.jpg" alt="">
+        <img class="hero__slide is-active" src="assets/img/looks/look-1.jpg" alt="" fetchpriority="high" decoding="async">
+        <img class="hero__slide" src="assets/img/hero/hero-1.jpg" alt="" decoding="async">
+        <img class="hero__slide" src="assets/img/collections/collection-2.jpg" alt="" decoding="async">
       </div>
       <div class="hero__cover-inner reveal is-in">
         <span class="eyebrow">Nouvelle saison · SS26</span>
@@ -95,7 +95,7 @@
     <!-- EDITORIAL -->
     <section class="section container" style="padding-top:0">
       <div class="editorial reveal">
-        <img src="assets/img/products/product-sneakers-1.jpg" alt="Lookbook Legiforce">
+        <img src="assets/img/products/product-sneakers-1.jpg" alt="Lookbook Legiforce" loading="lazy" decoding="async">
         <div class="editorial__body">
           <span class="eyebrow" style="color:var(--accent)">Lookbook SS26</span>
           <h2>Concrete<br>Bloom.</h2>

@@ -8,7 +8,7 @@ wrap.innerHTML = COLLECTIONS.map((c, i) => {
   <section class="section container" id="${c.slug}" style="${i === 0 ? '' : 'padding-top:0'}">
     <div class="hero__grid" style="align-items:center">
       <div class="hero__visual reveal" style="${reversed ? 'order:2' : ''}">
-        <img src="${c.image}" alt="Collection ${c.name}">
+        <img src="${c.image}" alt="Collection ${c.name}" loading="lazy" decoding="async">
         <span class="hero__tag">${c.count} pièces disponibles</span>
       </div>
       <div class="reveal">

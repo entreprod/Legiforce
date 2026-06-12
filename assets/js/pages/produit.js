@@ -13,11 +13,11 @@ const saveBlock = p.oldPrice
 $("#pdp").innerHTML = `
   <div class="pdp__gallery">
     <div class="pdp__main">
-      <img id="mainImg" src="${p.images[0]}" alt="${p.name}">
+      <img id="mainImg" src="${p.images[0]}" alt="${p.name}" fetchpriority="high" decoding="async">
       ${(p.cat === "Chaussures" || p.id === "sweat-col-rond-navy") /* TEMP aperçu 3D — à retirer */ ? `<button type="button" class="pdp__3d-toggle" id="view3d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg> Vue 360°</button>` : ""}
     </div>
     <div class="pdp__thumbs" id="thumbs">
-      ${p.images.map((im, i) => `<div class="pdp__thumb ${i === 0 ? "is-active" : ""}" data-img="${i}"><img src="${im}" alt="${p.name} ${i + 1}"></div>`).join("")}
+      ${p.images.map((im, i) => `<div class="pdp__thumb ${i === 0 ? "is-active" : ""}" data-img="${i}"><img src="${im}" alt="${p.name} ${i + 1}" loading="lazy" decoding="async"></div>`).join("")}
     </div>
   </div>
   <div class="pdp__info">

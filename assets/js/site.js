@@ -120,7 +120,7 @@ function productCard(p) {
       ${p.badge ? `<span class="card__badge ${badgeClass}">${p.badge}</span>` : ""}
       <button class="card__fav ${fav ? "is-active" : ""}" data-fav="${p.id}" aria-label="Ajouter aux favoris">${fav ? ICON.heartFill : ICON.heart}</button>
       <a href="produit.html?id=${p.id}" aria-label="${p.name}">
-        <img src="${p.images[0]}" alt="${p.name}" loading="lazy">
+        <img src="${p.images[0]}" alt="${p.name}" loading="lazy" decoding="async">
       </a>
       <div class="card__quick">
         <button class="btn btn--light btn--block btn--sm" data-add="${p.id}">Ajout rapide</button>

@@ -7,7 +7,7 @@ $$("[data-icon]").forEach(s => s.outerHTML = featMap[s.dataset.icon] || "");
 // Collections (univers)
 $("#homeCollections").innerHTML = COLLECTIONS.map(c => `
   <a class="cat-card reveal" href="collections.html#${c.slug}">
-    <img src="${c.image}" alt="${c.name}" loading="lazy">
+    <img src="${c.image}" alt="${c.name}" loading="lazy" decoding="async">
     <div class="cat-card__body">
       <h3>${c.name}</h3>
       <span>${c.count} pièces · ${c.tagline} →</span>
@@ -25,7 +25,7 @@ renderProducts("#homeNew", news.length ? news : PRODUCTS.slice(4, 12));
 // Galerie lookbook (mur communauté)
 const grams = ["catalog/tee-pink","catalog/jacket-denim","catalog/hoodie-pink","catalog/top-rose","catalog/sweat-navy","catalog/tee-azure"];
 $("#gramGrid").innerHTML = grams.map(g => `
-  <a class="gram" href="collections.html"><img src="assets/img/${g}.jpg" alt="Look Legiforce" loading="lazy"></a>`).join("");
+  <a class="gram" href="collections.html"><img src="assets/img/${g}.jpg" alt="Look Legiforce" loading="lazy" decoding="async"></a>`).join("");
 
 observeReveal();
 

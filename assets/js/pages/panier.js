@@ -25,7 +25,7 @@ function render() {
     const p = getProduct(it.id);
     return `
     <div class="cart-item">
-      <a class="cart-item__img" href="produit.html?id=${p.id}"><img src="${p.images[0]}" alt="${p.name}"></a>
+      <a class="cart-item__img" href="produit.html?id=${p.id}"><img src="${p.images[0]}" alt="${p.name}" loading="lazy" decoding="async"></a>
       <div>
         <a href="produit.html?id=${p.id}" class="cart-item__title">${p.name}</a>
         <div class="cart-item__opts">${[it.color, it.size ? "Taille " + it.size : ""].filter(Boolean).join(" · ")}</div>
