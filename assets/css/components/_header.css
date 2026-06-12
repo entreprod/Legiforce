@@ -164,6 +164,9 @@
   padding-inline: clamp(18px, 5vw, 56px);
   margin-bottom: 18px;
 }
+/* La croix de fermeture s'aligne exactement sur le hamburger de la navbar :
+   même décalage optique -10px que .header__actions (sinon elle tombe ~10px trop à gauche). */
+.mobile-menu__top .icon-btn { margin-right: -10px; }
 .mobile-menu nav,
 .mobile-menu__social,
 .mobile-menu__foot { padding-inline: clamp(18px, 5vw, 56px); }
