@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Legiforce — Démo modèles 3D</title>
+  <meta name="description" content="Galerie de démonstration des modèles 3D Legiforce : coffret, tote, casquette, lunettes, bougie, bague, sneaker.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#14110d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="/favicon.ico?v=4">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=4">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+  <style>
+    .d3-wrap{max-width:1200px;margin:0 auto;padding:clamp(20px,5vw,56px) clamp(16px,4vw,32px)}
+    .d3-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:8px}
+    .d3-top a{color:var(--ink-soft,#6b6259);text-decoration:none;font-size:.95rem}
+    .d3-top a:hover{color:var(--ink,#1a1712)}
+    .d3-brand{font-family:var(--font-disp,'Anton');font-size:1.5rem;letter-spacing:.02em}
+    .d3-brand .dot{color:var(--accent,#9a86c4)}
+    .d3-head{margin:28px 0 8px}
+    .d3-head .eyebrow{display:inline-block;color:var(--accent,#9a86c4);font-weight:600;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+    .d3-head h1{font-family:var(--font-disp,'Anton');font-weight:400;text-transform:uppercase;font-size:clamp(2rem,6vw,3.6rem);line-height:1;margin:0}
+    .d3-head p{color:var(--ink-soft,#6b6259);max-width:60ch;margin:14px 0 0;font-size:1.02rem}
+    .d3-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px;margin-top:34px}
+    .d3-card{background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 30px rgba(40,34,28,.06)}
+    .d3-card model-viewer{width:100%;height:300px;background:radial-gradient(120% 120% at 50% 25%,#f6f2ea 0%,#e9e1d4 100%);--poster-color:transparent}
+    .d3-body{padding:16px 18px 20px}
+    .d3-body .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent,#9a86c4);font-weight:600;margin-bottom:6px}
+    .d3-body h3{margin:0 0 6px;font-size:1.12rem;color:var(--ink,#1a1712)}
+    .d3-body p{margin:0;color:var(--ink-soft,#6b6259);font-size:.92rem;line-height:1.5}
+    .d3-hint{margin-top:30px;text-align:center;color:var(--ink-soft,#6b6259);font-size:.88rem}
+    .d3-card .ph{display:flex;align-items:center;justify-content:center;height:300px;color:#b4a892;font-size:.85rem}
+  </style>
+</head>
+<body style="background:var(--bg,#f4f0e8)">
+  <div class="d3-wrap">
+    <div class="d3-top">
+      <span class="d3-brand">Legiforce<span class="dot">.</span></span>
+      <a href="index.html">← Retour au site</a>
+    </div>
+    <div class="d3-head">
+      <span class="eyebrow">Démo · propositions</span>
+      <h1>Modèles 3D</h1>
+      <p>Fais tourner chaque modèle (glisse / pince pour zoomer). Dis-moi lesquels tu gardes et sur quels produits les brancher — la sneaker est déjà en ligne sur sa fiche produit.</p>
+    </div>
+
+    <div class="d3-grid" id="grid"></div>
+
+    <p class="d3-hint">Modèles générés en interne (géométrie + matières PBR), légers (10–80 Ko). La sneaker est un modèle détaillé (1,7 Mo compressé).</p>
+  </div>
+
+  <script type="module" src="assets/js/vendor/model-viewer.min.js"></script>
+  <script>
+    const MODELS = [
+      { src:"coffret",   name:"Coffret cadeau", tag:"Emballage", desc:"Boîte + ruban. Idéal pour une carte cadeau, une page « emballage cadeau » au panier, ou un visuel d'unboxing." },
+      { src:"tote",      name:"Tote bag",       tag:"Accessoire", desc:"Sac en toile avec anses. Parfait pour la fiche produit du tote et la section accessoires." },
+      { src:"casquette", name:"Casquette",      tag:"Accessoire", desc:"Casquette 6 panneaux avec visière et broderie. Pour la fiche casquette." },
+      { src:"lunettes",  name:"Lunettes de soleil", tag:"Accessoire", desc:"Monture écaille + verres teintés. Pour la fiche lunettes." },
+      { src:"bougie",    name:"Bougie parfumée", tag:"Lifestyle", desc:"Pot en verre + cire. Pour une gamme « maison » ou un cadeau d'accompagnement." },
+      { src:"bague",     name:"Bague",          tag:"Bijou", desc:"Anneau doré + pierre. Pour une rubrique bijoux / accessoires précieux." },
+      { src:"sneaker",   name:"Sneaker (en ligne)", tag:"Chaussures", desc:"Modèle détaillé déjà actif sur la fiche produit via le bouton « Vue 360° »." },
+    ];
+    const grid = document.getElementById("grid");
+    grid.innerHTML = MODELS.map(m => `
+      <article class="d3-card">
+        <model-viewer src="assets/models/${m.src}.glb" alt="Modèle 3D — ${m.name}"
+          camera-controls auto-rotate rotation-per-second="26deg"
+          shadow-intensity="1" exposure="1.05" environment-image="neutral"
+          touch-action="pan-y" loading="lazy" reveal="auto"></model-viewer>
+        <div class="d3-body">
+          <span class="tag">${m.tag}</span>
+          <h3>${m.name}</h3>
+          <p>${m.desc}</p>
+        </div>
+      </article>`).join("");
+  </script>
+</body>
+</html>
