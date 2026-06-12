@@ -222,7 +222,7 @@
   font-size: clamp(1rem, 1.4vw, 1.18rem);
   line-height: 1.5;
   color: rgba(255, 255, 255, .92);
-  text-shadow: 0 1px 18px rgba(0,0,0,.35);
+  text-shadow: 0 2px 22px rgba(0,0,0,.6), 0 1px 4px rgba(0,0,0,.55);
 }
 .hero__cta--center { justify-content: center; }
 /* boutons identiques, empilés et centrés */
