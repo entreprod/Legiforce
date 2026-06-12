@@ -127,6 +127,37 @@ Fonctionnalités clés : panier persistant (localStorage, livraison offerte ≥ 
 code promo `STREET10` −10 %), favoris persistants, filtres boutique, responsive
 mobile-first, animations au scroll.
 
+## 🧨 Pièges & spécificités du projet (rencontrés en session)
+
+**Icônes / favicons (iOS & Safari) — le gros morceau :**
+- Toutes les icônes vivent **à la racine** (`/favicon.svg`, `/favicon-32.png`, `/favicon-192.png`,
+  `/favicon.ico`, `/apple-touch-icon.png`, `/mask-icon.svg`) **et** sont déclarées dans le `<head>`
+  de **chaque** page (le `<head>` est écrit par page, pas généré en JS).
+- **`apple-touch-icon` en RGB SANS canal alpha.** Un PNG RGBA (même opaque) est **rejeté par iOS**
+  → tuile « monogramme » grise. Aplatir : coller sur un fond opaque puis sauver en **mode RGB**.
+- **Écran d'accueil ≠ favoris Safari** : l'écran d'accueil prend l'`apple-touch-icon` (180×180) ;
+  les **favoris / page de démarrage prennent le favicon** → il FAUT un **grand favicon PNG ≥ 144
+  (192×192) à 72 dpi**, sinon monogramme.
+- **2 caches d'icônes séparés et très tenaces.** Modifier le fichier ne rafraîchit pas tout de suite.
+  Vrai rendu testable en **navigation privée** ou **appareil neuf** ; sinon vider données Safari +
+  redémarrer, ou Réglages→Général→Date/heure off/on. **Bug Safari 18.x** connu (favori en monogramme
+  même quand tout est correct → corriger = mettre l'appareil à jour).
+- **Le MCP Vercel `web_fetch` contourne les protections** : un `200` prouve que ça *sert*, pas l'accès
+  **anonyme** réel (confirmer en onglet privé). Versionner l'URL (`?v=N`) force un rechargement.
+
+**Header / navbar :**
+- **`#site-header { display: contents }`** est OBLIGATOIRE : sinon le `position:sticky` du `.header`
+  est confiné au wrapper (qui ne fait que sa hauteur) et la navbar se décolle au scroll.
+- Décalage optique : les `.icon-btn` font 42px en centrant un glyphe de 21px → `.header__actions
+  { margin-right: -10px }` aligne le dernier glyphe sur le bord (comme le logo à gauche) ; la **croix
+  du drawer** (`.mobile-menu__top .icon-btn`) reçoit le **même `-10px`** pour tomber pile sur le hamburger.
+
+**Accueil (splash + animations) :**
+- `playIntro()` (dans `site.js`) attend **`window.load`** (chargement complet : images, polices) avant
+  de révéler le site — pas `DOMContentLoaded`. Mini ~1,1 s, plafond 8 s.
+- **Navbar sans animation d'apparition** (reveal marque + fondu icônes **retirés** de `_intro.css`) ;
+  la cascade du **hero** est conservée.
+
 ## ⚡ Efficacité & économie de tokens
 1. **S'appuyer sur ce `CLAUDE.md`** (carte) plutôt que de scanner tout le repo.
 2. Pour une question sur un **produit / un prix** → lire `assets/js/products.js`,
