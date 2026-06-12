@@ -27,6 +27,11 @@
 }
 
 /* ----------  Header  ---------- */
+/* Le wrapper #site-header (injecté par JS) ne fait que la hauteur de la barre :
+   il confinerait le position:sticky et la navbar se décollerait dès qu'on dépasse
+   sa hauteur. display:contents le retire de l'arbre de mise en page → le header
+   colle au viewport et reste en haut au scroll sur toutes les pages. */
+#site-header { display: contents; }
 .header {
   position: sticky;
   top: 0;
