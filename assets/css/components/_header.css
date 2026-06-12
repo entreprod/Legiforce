@@ -112,6 +112,9 @@
   transition: background .25s;
 }
 .icon-btn:hover { background: rgba(20,17,13,.07); }
+/* L'icône compte a un glyphe plus étroit : léger décalage à droite pour
+   équilibrer optiquement l'espace avec l'icône favoris. */
+.header__actions a[href="compte.html"] { transform: translateX(2px); }
 .icon-btn svg { width: 21px; height: 21px; }
 .cart-badge {
   position: absolute;
