@@ -35,6 +35,13 @@
     .d3-body p{margin:0 0 8px;color:var(--ink-soft,#6b6259);font-size:.92rem;line-height:1.5}
     .d3-body .credit{font-size:.74rem;color:#9b9188}
     .d3-body .credit a{color:#9b9188}
+    .d3-sw{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 12px}
+    .d3-sw .lbl{font-size:.72rem;color:#9b9188;margin-right:2px}
+    .d3-sw button{width:22px;height:22px;border-radius:50%;border:2px solid #fff;
+      box-shadow:0 0 0 1px rgba(0,0,0,.18);cursor:pointer;padding:0;transition:transform .15s,box-shadow .15s}
+    .d3-sw button:hover{transform:scale(1.12)}
+    .d3-sw button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--accent,#9a86c4);transform:scale(1.12)}
+    @media (prefers-reduced-motion:reduce){.d3-sw button{transition:none}}
     .d3-note{margin-top:34px;padding:18px 20px;background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:14px;color:var(--ink-soft,#6b6259);font-size:.92rem;line-height:1.6}
     .d3-note strong{color:var(--ink,#1a1712)}
   </style>
@@ -62,22 +69,26 @@
   <script type="module" src="assets/js/vendor/model-viewer.min.js"></script>
   <script>
     const MODELS = [
-      { src:"tshirt", poster:"", name:"T-shirt noir", tag:"Vêtements",
+      { src:"tshirt", poster:"", name:"T-shirt", tag:"Vêtements",
         desc:"T-shirt texturé (configurateur three.js). Pour une fiche tee.",
-        credit:'Repo threejs-t-shirt (GitHub) — licence à confirmer' },
+        credit:'Repo threejs-t-shirt (GitHub) — licence à confirmer',
+        paint:{ mats:["lambert1"], colors:[["Noir","#121212"],["Blanc","#f1eee7"],["Glycine","#9a86c4"],["Sable","#cabd9f"],["Bordeaux","#7a2230"]] } },
       { src:"corset", poster:"corset", name:"Corset (mannequin)", tag:"Vêtements",
         desc:"Buste mannequin avec corset et col. Pour présenter un haut ajusté.",
-        credit:'© UX3D — CC0' },
+        credit:'© UX3D — CC0',
+        paint:{ mats:["Corset_O"], tint:true, colors:[["Ivoire","#ffffff"],["Glycine","#b9a7d9"],["Noir","#5a555f"],["Rosé","#d8a6b0"]] } },
       { src:"sneaker-alt", poster:"", name:"Sneaker", tag:"Chaussures",
         desc:"Style de sneaker (modèle R3F « floating-shoe »).",
-        credit:'Repo drcmda/floating-shoe (GitHub) — licence à confirmer' },
+        credit:'Repo drcmda/floating-shoe (GitHub) — licence à confirmer',
+        paint:{ mats:["laces","mesh","caps","stripes","band","patch","inner"], colors:[["Blanc","#f1eee7"],["Noir","#181818"],["Glycine","#9a86c4"],["Sable","#cabd9f"],["Rouge","#a32d2d"]] } },
       { src:"gourde", poster:"gourde", name:"Gourde", tag:"Goodies",
         desc:"Gourde métal/roughness. Goodie / accessoire de marque.",
-        credit:'© Microsoft — CC0' },
+        credit:'© Microsoft — CC0',
+        paint:{ mats:["BottleMat"], tint:true, colors:[["Inox","#ffffff"],["Glycine","#b9a7d9"],["Noir","#5a555f"],["Sable","#cabd9f"]] } },
     ];
-    document.getElementById("grid").innerHTML = MODELS.map(m => `
+    document.getElementById("grid").innerHTML = MODELS.map((m,idx) => `
       <article class="d3-card">
-        <model-viewer src="assets/models/${m.src}.glb" ${m.poster ? `poster="assets/img/models/${m.poster}.jpg"` : ""}
+        <model-viewer id="mv${idx}" src="assets/models/${m.src}.glb" ${m.poster ? `poster="assets/img/models/${m.poster}.jpg"` : ""}
           alt="Modèle 3D — ${m.name}"
           camera-controls auto-rotate rotation-per-second="26deg"
           shadow-intensity="1" exposure="1.05" environment-image="neutral"
@@ -86,9 +97,28 @@
           <span class="tag">${m.tag}</span>
           <h3>${m.name}</h3>
           <p>${m.desc}</p>
+          ${m.paint ? `<div class="d3-sw" data-mv="mv${idx}"><span class="lbl">Coloris</span>${
+            m.paint.colors.map((c,ci)=>`<button title="${c[0]}" data-hex="${c[1]}" aria-pressed="${ci===0}" style="background:${c[1]==='#ffffff'?'#e8e3d8':c[1]}"></button>`).join("")
+          }</div>` : ""}
           <span class="credit">${m.credit}</span>
         </div>
       </article>`).join("");
+
+    // Recoloration en direct via l'API model-viewer
+    const PAINT = Object.fromEntries(MODELS.map((m,idx)=>["mv"+idx, m.paint]));
+    document.querySelectorAll(".d3-sw").forEach(sw=>{
+      const mv = document.getElementById(sw.dataset.mv);
+      const paint = PAINT[sw.dataset.mv];
+      sw.addEventListener("click", e=>{
+        const btn = e.target.closest("button"); if(!btn || !mv.model) return;
+        const hex = btn.dataset.hex;
+        paint.mats.forEach(name=>{
+          const mat = mv.model.materials.find(x=>x.name===name);
+          if(mat) mat.pbrMetallicRoughness.setBaseColorFactor(hex);
+        });
+        sw.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", b===btn));
+      });
+    });
   </script>
 </body>
 </html>
