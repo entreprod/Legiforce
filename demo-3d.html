@@ -77,10 +77,16 @@
       { src:"gourde", poster:"gourde", name:"Gourde", tag:"Lifestyle",
         desc:"Gourde métal/roughness. Pour une gamme accessoires « lifestyle ».",
         credit:'© Microsoft — CC0' },
+      { src:"tshirt", poster:"", name:"T-shirt", tag:"T-shirts",
+        desc:"T-shirt texturé (modèle de configurateur three.js). Pour une fiche tee.",
+        credit:'Repo threejs-t-shirt (GitHub) — licence à confirmer' },
+      { src:"sneaker-alt", poster:"", name:"Sneaker (variante)", tag:"Chaussures",
+        desc:"2ᵉ style de sneaker (modèle R3F « floating-shoe »).",
+        credit:'Repo drcmda/floating-shoe (GitHub) — licence à confirmer' },
     ];
     document.getElementById("grid").innerHTML = MODELS.map(m => `
       <article class="d3-card">
-        <model-viewer src="assets/models/${m.src}.glb" poster="assets/img/models/${m.poster}.jpg"
+        <model-viewer src="assets/models/${m.src}.glb" ${m.poster ? `poster="assets/img/models/${m.poster}.jpg"` : ""}
           alt="Modèle 3D — ${m.name}"
           camera-controls auto-rotate rotation-per-second="26deg"
           shadow-intensity="1" exposure="1.05" environment-image="neutral"
